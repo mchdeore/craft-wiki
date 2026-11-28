@@ -14,21 +14,22 @@ Sprout needs a hosted model. Where none is set up, it says so and does not answe
 ## What it may read
 
 - Sprout reads as you. Each thing it looks at is checked against your rights, and what you may not read it is refused.
-- It can open an object, also as it was at an earlier version, search, read a history, and ask tables questions in [SQL](tables.md#sql). A large object it reads a part at a time. It has nothing else: no web, no files on your computer, no way to run code.
+- It can open an object, also as it was at an earlier version, search (titles, tags and text), read a history, and ask tables questions in [SQL](tables.md#sql). A large object it reads a part at a time. It has nothing else: no web, no files on your computer, no way to run code.
 - Your rights, and what it read, are checked again just before its answer is kept.
 - A shared conversation is read by all who can open it. Sprout answers with what its asker may read, so its readers may be shown what they could not open themselves. The screen says so.
 
 ## Citations
 
-Sprout is asked to put a source after each claim: the object, the version it read, and the place in it. Press one to open that object. A source that names something Sprout did not read while working on that answer is taken out before you see it.
+Sprout is asked to put a source after each claim: the object, the version it read, and the place in it. Press one to open that object at the part it names. A source that names something Sprout did not read while working on that answer is taken out before you see it.
 
-The object may have changed since. The list under **Cited** says when it is at a newer version. A source shows where Sprout looked. CRAFT does not check that the source says what Sprout claims, so open the ones that matter. What has no source, Sprout worked out itself: check it.
+The object may have changed since. The list under **Cited**, the newest first, says when it is at a newer version. A source shows where Sprout looked. CRAFT does not check that the source says what Sprout claims, so open the ones that matter. What has no source, Sprout worked out itself: check it.
 
 ## Proposals
 
 Sprout changes nothing in the library but its own messages. Asked for a change, it shows a proposal: the object, what is there now, what it would be, and why. There is at most one in an answer.
 
 - **Approve** makes the change as you, with your rights, as a version in your name. If you may not change that object, you cannot approve.
+- A PDF is not changed in place, so a proposal to change one cannot be approved: correct the file and upload it as a new version.
 - If someone changed the same piece after Sprout read it, the change is refused and nothing is overwritten. **Ask again** writes the question for you. Send it, and Sprout looks anew.
 - **Decline** changes nothing.
 - Anyone who can write in the conversation can decide. The decision is kept in it as a message, and cannot be changed.
@@ -42,9 +43,9 @@ Ask Sprout what a change to an object would break. It lists what relies on it di
 
 A value is one named number, such as a spacecraft's dry mass, with its unit and a note. It is kept once, and documents quote it.
 
-- Put the value on a map, then ask Sprout where it is used. It finds the parts of what you may read that write it as name = number unit, such as `spacecraft dry mass = 1250 kg`, and proposes a link from each to the value on that map. Nothing is linked until you approve.
-- Each link keeps the words it quoted. When the value changes, a use whose words no longer give it is stale. Sprout lists the stale ones with their sources.
-- The value's own screen lists its uses, each current or stale. You see a quote only if you may read the document it came from.
+- Put the value on a map, then ask Sprout where it is used. It finds the parts that write it as name = number unit, name: number unit or name is number unit, such as `spacecraft dry mass = 1250 kg`, and proposes a link from each to the value on that map. It looks at what is on that map first, and only where nothing there writes it, through all you may read. Nothing is linked until you approve.
+- Each link keeps the words it quoted, as history. A use is stale when its part, where it names the value, no longer gives it. Another number in the same unit nearby does not hide that. Sprout lists the stale ones with their sources.
+- The value's own screen lists its uses, each judged by what its part says now, from every space that holds the value. Where a use gives another number, it offers to make that number the value. You see a quote only if you may read the document it came from.
 
 ## Drafting requirements
 
@@ -55,7 +56,7 @@ Ask Sprout to draft requirements into a text. It reads the documents they come f
 | Limit | Value |
 |---|---|
 | Steps in one answer | 8 requests to the model |
-| Time for one answer | About 2 minutes |
+| Time for one answer | About 3 minutes, the last 45 seconds kept for the answer |
 | Messages it starts from | The last 20 |
 | What it sees of one thing it looks up | 20,000 characters; it can then open a part |
 

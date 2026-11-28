@@ -11,7 +11,7 @@
 | Call | one of the eight ways into the library: pull, history, push, find, run, squash, remove, sweep |
 | Change | what one version did to an object: the pieces, who, when and why |
 | Citation | a link in an answer from Sprout to the field, and the version of it, that the answer rests on |
-| Commit | to make a draft into one version, with a note |
+| Commit | to make a draft into one version, with a note, by pressing **Save** |
 | Content | the thing an object holds, in the shape its kind declares |
 | Copy | an object made from another, which remembers what it came from and can be merged back; also called a fork |
 | Draft | what a person has typed and not committed, kept in their own browser |

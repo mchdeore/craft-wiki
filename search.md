@@ -11,13 +11,13 @@
 
 | Found | Not found |
 |---|---|
-| Titles and descriptions | Tags, and the names of columns |
+| Titles, descriptions and tags | The names of columns |
 | Paragraphs, slides, sheets and the read text of PDFs | Pictures, and scanned pages |
 | Rows of tables | What a notebook's code printed |
 | Cells of notebooks | |
 | Messages, and the steps of skills | A word of a Word, Excel or PowerPoint file that is formatted in parts, such as half of it bold |
 
-To find by tag or kind, open a space and use its filter box.
+To find by kind, open a space and use its filter box.
 
 ## By meaning
 

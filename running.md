@@ -37,7 +37,7 @@ Roles named in the command replace the ones the person had. With none named they
 
 ## Settings
 
-Every setting is an environment variable, listed once in `.env.example` with what it does. None is needed to start the server; a worker needs the database's address. Without a database the library is kept in the server's folder. Without the models' settings Sprout says it is not set up and search goes by words.
+Every setting is an environment variable, listed once in `.env.example` with what it does. None is needed to start the server; a worker needs the database's address. Without a database the library is kept in the server's folder. Without the models' settings Sprout says it is not set up and search goes by words. `CRAFT_MODEL_EFFORT` sets how hard Sprout's model thinks before each step: with none set, low on Azure and the model's own on Claude. Each call to a model has one deadline for the whole of it.
 
 Keys and passwords belong in the cluster's secrets, never in git. The database's address has no password in it: that is in `PGPASSWORD` or `~/.pgpass`, as PostgreSQL's own programs take it.
 
@@ -66,6 +66,7 @@ Make the first person in another terminal with `docker exec -it craft python ser
 - The app's database login owns its own database and is no superuser.
 - Network rules let only the server, the workers and the backup reach the database.
 - `deploy/traefik.yaml` gives https, for the ingress that k3s ships. `deploy/traefik-front.yaml` takes its place where another machine in front holds the certificate.
+- The server itself puts security headers on every answer, so they are there with no front too.
 
 ## Machines
 
