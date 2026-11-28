@@ -6,7 +6,7 @@ CRAFT tells you about changes others make to what you care about. Notices are sh
 
 Open an object's **Details** and tick **Notify me when this changes**. You need only be able to read it. Untick it to stop.
 
-Opening a text, a table, a notebook or a file ticks it for you, unless you once ticked or unticked it yourself: then your choice holds, in every browser. Ticking or unticking it tells nobody.
+Making a document (a text, a table, a notebook, a file or a value), uploading one, saving it or marking it approved ticks it for you, unless you once ticked or unticked it yourself: then your choice holds, in every browser. Opening one does not. Ticking or unticking it tells nobody.
 
 ## What you are told
 
@@ -14,6 +14,7 @@ Opening a text, a table, a notebook or a file ticks it for you, unless you once 
 |---|---|
 | An object changes: its content, title, tags, sharing or anything else | Those who asked to be told |
 | A job on an object is asked for, such as a run or an equation, and when it ends | Those who asked to be told |
+| An object is shared with someone anew | Those it is now shared with: the notice says "shared with you" |
 | A file you sent waits, and a later one is sent to the same object by someone else | You |
 | A file you sent cannot be read | You, and whoever asked for it to be read, with why |
 | A job of yours is cancelled by someone else | You |
@@ -29,9 +30,9 @@ Opening a text, a table, a notebook or a file ticks it for you, unless you once 
 
 ## Reading notices
 
-**Notices** lists them, the newest first, with the object, what happened, who did it and when. Press the title to open the object.
+**Notices** lists them, the newest first, with the object, what happened, the note of the change, who did it and when. Press the title to open the object. The list is read again every 10 seconds while CRAFT is in view.
 
-When someone changes what a document you watch says, a line above the tabs names them and the document. **Open it** opens the document, and the cross puts the line away. Either marks that notice read.
+When someone changes what a document you watch says, or whether it is approved, a line above the tabs says who updated which document, with the note of that change. There is one line for each document. **Open it** opens the document at that change in its history, and the cross puts the line away. Either marks read every unread notice of that document.
 
 A notice is read when you press **Mark read** or **Mark all read**, and not because you opened the object. Whether you read it is kept in the library, so it is the same in any browser. Where a role or everyone was told, your mark counts for you alone.
 

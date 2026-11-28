@@ -8,7 +8,7 @@ A person has an account or they cannot get in. There is no sign-up, no invitatio
 
 - A password is at least eight characters. CRAFT keeps what it needs to check your password, and never the password itself.
 - A wrong name and a wrong password get the same answer.
-- After too many wrong tries, the answer is to wait a minute.
+- After too many wrong tries, the answer is to wait a minute. Tries at a name count for each address apart, so tries from elsewhere do not keep that person out.
 - A person taken off the list of people is out at once, even in the middle of a session.
 
 ## Sessions
@@ -35,9 +35,11 @@ A role is a name that some people hold, such as `team`. It is given with the acc
 
 A person and a role never share a name, and no new object takes the name of either.
 
+A person whose only role is `reader` can make conversations and nothing else new: no document, space or copy.
+
 ## Levels
 
-Each object has one owner, and a list of who else may do what. Whoever makes an object owns it, and at first nobody else but an admin can see it. Anyone signed in can make one.
+Each object has one owner, and a list of who else may do what. Whoever makes an object owns it, and at first nobody else but an admin can see it. Anyone signed in can make one, but for a [reader](#roles).
 
 Each level holds the one before it:
 
@@ -51,7 +53,7 @@ Each level holds the one before it:
 
 Of what organise allows, the screens offer renaming and tags.
 
-An object is marked approved by its `status` param. Only someone with approve, its owner or an admin may set it to `approved` or change it from that. An admin first puts `approved` on the library's list of params. The screens do not offer it yet.
+An object is marked approved by its `status` param. Only someone with approve, its owner or an admin may set it to `approved` or change it from that: edit is not enough. **Details** offers them **Mark approved** and **Take approval off**. A new library is made with its list of params (`g-0002`), which gives `status` the choices draft, review and approved; whoever may edit that list can open and change it.
 
 Share an object from **Details**, under **Shared with**: a person, a role or `everyone`, and a level. Only the owner or an admin sees that form. **Details** also says what you can do with the object in front of you. More is on [spaces and objects](spaces.md#sharing).
 

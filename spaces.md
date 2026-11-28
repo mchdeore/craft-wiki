@@ -46,6 +46,13 @@ The library also has kinds for settings, emails, schedules and machines. They ha
 
 The map draws the relations between a space's objects where there are some. The screens show relations and do not draw new ones.
 
+- It opens fitted to the window. **+**, **−** and **Fit** zoom; drag the map, or scroll, to move about.
+- Whoever may edit the space can drag a node to place it. Only that node moves.
+- A crowded map is laid out in rows.
+- A stale use of a value is drawn dashed, and its label says stale.
+
+Each object open in front has an address of its own, ending in `#/` and its id, so back, forward and links work.
+
 ## Sharing
 
 What you make is yours alone until you share it. **Details** shows who an object is shared with and, if you own it, lets you change that.
@@ -69,11 +76,11 @@ Accounts and roles are on [accounts and access](access.md).
 
 When you edit, you write a draft. It is kept in your own browser, for you and that object. Nobody else sees it, and it does not follow you to another browser.
 
-- **Commit** asks what changed, and makes all of the draft one new version.
+- **Save** asks what changed, and commits all of the draft as one new version.
 - **Discard** drops the draft.
 - A draft is made of pieces: a paragraph, a cell, a row, a step. A commit writes only what you changed in them.
 - Others' commits show on your screen within a few seconds, around your draft.
-- If someone else changed a piece that is in your draft, the screen says who and shows theirs. Choose **Take theirs**, or commit: the later commit wins on that piece. The other one stays in the history.
+- If someone else changed a piece that is in your draft, the screen says who and shows theirs. Choose **Take theirs**, or save: yours then wins on that piece. A save made before theirs reached your screen is refused, and theirs is shown. The other one stays in the history.
 
 Some changes are not drafted and are made at once, each as a version: titles, tags, sharing, dates, moves, the bin, an uploaded file (when it is sent, and again when it is read), a restore, a merge, changes in SQL, columns added, retyped or taken away, equations added, removed or run, a message in a conversation, a proposal of Sprout's that you approve, and **Notify me**. A renamed column is in the draft.
 

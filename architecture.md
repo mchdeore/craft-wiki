@@ -32,7 +32,7 @@ There are eight ways in, and no other.
 | run | ask for a job |
 | squash | make an object's early changes into one |
 | remove | take an object in the bin away for good, or cancel a job |
-| sweep | delete bytes that no version names any more |
+| sweep | delete bytes that no version names any more; the server does not take it from outside |
 
 A push works out the smallest change, checks that the caller may write each part of it, checks the result against the rules of its kind, and lands whole or not at all. Two people who change different pieces both land. Where both change the same piece, a writer who said which version they read is refused, with what it was, what it is and what was wanted. One who did not say so lands, and the history keeps what was there before.
 
