@@ -4,7 +4,7 @@ CRAFT tells you about changes others make to what you care about, in your **Inbo
 
 ## Asking to be told
 
-Press **Tell me about changes**, in an object's bar or in its **Details**. You need only be able to read it. It then says **Telling you about changes**: press it again to stop.
+Press **Tell me about changes**, in an object's **Details**, or in the bar of a text or a value. You need only be able to read it. It then says **Telling you about changes**: press it again to stop.
 
 Making a document (a text, a table, a notebook, a file or a value), uploading one, saving it or marking it approved turns it on for you, unless you once turned it on or off yourself: then your choice holds, in every browser. Opening one does not. Turning it on or off tells nobody.
 
@@ -13,7 +13,7 @@ Making a document (a text, a table, a notebook, a file or a value), uploading on
 | What happens | Who is told |
 |---|---|
 | An object changes: its content, title, tags, sharing or anything else | Those who asked to be told |
-| A job on an object is asked for, such as a run or an equation, and when it ends | Those who asked to be told |
+| A job on an object is asked for, such as a run or a formula, and when it ends | Those who asked to be told |
 | An object is shared with someone anew | Those it is now shared with: the notice says "shared with you" |
 | A change makes a link on a map stale or broken | The map's owner, unless they made the change, or it was a fix of Sprout's that marked its links right again ([links](spaces.md#stale-and-broken)) |
 | A file you sent waits, and a later one is sent to the same object by someone else | You |
@@ -38,7 +38,7 @@ Making a document (a text, a table, a notebook, a file or a value), uploading on
 - A change that someone approved within a minute of making it is told of with the approval, as one notice.
 - **Open the change** opens the object with that version shown in **Details**, under **History**.
 - A notice that a link may be out of date names the part that changed, such as "ben changed Dry mass in Mass budget, so a link on My graph may be out of date", with **Open the graph**. Where the part is a parameter, it says its value then and now, with **Use** and the new value, and **Still right**.
-- A notice is read when you press **Mark read** in its **⋯** menu, or **Mark all read**, and not because you opened the object. Whether you read it is kept in the library, so it is the same in any browser. Where a role or everyone was told, your mark counts for you alone.
+- A notice is read when you press **Mark read** in its **⋯** menu, **Mark all read**, or one of its own buttons: **Open the graph**, **Open** on a job that failed, **Use** and the new value, or **Still right**. Opening the object some other way does not mark it read. Whether you read it is kept in the library, so it is the same in any browser. Where a role or everyone was told, your mark counts for you alone.
 - The **Inbox** tab of the dock shows only what is about the object in front. **See everything** opens the whole Inbox.
 
 **Home** lists what waits for you: fixes Sprout proposed that you may decide, what you approved that another changed since, and the stale values that the documents you have open use. Each has one button for the next step.

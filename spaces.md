@@ -33,7 +33,7 @@ Each object has a kind, which is fixed when it is made.
 | skill | Checklist (skill) | What [Sprout](sprout.md#skills) should do, its steps in order, and what it asks for when used | **+ New**, **More**, **Checklist for Sprout (skill)**, or **Save as skill** in a conversation |
 | value | Value | One named number, with its unit and a note, and the places that quote it ([Sprout](sprout.md#values-and-their-uses)) | **+ New**, **Value** |
 
-**+ New** puts what it makes in the space in front, else the one you used last, else your own **My files**. Its first line, **Into:**, says where, and changes it. What it makes opens at once, called Untitled, and is renamed by clicking its title. There is no kind for code: a code file becomes a notebook. A PowerPoint file can be uploaded and opened, but **+ New** does not make one.
+**+ New** puts what it makes in the space in front, else the one you used last, else your own **My files**; a new space with neither goes at the top, not in My files. Its first line, **Into:**, says where, and changes it. What it makes opens at once, called Untitled, and is renamed by clicking its title. There is no kind for code: a code file becomes a notebook. A PowerPoint file can be uploaded and opened, but **+ New** does not make one.
 
 The library also has kinds for settings, emails, schedules and machines. They have no screen: opening one shows its details and history. No email is sent or received, and nothing starts a schedule.
 
@@ -52,7 +52,7 @@ The library also has kinds for settings, emails, schedules and machines. They ha
 
 The map draws what a space holds, whole objects and parts of them, and the links between them.
 
-- **Larger**, **Smaller** and **Zoom** change its size; drag the map, or scroll, to move about.
+- **Larger**, **Smaller** and **Fit** change its size; drag the map, or scroll, to move about.
 - Whoever may edit the space can drag a node, or move it with the arrow keys, to place it. Only that node moves.
 - Whoever may edit the space can **Put on…** an object or a part of one, and **Draw a link** between two: see [links](#links-and-tags).
 - Each link is drawn one way, coloured by its type. A stale or broken link says so in words, beside an icon, and by its line. A legend says what each colour is.
@@ -84,7 +84,7 @@ Accounts and roles are on [accounts and access](access.md).
 
 A part of an object can be linked to another object, or to a part of one, and it can be tagged. A part is a paragraph, a row, a column, a cell, a page, a slide, a [parameter](documents.md#parameters) or the whole object.
 
-- **Link or tag…**, in an object's bar, takes the part you last worked in, or the whole object. It tags the part, or puts it on a map so that its links are drawn there: your own **My graph** unless you pick another. My graph is made the first time you use it, and is yours alone.
+- **Link or tag…** is in the bar of a text, a table or a PDF, in the menu of a column or a notebook cell, and in **Details**, under **Links**. It takes the part you last worked in, or the whole object. It tags the part, or puts it on a map so that its links are drawn there: your own **My graph** unless you pick another. My graph is made the first time you use it, and is yours alone.
 - A link is drawn on the map of a space, from one part to another, one way, with a type, such as `derived from` or `satisfies`. The types already in use are offered first; only a new one is typed. Both ways is two links.
 - Drawing a link needs edit on the space whose map holds it, and only read on what it links. Tagging a part needs organise on its object.
 - A part that holds links or tags shows a chip beside it, which opens them. Following a link opens its other end as it was when it was linked, with **See current**.
@@ -129,7 +129,7 @@ Some changes are not drafted and are made at once, each as a version: titles, ta
 
 - An uploaded file is kept as its bytes, once, under its fingerprint. The same bytes sent twice are kept once.
 - Reading a file into its object is a [job](notices.md#jobs). It shows under **Running** in the Inbox.
-- Today one upload makes three versions in the object's history: the file sent, the object named after it, and the file read.
+- Today one upload makes three versions in the object's history: the file sent, your asking to be told of its changes (with its name tidied, where the file's name needed it), and the file read.
 
 ## Versions and restore
 

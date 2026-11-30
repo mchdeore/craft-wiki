@@ -39,7 +39,7 @@ A column's type is read from its values: whole numbers become int, other numbers
 
 ## SQL
 
-Open **Query** on a table, or on a workbook. It lists what can be asked of, each with its columns. **Run** (⌘ and Enter) runs one question and shows what it gives. It only reads, and needs only read on what it names. The SQL is SQLite's.
+Open **Query** on a table. It lists what can be asked of, each with its columns. **Run** (⌘ and Enter) runs one question and shows what it gives. It only reads, and needs only read on what it names. The SQL is SQLite's.
 
 ```sql
 select part, sum(cost) as total
