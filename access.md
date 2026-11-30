@@ -20,7 +20,7 @@ Signing in starts a session in that browser. It ends:
 - when you sign out,
 - when your password is changed.
 
-When a session ends, the screens ask you to sign in over what you had open. Text you typed and have not committed stays in that browser.
+When a session ends, the screens ask you to sign in over what you had open. Text you typed and have not saved stays in that browser.
 
 The browser keeps the session in a cookie that scripts and other sites cannot use, and that travels only over https, except on that computer itself. CRAFT keeps only a fingerprint of it, so nothing kept on the server signs anyone in. The rules are in `app/signin.py`.
 
@@ -46,16 +46,18 @@ Each level holds the one before it:
 | Level | What it lets you do |
 |---|---|
 | read | open it, find it, read its history, download it, watch it, take a copy |
-| organise | also name it, describe it, tag it, assign it, link it |
+| organise | also name it, describe it, tag it and its parts, set its params, assign it |
 | edit | also change what it holds and its own date, restore an older version, put it in the bin and take it out, merge a copy into it |
 | approve | also mark it approved, or take the mark off |
 | owner | also share it, hand it to another owner, squash its history, remove it for good |
 
-Of what organise allows, the screens offer renaming and tags.
+Of what organise allows, the screens offer renaming, tags, tags on parts and params.
+
+A link is drawn on the map of a space. Drawing one needs edit on that space, and only read on the two things it links: linking to something changes nothing in it ([links](spaces.md#links-and-tags)).
 
 An object is marked approved by its `status` param. Only someone with approve, its owner or an admin may set it to `approved` or change it from that: edit is not enough. **Details** offers them **Mark approved** and **Take approval off**. A new library is made with its list of params (`g-0002`), which gives `status` the choices draft, review and approved; whoever may edit that list can open and change it.
 
-Share an object from **Details**, under **Shared with**: a person, a role or `everyone`, and a level. Only the owner or an admin sees that form. **Details** also says what you can do with the object in front of you. More is on [spaces and objects](spaces.md#sharing).
+Share an object with **Share** in the top bar, or in **Details**, under **Share**: a person, a role or `everyone`, and a level. Only the owner or an admin sees those controls. **Details** also says what you can do with the object in front of you, after **Your access**. To one who does not own it, a chip by its title says the same; a reader's chip offers **Request edit access**, which copies a message to send the owner. More is on [spaces and objects](spaces.md#sharing).
 
 A space can be named in a sharing list too. It stands for everyone who can read that space. Putting an object in a space gives nobody access to it.
 
@@ -65,11 +67,11 @@ Access is always as it is now. Restoring an older version never brings an older 
 
 ## What you cannot see
 
-Opening something you may not read gives the same answer as opening something that does not exist. It is left out of searches and of SQL. A space you share still says that it holds something: its readers are given the object's id and any note put beside it there, and the screens' list leaves it out. A link that binds a [value](sprout.md#values-and-their-uses) to a document keeps the words it quoted: only those who may read that document see them. Anyone who can read an object can also read its history, with the older versions and who it was shared with.
+Opening something you may not read gives the same answer as opening something that does not exist. It is left out of searches and of SQL. A space you share still says that it holds something: its readers are given the object's id and any note put beside it there, and the screens' list leaves it out. A link that binds a [value](sprout.md#values-and-their-uses) to a document keeps the words it quoted: only those who may read that document see them. A [link](spaces.md#links-and-tags) is shown only to those who may read its map and both its ends, in maps, Details, histories, search, SQL and Sprout's answers alike; a map shows the others only as something there. Anyone who can read an object can also read its history, with the older versions and who it was shared with.
 
 ## Things that run for you
 
-A job, such as an equation, a notebook run, reading a file or an answer from Sprout, belongs to the person who asked for it and has their rights and no more. Its asker, the owner of the object it works on, or an admin may cancel it. The rights are looked at again just before anything is saved, so a right lost meanwhile stops it.
+A job, such as a formula, a notebook run, reading a file or an answer from Sprout, belongs to the person who asked for it and has their rights and no more. Its asker, the owner of the object it works on, or an admin may cancel it. The rights are looked at again just before anything is saved, so a right lost meanwhile stops it.
 
 Code someone else wrote never brings its author's rights. Before it runs for you, CRAFT says which version runs, who else wrote in it, what it is handed, where it writes, and who can read that place without being able to read all it was made from. It runs only after you say yes. You are asked again when others change the code, when what it is handed or where it writes changes, or when someone new can read that place ([machines](machines.md)).
 

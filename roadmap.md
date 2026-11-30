@@ -8,7 +8,8 @@ Put off, or not decided yet.
 
 | What | Now |
 |---|---|
-| Running a skill's steps as a workflow, with a screen to build and follow one | a skill keeps its steps as text |
+| Running a skill's steps as a workflow, with a screen to build and follow one | Sprout follows a skill for one message, and only proposes changes |
+| Making a PowerPoint file from **+ New** | one uploaded is read and opened in the CRAFT editor |
 | Schedules that queue jobs, as the person who last changed them | the kind is designed; nothing acts on it |
 | Email in and out | the kind is designed; nothing reads or sends one |
 | A vector for each section of a long object | one vector stands for a whole object, made from its first part |

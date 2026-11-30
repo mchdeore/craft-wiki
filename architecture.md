@@ -11,17 +11,19 @@ Everything is an object: a text, a table, a space, a conversation, a person's se
 | Part | What it is |
 |---|---|
 | content | the thing itself, in the shape its kind declares |
-| meta | what people say about it: title, owner, access, tags, date, links |
+| meta | what people say about it: title, owner, access, tags, tags on its parts, date, params |
 | about | a few facts read from the content, for lists and filters |
 | vector | what it means, as numbers, for search by meaning; where a model is set up and the object holds prose |
 
 A kind is a file of data in `app/design`. It says what the content may hold, what text it exposes and what is checked. It holds no code. `app/design/envelope.json` says what all kinds share.
 
+A link between objects is an edge on the map of a space, from one object or a part of it to another. Each end is pinned to what its part held when it was drawn: a fingerprint of the part, or the version of a whole object. Whether an end is stale or broken is worked out on each read of the map, never kept. A document's parameters are part of its content, under ids that never change, so a link to one survives a rename.
+
 Every change is kept as a version: what changed, who made it, when and why. Any older version that was not squashed is read back by replaying the changes. Copies, merges and restores are versions too.
 
 ## The calls
 
-There are eight ways in, and no other.
+There are nine ways in, and no other.
 
 | Call | What it does |
 |---|---|
@@ -30,6 +32,7 @@ There are eight ways in, and no other.
 | find | search by words, meaning, fields or SQL |
 | push | change an object or make one; also copies, merges, restores and imports |
 | run | ask for a job |
+| convert | make a table from a sheet of a workbook, or a workbook from a table, as a new object |
 | squash | make an object's early changes into one |
 | remove | take an object in the bin away for good, or cancel a job |
 | sweep | delete bytes that no version names any more; the server does not take it from outside |
@@ -54,7 +57,7 @@ People, password hashes and sessions are not objects. They are two files in the 
 
 ## The server
 
-`app/server.py` has one address for each call, with JSON in and out, and gives the built screens. It asks who is signed in before it reads anything more, reads every request against a deadline, and says what goes wrong in plain words. It logs the kind of an error and nothing a call carries. It reads no file that people upload: it keeps the bytes and queues the [import](machines.md), and its process does not load what reads them. It writes the files that are downloaded.
+`app/server.py` has one address for each call, with JSON in and out, and gives the built screens. It asks who is signed in before it reads anything more, reads every request against a deadline, and says what goes wrong in plain words. It logs the kind of an error and nothing a call carries. It reads no file that people upload: it keeps the bytes and queues the [import](machines.md), and its process does not load what reads them. It writes the files that are downloaded. It is also the host the [CRAFT editor](#the-craft-editor) reads and writes files through.
 
 A program asks as a screen does, with `POST /library/<call>` and the call's arguments as a JSON map, named as `app/store.py` names them, but `from` and `as` without the underscore. `signin` takes `user` and `password` and answers with a session cookie, which each call then carries; `me` says whose it is and `signout` ends it. A call that can change something must also say that it comes from this site, in its `Origin`. What is refused says why, under `refused`.
 
@@ -74,13 +77,24 @@ The queue is the jobs table. A job is the request, the permission and the result
 |---|---|---|
 | equation | fills a table's column from a script | yes |
 | run | runs a notebook's cells | yes |
-| import | reads an uploaded file into its object | yes |
+| import | reads an uploaded file, or a save of the editor, into its object | yes |
 | build | records which machine image jobs run in | yes |
 | agent | Sprout answers a conversation | no |
 | index | makes an object's vector | no |
 | retype | adds a column or changes its type | no |
 
 The worker is `app/worker.py`, which names the file of each step. Machines are on [their own page](machines.md).
+
+## The CRAFT editor
+
+Word, Excel and PowerPoint files are edited in Collabora Online, run unchanged as a server of its own beside CRAFT (`deploy/collabora.yaml`); only its welcome is reworded for CRAFT. CRAFT is the host it speaks WOPI to (`app/wopi.py`).
+
+1. A screen asks the server's `office` call for an object. It is given the editor's address and a token, signed by the server, that names the person, the object and the version they opened, and lasts ten hours.
+2. The page posts the token into the editor's frame. The editor asks CRAFT, with that token, what the file is, and for its bytes. Every read is the person's own call, so a reader is told they may only read.
+3. On each save, the editor gives the whole file back. It is sent over the object as an upload is: a new version in the person's name, then read by an import job like any file. The object's parameters are carried over.
+4. A save over a version that is no longer the newest is a clash, and the editor asks the person what to do.
+
+Nothing writes a token, or what a file holds, to a log.
 
 ## Hosted models
 
@@ -90,7 +104,7 @@ Sprout's model is asked through Azure OpenAI's API, or Claude's when `CRAFT_MODE
 
 ## The screens
 
-The screens are a SolidJS app in `web`. A panel lists and searches; a view opens one object, and there is a view for each kind people open. Every read and change is one of the calls above. What a person types is a draft in their own browser until they commit it as one version. What they have open is a settings object, so it follows them to another browser.
+The screens are a SolidJS app in `web`. A frame holds them (`web/src/frame`): the top bar, the library's tree on the left, pages such as Home, the Inbox and Search in the middle, and the dock on the right, with Sprout, Details and the Inbox. A view opens one object, and there is a view for each kind people open; Word, Excel and PowerPoint share the editor's. Every read and change is one of the calls above. What a person types is a draft in their own browser until they save it as one version. What they have open is a settings object, so it follows them to another browser.
 
 ## The path of a change
 

@@ -84,7 +84,7 @@ A merge to main runs the checks, builds the image and keeps it under its commit.
 |---|---|
 | `GET /health` on the server | 200 when the database answers, 503 when it does not |
 | a worker's `alive` file | touched while the database answers and no job has hung; the cluster restarts a worker whose file is old |
-| **Jobs** on screen | your own jobs only, and why one failed; nothing lists the jobs of others |
+| **Running**, in the Inbox | your own jobs only, and why one failed; nothing lists the jobs of others |
 | the launcher's log | for each machine: size, time, memory and why it ended |
 
 Logs hold the kind of an error and never what a call carried. The server makes a lost database connection again by itself, and workers wait for the database to come back.

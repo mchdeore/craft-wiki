@@ -6,15 +6,15 @@ Sprout needs a hosted model. Where none is set up, it says so and does not answe
 
 ## Conversations
 
-- Open Sprout from the strip on the left, and pick a conversation or start one. A conversation is an object like any other: it can be shared, found, put in a space and opened as a tab.
+- Open Sprout with **Sprout** in the top bar (⌘J). It opens in the dock on the right. Pick a conversation or start one. A conversation is an object like any other: it can be shared, found, put in a space and opened as a tab.
 - A message cannot be changed once it is written. A correction is a new message.
-- You need edit on a conversation to write in it or to ask for an answer. Each message you send asks for an answer. An answer is a [job](notices.md#jobs), so you can cancel it.
+- You need edit on a conversation to write in it or to ask for an answer. Each message you send asks for an answer (⌘ and Enter sends). An answer is a [job](notices.md#jobs), so you can stop it.
 - Sprout answers the person who asks. It sees what others wrote as theirs, and does not take it as a question to answer.
 
 ## What it may read
 
 - Sprout reads as you. Each thing it looks at is checked against your rights, and what you may not read it is refused.
-- It can open an object, also as it was at an earlier version, search (titles, tags and text), read a history, and ask tables questions in [SQL](tables.md#sql). A large object it reads a part at a time. It has nothing else: no web, no files on your computer, no way to run code.
+- It can open an object, also as it was at an earlier version, search (titles, tags and text, tags on parts, and what links to an object), read a history, read the links of an object, and ask tables, sheets, links and tags questions in [SQL](tables.md#sql). A large object it reads a part at a time. It has nothing else: no web, no files on your computer, no way to run code.
 - Your rights, and what it read, are checked again just before its answer is kept.
 - A shared conversation is read by all who can open it. Sprout answers with what its asker may read, so its readers may be shown what they could not open themselves. The screen says so.
 
@@ -30,6 +30,8 @@ Sprout changes nothing in the library but its own messages. Asked for a change, 
 
 - **Approve** makes the change as you, with your rights, as a version in your name. If you may not change that object, you cannot approve.
 - A PDF is not changed in place, so a proposal to change one cannot be approved: correct the file and upload it as a new version.
+- A proposal can also make a table from a sheet of a workbook, or a workbook from a table ([tables from workbooks](documents.md#tables-from-workbooks)). Nothing is made until you approve it, and it is made as you.
+- A change to a [parameter](documents.md#parameters) is a proposal like any other.
 - If someone changed the same piece after Sprout read it, the change is refused and nothing is overwritten. **Ask again** writes the question for you. Send it, and Sprout looks anew.
 - **Decline** changes nothing.
 - Anyone who can write in the conversation can decide. The decision is kept in it as a message, and cannot be changed.
@@ -37,7 +39,13 @@ Sprout changes nothing in the library but its own messages. Asked for a change, 
 
 ## What a change touches
 
-Ask Sprout what a change to an object would break. It lists what relies on it directly, of what you may read: a space that holds it, a link to it on a map, an object that names it, a table equation that runs it, a notebook that reads it. Each comes with its source. Ask about one of those to go further. What it does not list, it did not find.
+Ask Sprout what a change to an object would break. It lists what relies on it directly, of what you may read: a space that holds it, a link to it on a map, an object that names it, a table formula that runs it, a notebook that reads it. Each comes with its source. Ask about one of those to go further. What it does not list, it did not find.
+
+## Links
+
+Sprout reads [links](spaces.md#links-and-tags) as you may read them: what links to an object or a part of it, what it links to, each link's type and whether it is ok, stale or broken, up to three steps out. It cites each one.
+
+Asked to link two things, or to take a link away, it proposes it: links in your own **My graph**, unless you name another map of yours. Nothing is linked or unlinked until you approve.
 
 ## Values and their uses
 
@@ -50,6 +58,16 @@ A value is one named number, such as a spacecraft's dry mass, with its unit and 
 ## Drafting requirements
 
 Ask Sprout to draft requirements into a text. It reads the documents they come from, and proposes new paragraphs at the end of the text: each one plain statement, with the parts it read that say it. One with a source it did not read in that answer is refused. Nothing is added until you approve.
+
+## Skills
+
+A skill is a checklist for Sprout: what it does, its instructions, its steps in order, and what it asks for when used, at most two things, each a document or some words.
+
+- **+ New**, **More**, **Checklist for Sprout (skill)** makes one. It goes into your own skills folder, made the first time you make a skill, and private until you share it. **Save as skill**, in a conversation's **⋯** menu, makes one from your own messages there, in order.
+- On the left, under your name, are your skills, and **Shared skills**: those others shared with you.
+- Type / at the start of a message to pick a skill. It asks for its inputs. Sprout then follows that skill for that message, as you, and its answer says **Using** and the skill's name and version.
+- A skill gives Sprout no more than you may do. It still reads as you, and only proposes changes. In a message that uses a skill, it proposes no change to who may read or own something.
+- Those who read the conversation but not the skill are named before you send. They read Sprout's answer, but not the skill.
 
 ## Limits
 
@@ -70,4 +88,4 @@ When the limit is reached, Sprout says so and does not answer until the next mon
 
 To answer, the conversation's last messages with the names of those who wrote them, and what Sprout looks up for you with its owner, sharing and history, are sent to the hosted model. Every message you send asks for an answer, also one meant for another person. The request asks that nothing be kept there. CRAFT writes no question, answer or document text to its logs.
 
-In the code: Sprout (`app/agent.py`), the hosted models and the limit (`app/model.py`), what a conversation is (`app/design/content.conversation.json`).
+In the code: Sprout (`app/agent.py`), skills (`web/src/library/skills.js`), the hosted models and the limit (`app/model.py`), what a conversation is (`app/design/content.conversation.json`).

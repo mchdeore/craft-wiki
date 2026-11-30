@@ -12,7 +12,7 @@ No machine, no run of Python, and no file read. Where there is none, or no room 
 
 | Job | Size |
 |---|---|
-| an equation that fills a table's column | small |
+| a formula that fills a table's column | small |
 | a notebook run | large |
 | reading an uploaded file | small for the first version of a small file that is no PDF, else large |
 | recording which image jobs run in | small |
@@ -21,13 +21,13 @@ Opening, editing, searching, sharing and merging need no machine. Neither do SQL
 
 ## How a job runs
 
-1. You ask. The library writes down exactly what will run: the script, its version, what it is handed and where it writes, or the file that is read. A later change to the script or the equation does not change this job.
+1. You ask. The library writes down exactly what will run: the script, its version, what it is handed and where it writes, or the file that is read. A later change to the script or the formula does not change this job.
 2. If someone else wrote in the script, or someone who may not read all it is made from can read the result, you are shown that and say yes first, unless you said yes to the same before.
 3. A worker claims a machine, and only then is the job running.
 4. The worker reads the inputs as you, with your rights, and passes them in.
 5. The code runs, or the file is read. What a notebook prints is taken out as it runs, so a run that is cut short by its limits keeps what it gave. You see how far it is, and the outputs land together at the end.
 6. The machine is killed, whatever the code is doing.
-7. The worker checks the answer, looks again at what you may read and write, and saves the result as your change. Nothing is saved if you have lost a right, if an equation's inputs changed while it ran, or if a later file was uploaded. What a file gives is held to a size before it is taken apart, and to what a file of its kind may hold.
+7. The worker checks the answer, looks again at what you may read and write, and saves the result as your change. Nothing is saved if you have lost a right, if a formula's inputs changed while it ran, or if a later file was uploaded. What a file gives is held to a size before it is taken apart, and to what a file of its kind may hold.
 
 A job can be cancelled. Its machine ends at once.
 

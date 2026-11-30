@@ -2,6 +2,10 @@
 
 **Search** looks through everything you can read. It never shows an object you may not read, and nothing that is in the bin.
 
+- **Search or jump to…** in the top bar (⌘K) lists what you opened lately, what the library finds for the words you type, and what can be done to the object in front. **See all results** opens the Search page.
+- The Search page (the / key) searches as you type. Each hit shows its whole title, where it is, the words around a match, and the parts that hold them, each of which opens the object at that part.
+- **Kind**, **In space**, **Tag**, **By** and **Changed** narrow what is found: by kind, by the space it is in, by a tag on it or on a part of it, by who owns it, and by when it last changed. With no words, they narrow everything you can read.
+
 ## By words
 
 - Type one or more words. An object is found when it holds all of them, in any order, as whole words. Capitals do not matter.
@@ -11,13 +15,11 @@
 
 | Found | Not found |
 |---|---|
-| Titles, descriptions and tags | The names of columns |
+| Titles, descriptions, tags, and tags on parts | The names of columns |
 | Paragraphs, slides, sheets and the read text of PDFs | Pictures, and scanned pages |
 | Rows of tables | What a notebook's code printed |
 | Cells of notebooks | |
 | Messages, and the steps of skills | A word of a Word, Excel or PowerPoint file that is formatted in parts, such as half of it bold |
-
-To find by kind, open a space and use its filter box.
 
 ## By meaning
 
@@ -31,8 +33,9 @@ To make meanings, the title, the description and the first part of the text of e
 
 ## More ways to look
 
-- In a table, **Show rows that hold** narrows [the rows](tables.md#rows) you see.
-- [SQL](tables.md#sql) asks questions of tables.
-- [Sprout](sprout.md) can search for you, also by an exact phrase, by kind, tag or space, and by facts such as the number of rows.
+- In a table, **Filter rows** and **Tagged** narrow [the rows](tables.md#rows) you see.
+- [SQL](tables.md#sql) asks questions of tables, of the sheets of workbooks, and of all links and tags.
+- **Parameters**, on the left, lists every [parameter](documents.md#parameters) you can read.
+- [Sprout](sprout.md) can search for you, also by an exact phrase, by kind, tag or space, by what links to an object, and by facts such as the number of rows.
 
-In the code: the library's find call (`app/store.py`), how meanings are made (`app/index.py`).
+In the code: the library's find call (`app/store.py`), how meanings are made (`app/index.py`), the Search page (`web/src/panels/Search.jsx`).

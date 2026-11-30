@@ -23,6 +23,12 @@ Versions are locked in `web/package-lock.json`.
 | SolidJS | draws the screens; the one package that reaches the browser |
 | Vite, with Solid's plugin | builds the screens, and serves them while developing |
 
+## The CRAFT editor
+
+| What | Why | Named in |
+|---|---|---|
+| Collabora Online (CODE) | opens and edits Word, Excel and PowerPoint files in the browser, whole; run unchanged but for its welcome | `deploy/collabora.yaml` |
+
 ## The machine
 
 Python is as uv fetches it. Its libraries are chosen in `machine/pyproject.toml` and locked, with fingerprints, in `machine/uv.lock`. People's code uses them; CRAFT itself uses only the ones marked.
