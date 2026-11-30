@@ -1,11 +1,13 @@
 # Notebooks
 
-A notebook is cells of code and cells of words, in order. Code in Python can be run. A code file becomes a notebook when it is uploaded.
+A notebook is cells of code and cells of words, in order. Code in Python can be run. A code file becomes a notebook when it is uploaded: there is no kind of its own for code.
+
+A notebook made from a code file, holding only code, is shown as the code file was: read only, its lines numbered, its comments, strings and words of the language coloured. **Open as notebook** shows its cells, to edit and run them. Once a cell of words is added, it shows as a notebook.
 
 ## Cells
 
-- **+ Code** and **+ Words** add a cell. Words are shown as they are typed.
-- What you change is a [draft](spaces.md#drafts-and-commits) until you commit it. Commit before you run: a run takes the cells as they are committed.
+- **+ Code** and **+ Note** add a cell of code or of words. Words are shown as they are typed. A cell's **⋯** menu moves it up or down, and **Run to here** runs to it.
+- What you change is a [draft](spaces.md#saving) until you save it. Save before you run: a run takes the cells as they are saved.
 
 ## Running
 

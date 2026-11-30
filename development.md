@@ -49,13 +49,13 @@ Ask the maintainer first: a kind is a design file.
 2. Give it an example: a row, the changes that make it and their jobs. The store and the checker find the file by its name.
 3. Run `python3 app/design/check.py` and the cases. Each kind's example is replayed through the store.
 4. If it is a file people upload, its reader goes in `app/readers.py`, which runs in a machine and which neither the server nor the worker loads, and its writer, with what one holds until its first file is read (`start`), in `app/files.py`. Declare `upload` and its check, as the other files do. The machine is then built again. Add its endings (`ENDS`) and what its ids start with (`PREFIX`) to `web/src/library/files.js`, and the endings to `accepts`.
-5. Give it a view. If people make one from the screens, add it to `create` in `web/src/library/objects.js` and to the list of New buttons in `web/src/views/Space.jsx`. If a notebook may be handed one, add it to `KINDS` in `web/src/views/Notebook.jsx`.
+5. Give it a view. If people make one from the screens, add it to `create` in `web/src/library/objects.js`, to `NEW` (the **+ New** menu) in `web/src/actions.js`, and to `KINDS` (its name on screen) in `web/src/views/parts.jsx`. If a notebook may be handed one, add it to `KINDS` in `web/src/views/Notebook.jsx`.
 
 ## Add a view or a panel
 
 A view shows one kind. Write `web/src/views/<Name>.jsx`, name it under its kind in `web/src/views/index.js`, and add an object of that kind, with words the view shows, to `web/check.mjs`. The check fails without it. Start from `web/src/views/Skill.jsx`.
 
-A panel is a file in `web/src/panels/`, named in `PANELS` in `web/src/App.jsx` and in `web/check.mjs`. How a screen reads and changes objects is in `web/README.md`.
+A panel is a file in `web/src/panels/`, shown in the dock (`web/src/frame/Dock.jsx`) or as a page of the frame (`web/src/frame/go.js`), and named in `PANELS` in `web/check.mjs` or in a file of `web/check/`. How a screen reads and changes objects is in `web/README.md`.
 
 ## Add a job
 
@@ -66,7 +66,7 @@ Ask the maintainer first: a job's name is in the design files.
 3. Name it in `OPS` in `app/worker.py`, in `WAITS` if it waits for a machine or a model, and in `REPEAT` if it is safe to repeat.
 4. Add it to a worker's command: in `deploy/craft.yaml`, or in `deploy/machines.yaml` if it needs a machine, and in `scripts/dev`. A job no worker is told to take stays queued.
 5. If it runs a person's code, say what it is handed in `handed` in `app/runs.py`, what the machine does in `KINDS` in `machine/runner.py`, and what a failure is called in `CALL` in `app/machine.py`. The machine is then built again.
-6. Give it a label in `JOB` in `web/src/panels/Jobs.jsx`. How a button asks for a job and follows it is in `web/README.md`.
+6. Say what it does in plain words in `DID` in `web/src/panels/Inbox.jsx`, and in `RAN` in `web/src/library/notices.js`. How a button asks for a job and follows it is in `web/README.md`.
 7. Add a case, and a row to the [table of jobs](architecture.md#workers-and-the-queue).
 
 ## Workflows
