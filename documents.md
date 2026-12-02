@@ -45,8 +45,9 @@ Word, Excel and PowerPoint files open in the CRAFT editor, the whole file laid o
 
 - Opening one gives the file the whole window. One bar over it says **Back**, its title, how it stands, what you may do, **Share** and **Sprout**. **Back** closes the file.
 - Whoever may edit the file edits it there. Whoever may only read it reads it there, and cannot change it.
-- The editor saves as you work. Each save comes back to CRAFT as a new version of the file in its history, in your name, and is read again, so that search and Sprout have its words. The history shows the saves of one sitting as one row.
-- If someone else saved the file since you opened it, the editor asks you what to do, and nothing is written over.
+- Each person edits their own copy of the file: nobody types in the same session as you. The editor's saves stay in your change, which only you have, and the bar says **Your change is not posted yet**.
+- **Post** makes your change a new version of the file, in your name, and it is read again, so that search and Sprout have its words. **Discard** lets it go. Leaving with a change not posted asks first; until it is posted, a restart of CRAFT loses it.
+- If someone else posted a version of the file since you began, your post is refused and nothing is written over. You can start again on the newest.
 - Under the bar are the object's banners: a file being read, the values it uses that changed, or a change another person made.
 - The first time in each browser, the editor shows its welcome: Welcome to the CRAFT document editor, spreadsheet editor or presentation editor, by the file open, and Built on Collabora Online.
 - If the editor does not start within 20 seconds, the bar says so and offers **Download**.

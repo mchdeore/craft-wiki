@@ -34,7 +34,7 @@
 | Library | all the objects, their changes and their jobs |
 | Link | a line drawn one way on a map from an object, or a part of one, to another, with a type |
 | Machine | a small virtual machine that runs one job |
-| Merge | to bring the changes of a copy into its original, or the other way, as one version |
+| Merge | to bring the changes of an original into its copy, as one version; a copy goes back to its original as a posted change |
 | Meta | what people say about an object: title, owner, access, tags, tags on parts, due date, params |
 | My graph | the space where a person's own links go, unless they pick another; made the first time they link something |
 | Notebook | cells of code and cells of words, in order |

@@ -117,11 +117,21 @@ When you edit a text, a table, a notebook or a skill, you write a draft. It is k
 
 - The top bar says **Saved**, or how many changes are not saved, with **Save** (⌘S). Save makes all of the draft one new version, with a note worked out from what changed. **Save with a note…** lets you write the note, and **Discard changes…** drops the draft.
 - A draft is made of pieces: a paragraph, a cell, a row, a step. A save writes only what you changed in them.
-- Others' saves show on your screen within a few seconds, around your draft.
-- If someone else changed a piece that is in your draft, the screen says who and shows theirs. Choose **Take theirs** or **Keep mine**. A save made before theirs reached your screen is refused, and theirs is shown. The other one stays in the history.
+- Others' changes show on your screen within a few seconds, around your draft. One request every few seconds asks what moved on everything you have open.
+- Nothing is marked while you type. When you save or post, the draft goes over the object as it is then. What only you changed lands beside what others changed.
+- If someone else changed a part you changed, nothing is sent. One screen lists each such part, yours beside theirs, with **Keep mine** or **Take theirs**, and then saves or posts again. Nothing is merged without you choosing. The other change stays in the history.
+
+### Posting one part
+
+You can also send one part as a change that waits, instead of a version.
+
+- In a paragraph, ⌘Enter posts it. In a table's cell or a parameter, Enter posts it. The button shows the exact change, such as "Dry mass: 1250 → 1310 kg", and that is its note.
+- A cell's type and a parameter's number are checked first. A number that jumps far, or a unit that changes under the same number, is asked about.
+- The part then shows "1 change waiting", with who posted it. Whoever may edit the object applies or declines it. An applied change is a version; a declined one stays in the list with why.
+- **Changes**, in Details and on the rail, lists changes one line each, for a document, a space and what it holds, or all you own or watch. It filters by what, who, when and part, and marks what you have not read. A waiting change is applied with A and declined with D.
 - Signing out with changes not saved asks first. They stay in that browser until you sign in there again.
 
-Word, Excel and PowerPoint files are not drafted: the [CRAFT editor](documents.md#the-craft-editor) saves as you work, and each of its saves is a version.
+Word, Excel and PowerPoint files are not drafted: in the [CRAFT editor](documents.md#the-craft-editor) you change your own copy, and **Post** makes it a version.
 
 Some changes are not drafted and are made at once, each as a version: titles, tags, sharing, due dates, moves, the bin, parameters, links on a map, an uploaded file, a restore, a merge, changes in SQL, columns added, retyped or taken away, formulas added, removed or run, a message in a conversation, a proposal of Sprout's that you approve, and **Tell me about changes**. A renamed column is in the draft.
 
@@ -150,18 +160,18 @@ A copy of a copy belongs to the copy it was made from. What you do in a copy cha
 
 A copy of a space holds the same objects, not copies of them. A space has no working copy and no merge in the screens.
 
-## Merges
+## Sending a copy back
 
-A merge brings what one side changed since the two last agreed into the other, as one version with a note.
+A merge brings what one side changed since the two last agreed into the other.
 
 | Button | What it does | You need |
 |---|---|---|
-| **Review and merge…** | Lists each part that differs, mine beside the original's, with **Keep mine** or **Take original** for each, then merges into the original | edit on the original, read on the copy; where you may not edit the original, it merges into the copy |
+| **Review and send back…** | Lists each part that differs, mine beside the original's, with **Keep mine** or **Take original** for each. The copy first takes in what changed in the original. Then what is yours is posted to the original as one change, which waits there until someone applies it | edit on the copy and on the original; where you may not edit the original, it merges into the copy only |
 | **Bring in the latest from the original** | Brings the original's changes to the copy | edit on the copy, read on the original |
 
 - A notebook's outputs are not merged: each side keeps its own.
 - A copy of a map merges from its original without the links whose ends the merger may not read.
-- To let someone else merge your copy, share it with them first.
+- Only someone who may edit the copy sends it back. To let someone else do it, share it with them first.
 
 ## The bin
 
