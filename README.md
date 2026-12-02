@@ -40,6 +40,7 @@ For anyone who uses CRAFT:
 - [Inbox and jobs](notices.md): what you are told, and work that takes a while.
 - [Accounts and access](access.md): signing in, roles and rights.
 - [Glossary](glossary.md): the words CRAFT uses.
+- [Screens](screens.md): what CRAFT looks like, screen by screen.
 - [Videos](videos.md): films about CRAFT, the first being Torvek's Big Day.
 
 For people who run or change CRAFT:

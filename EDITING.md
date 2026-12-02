@@ -33,6 +33,7 @@ Set once, in the repository's **Settings**, **Pages**: **Source** says **Deploy 
 - Name code by its path in the code repository, such as `app/store.py`, and never link to it: a reader cannot open it, so the page must make sense without it.
 - Never copy what the code already states. Name the file instead: what a kind holds (`app/design/`), versions (`machine/uv.lock`, `web/package-lock.json`), settings (`.env.example`).
 - Images go in `images/` as SVG with no script, with the Mermaid source beside them (`.mmd`).
+- Screenshots of CRAFT go in `images/screens/` as JPEG, at most 1400 pixels wide, taken from a made-up library only. Look at each one for [what never goes in](#what-never-goes-in) first: no address bar, no real name, no password box with anything typed, and nothing that shows a weakness not yet fixed.
 - Short sentences, present tense. On pages for people who do not program, plain words.
 
 ## What never goes in
