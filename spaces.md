@@ -119,7 +119,8 @@ When you edit a text, a table, a notebook or a skill, you write a draft. It is k
 - A draft is made of pieces: a paragraph, a cell, a row, a step. A save writes only what you changed in them.
 - Others' changes show on your screen within a few seconds, around your draft. One request every few seconds asks what moved on everything you have open.
 - Nothing is marked while you type. When you save or post, the draft goes over the object as it is then. What only you changed lands beside what others changed.
-- If someone else changed a part you changed, nothing is sent. One screen lists each such part, yours beside theirs, with **Keep mine** or **Take theirs**, and then saves or posts again. Nothing is merged without you choosing. The other change stays in the history.
+- If someone else changed a part you changed, nothing is sent. One screen lists each such part, yours beside theirs, with **Keep mine** or **Take theirs**, and then saves or posts again. Nothing is merged without you choosing. The other change stays in the history. A cell whose row or column someone else took away can only be theirs.
+- A [parameter](documents.md#parameters) is not asked about this way: if someone else changed one you changed, theirs takes its place in your draft, and a message says so. Look at it, then save or post again.
 
 ### Posting one part
 
