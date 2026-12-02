@@ -49,6 +49,7 @@ For people who run or change CRAFT:
 - [Running and backing up](running.md)
 - [Development](development.md)
 - [Dependencies](dependencies.md)
+- [Agents and automation](agents.md): who builds, reviews and merges CRAFT, and how each is started and stopped.
 - [Roadmap](roadmap.md)
 - [Editing this site](EDITING.md)
 
