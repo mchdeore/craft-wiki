@@ -91,8 +91,8 @@ Word, Excel and PowerPoint files are edited in Collabora Online, run unchanged a
 
 1. A screen asks the server's `office` call for an object. It is given the editor's address and a token, signed by the server, that names the person, the object and the version they opened, and lasts ten hours.
 2. The page posts the token into the editor's frame. The editor asks CRAFT, with that token, what the file is, and for its bytes. Every read is the person's own call, so a reader is told they may only read.
-3. On each save, the editor gives the whole file back. It is sent over the object as an upload is: a new version in the person's name, then read by an import job like any file. The object's parameters are carried over.
-4. A save over a version that is no longer the newest is a clash, and the editor asks the person what to do.
+3. Each person edits a copy of their own: the editor is given a file id for the object and the person, so no two people edit one file at once. On each save, the editor gives the whole file back, and it is kept as that person's change, beside the version they began on. A save is not a version.
+4. **Post** makes the version: the file is sent over the object as an upload is, in the person's name, then read by an import job like any file. The object's parameters are carried over. If someone else's version landed since the person began, the post is refused and nothing is merged: they start again on the newest.
 
 Nothing writes a token, or what a file holds, to a log.
 
