@@ -1,52 +1,37 @@
 # Quickview
 
-Figures for `main` at `d7071dd`, computed by `agent/quickview.py` on 2026-12-03 20:01 UTC. No figure here is written by a model.
+Figures for `main` at `0470d8e`, computed by `agent/quickview.py` on 2026-12-03 23:41 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 1241 |
-| HTML | 0 | 14 |
-| JavaScript | 0 | 5719 |
-| JavaScript (JSX) | 0 | 8634 |
-| Python | 15682 | 0 |
+| CSS | 0 | 1065 |
+| HTML | 0 | 28 |
+| JavaScript | 0 | 9346 |
+| JavaScript (JSX) | 0 | 14568 |
+| Python | 15718 | 0 |
 | SQL | 94 | 0 |
-| **All** | 15776 | 15608 |
+| Shell | 0 | 77 |
+| **All** | 15812 | 25084 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 347
+- Back-end cases (`@case` in `app/tests`): 348
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
 
 | Label | Open | Closed |
 |---|---|---|
-| ui | 54 | 59 |
-| react-port | 30 | 11 |
-| store | 15 | 32 |
-| values | 13 | 16 |
-| owner-request | 11 | 0 |
-| tracking | 9 | 6 |
-| on-hold | 8 | 0 |
-| security | 8 | 25 |
-| ops | 7 | 24 |
-| needs-owner | 6 | 22 |
-| office | 5 | 8 |
-| owner-approved | 5 | 25 |
-| docs | 3 | 6 |
-| sprout | 3 | 18 |
-| (no label) | 1 | 87 |
-| agent:working | 1 | 0 |
 
 ## Last five merges
 
-- `d7071dd` 2026-12-03: Agent bot: commit agent/versions.env, clearer failure messages (#884)
-- `403a146` 2026-12-03: Agent workflows: repo read access for checkout jobs; health report on fntophub (#874)
-- `b3df4ac` 2026-12-03: Glossary: values and parameters are one feature (#872)
-- `ac7411e` 2026-12-03: Agent bot: review-only loop, /agent fix and /agent ship, triage, and reliability (#870)
-- `a5caae1` 2026-12-03: Demo walk fixes and high-contrast look (#820)
+- `0470d8e` 2026-12-03: Spend cap: $500, models unchanged (#890)
+- `5d49f9a` 2026-12-03: React port: replace the Solid front end with React 19 + Mantine 8 (#841–#861) (#887)
+- `94a72ae` 2026-12-03: Agent bot: fix two review findings from #888 (#889)
+- `9f17508` 2026-12-03: Agent bot: setup finds uv on any runner, checks its tools first, and says why it failed (#888)
+- `8f5f05d` 2026-12-03: Checks on fntophub: uv's own Python, and any free port for the test database (#886)
 
 ## Last release
 
@@ -54,27 +39,27 @@ Figures for `main` at `d7071dd`, computed by `agent/quickview.py` on 2026-12-03 
 
 ## The React port
 
-10 of 11 batch tickets (#851–#861) closed
+0 of 11 batch tickets (#851–#861) closed
 
 ## Agent spend this month
 
-C$0.17 (US$0.12)
+C$2.59 (US$1.82)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$0.17 | US$0.12 |, from the agent ledger.
+| 2026-12 | C$2.59 | US$1.82 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v2 · decisions 2026-12-03 · deps bbe9c0f · pack e3596c2`
+`context: ideals v2 · decisions 2026-12-03 · deps a6834f0 · pack 42bb317`
 
 Owner ideals: v2 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
-- 2026-12-03 [Process]: `/agent fix <direction>` is the only way the bot fixes a pull request: AGENT_MODEL, about US$3 a run. The owner's direction wins over the findings; every open thread it does not exclude is fixed with a test or refuted, replied to and resolved; the checks run on fntophub and the push starts a fresh review.
 - 2026-12-03 [Process]: `/agent ship` is the owner's "yes, send this out": no review; every check on fntophub; a failing check fixed by AGENT_MODEL (only what fails, never a weakened test; at most 3 rounds, about US$4); then a squash merge as the owner (branch rules still apply), the branch deleted, the linked issue closed and open threads resolved ("shipped by owner"). On an issue it builds the ticket first. One Discord message; when the checks still fail, one short comment and `ship-failed`. The bot still never deploys: the auto-release timer ships main.
 - 2026-12-03 [Process]: the bot comments on an issue only when the owner runs a command there (`/agent veto`, `/agent tix`, `/agent triage`); the ticket check on every new issue is dropped and runs only inside `/agent tix`. `/agent tickets` is renamed `/agent triage`.
 - 2026-12-03 [Process]: `/agent triage` works from a comment on any issue or pull request, open or closed, and from the Actions Run workflow button (also `wiki`); its TL;DR goes on that item and on the tracking issue.
 - 2026-12-03 [Process]: the bot runs unattended: rate limits are waited out and runs resumed, a missing deployment falls back (`*_FALLBACK` variables), a refused key or token stops with one Discord alert, the context pack is checked per job with a last good copy, reruns go on from the state in the summary comment, stuck items are re-queued once, `/agent cancel` stops a job, the spend warns at 80% and refuses at 100%, a daily health check runs, and the command-line agents are pinned (`agent/versions.env`). What each alert means: `.github/agent/RUNBOOK.md`.
+- 2026-12-03 [Process]: the shared spend cap is raised to $500 (AGENT_CAP); the models stay as they are.
 
 ## Dependencies and their docs
 
@@ -84,9 +69,39 @@ From `.github/agent/deps.md` (written by `agent/deps-docs.py`).
 
 | Package | Version | Docs |
 |---|---|---|
-| `solid-js` | `1.9.20` | [docs.solidjs.com/llms.txt](https://docs.solidjs.com/llms.txt) |
-| `vite` | `7.3.8` | [vite.dev/llms.txt](https://vite.dev/llms.txt) |
-| `vite-plugin-solid` | `2.11.17` | [docs.solidjs.com/llms.txt](https://docs.solidjs.com/llms.txt) |
+| `@axe-core/playwright` | `4.14.1` | [github.com](https://github.com/dequelabs/axe-core/blob/v4.14.1/doc/API.md) |
+| `@fontsource-variable/hanken-grotesk` | `5.3.0` | [fontsource.org](https://fontsource.org/fonts/hanken-grotesk) |
+| `@fontsource-variable/jetbrains-mono` | `5.3.0` | [fontsource.org](https://fontsource.org/fonts/jetbrains-mono) |
+| `@mantine/charts` | `8.3.18` | [v8.mantine.dev/llms.txt](https://v8.mantine.dev/llms.txt) |
+| `@mantine/core` | `8.3.18` | [v8.mantine.dev/llms.txt](https://v8.mantine.dev/llms.txt) |
+| `@mantine/dates` | `8.3.18` | [v8.mantine.dev/llms.txt](https://v8.mantine.dev/llms.txt) |
+| `@mantine/form` | `8.3.18` | [v8.mantine.dev/llms.txt](https://v8.mantine.dev/llms.txt) |
+| `@mantine/hooks` | `8.3.18` | [v8.mantine.dev/llms.txt](https://v8.mantine.dev/llms.txt) |
+| `@mantine/modals` | `8.3.18` | [v8.mantine.dev/llms.txt](https://v8.mantine.dev/llms.txt) |
+| `@mantine/notifications` | `8.3.18` | [v8.mantine.dev/llms.txt](https://v8.mantine.dev/llms.txt) |
+| `@mantine/spotlight` | `8.3.18` | [v8.mantine.dev/llms.txt](https://v8.mantine.dev/llms.txt) |
+| `@mantine/tiptap` | `8.3.18` | [v8.mantine.dev/llms.txt](https://v8.mantine.dev/llms.txt) |
+| `@playwright/test` | `1.65.2` | [playwright.dev](https://playwright.dev/docs/intro) [playwright.dev](https://playwright.dev/docs/api/class-playwright) |
+| `@testing-library/react` | `16.3.3` | [github.com](https://github.com/testing-library/react-testing-library#readme) |
+| `@testing-library/user-event` | `14.6.14` | [github.com](https://github.com/testing-library/user-event#readme) |
+| `@tiptap/extension-image` | `3.35.1` | [tiptap.dev/llms.txt](https://tiptap.dev/llms.txt) [tiptap.dev](https://tiptap.dev/docs/editor/getting-started/overview) |
+| `@tiptap/markdown` | `3.35.1` | [tiptap.dev/llms.txt](https://tiptap.dev/llms.txt) [tiptap.dev](https://tiptap.dev/docs/editor/getting-started/overview) |
+| `@tiptap/pm` | `3.35.1` | [tiptap.dev/llms.txt](https://tiptap.dev/llms.txt) [tiptap.dev](https://tiptap.dev/docs/editor/getting-started/overview) |
+| `@tiptap/react` | `3.35.1` | [tiptap.dev/llms.txt](https://tiptap.dev/llms.txt) [tiptap.dev](https://tiptap.dev/docs/editor/getting-started/overview) |
+| `@tiptap/starter-kit` | `3.35.1` | [tiptap.dev/llms.txt](https://tiptap.dev/llms.txt) [tiptap.dev](https://tiptap.dev/docs/editor/getting-started/overview) |
+| `@tiptap/static-renderer` | `3.35.1` | [tiptap.dev/llms.txt](https://tiptap.dev/llms.txt) [tiptap.dev](https://tiptap.dev/docs/editor/getting-started/overview) |
+| `@vitejs/plugin-react` | `6.3.1` | [github.com](https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#readme) |
+| `@xyflow/react` | `13.0.3` | [reactflow.dev/llms.txt](https://reactflow.dev/llms.txt) [reactflow.dev](https://reactflow.dev/api-reference) |
+| `ag-grid-community` | `36.3.0` | [www.ag-grid.com](https://www.ag-grid.com/archive/36.3.0/react-data-grid/) [www.ag-grid.com/llms.txt](https://www.ag-grid.com/llms.txt) |
+| `ag-grid-react` | `36.3.0` | [www.ag-grid.com](https://www.ag-grid.com/archive/36.3.0/react-data-grid/) [www.ag-grid.com/llms.txt](https://www.ag-grid.com/llms.txt) |
+| `dayjs` | `1.11.19` | [day.js.org](https://day.js.org) |
+| `jsdom` | `31.0.1` | [github.com](https://github.com/jsdom/jsdom#readme) |
+| `react` | `19.3.1` | [react.dev/llms.txt](https://react.dev/llms.txt) |
+| `react-dom` | `19.3.1` | [react.dev/llms.txt](https://react.dev/llms.txt) |
+| `recharts` | `3.11.3` | [github.com](https://github.com/recharts/recharts) |
+| `vite` | `8.4.1` | [vite.dev/llms.txt](https://vite.dev/llms.txt) |
+| `vitest` | `5.1.2` | [vitest.dev/llms.txt](https://vitest.dev/llms.txt) [vitest.dev](https://vitest.dev/api/) |
+| `zustand` | `5.1.0` | [zustand.docs.pmnd.rs/llms.txt](https://zustand.docs.pmnd.rs/llms.txt) |
 
 ### PyPI: machine/pyproject.toml
 

@@ -36,7 +36,7 @@ There are eight ways in, and no other.
 | remove | take an object in the bin away for good, or cancel a job |
 | sweep | delete bytes that no version names any more; the server does not take it from outside |
 
-A push works out the smallest change, checks that the caller may write each part of it, checks the result against the rules of its kind, and lands whole or not at all. Two people who change different pieces both land. Where both change the same piece, a writer who said which version they read is refused, with what it was, what it is and what was wanted. One who did not say so lands, and the history keeps what was there before. A change within the poster's rights applies at once; one beyond them is refused. Store.approval_waits (off) restores an older behaviour no longer used.
+A push works out the smallest change, checks that the caller may write each part of it, checks the result against the rules of its kind, and lands whole or not at all. Two people who change different pieces both land. Where both change the same piece, a writer who said which version they read is refused, with what it was, what it is and what was wanted. One who did not say so lands, and the history keeps what was there before. A change within the poster's rights applies at once; one beyond them is refused. `Store.approval_waits` (off) restores an older behaviour no longer used.
 
 The rules are in `app/store.py`, with `app/checks.py`, `app/copies.py` and `app/runs.py` beside it. Who may do what is on [access](access.md).
 
@@ -103,7 +103,7 @@ Sprout's model is asked through one of two hosted providers' APIs, picked by `CR
 
 ## The screens
 
-The screens are a SolidJS app in `web`, being ported to React 19 + Mantine 8 in `web/react` on branch `port/react`. The Dec 18 executive demo runs on Solid `main`; the port is not deployed before then. 10 of the 11 batch tickets (#851–#861) are closed. A frame holds them: the top bar, the library's tree on the left, pages such as Spaces (the one explorer — there is no Home), the Inbox and Search in the middle, and the dock on the right, with Sprout, Details and the Inbox. Desktop only: no phone layout. A view opens one object, and there is a view for each kind people open; Word, Excel and PowerPoint share the editor's. Every read and change is one of the calls above. What a person types is a draft in their own browser until they save it as one version. What they have open is a settings object, so it follows them to another browser.
+The screens are a SolidJS app in `web`, being ported to React 19 + Mantine 8 in `web/react` on branch `port/react`. The Dec 18 executive demo runs on Solid `main`; the port is not deployed before then. 0 of the 11 batch tickets (#851–#861) are closed. A frame holds them: the top bar, the library's tree on the left, pages such as Spaces (the one explorer — there is no Home), the Inbox and Search in the middle, and the dock on the right, with Sprout, Details and the Inbox. Desktop only: no phone layout. A view opens one object, and there is a view for each kind people open; Word, Excel and PowerPoint share the editor's. Every read and change is one of the calls above. What a person types is a draft in their own browser until they save it as one version. What they have open is a settings object, so it follows them to another browser.
 
 ## The path of a change
 
@@ -117,4 +117,4 @@ What happens from a person's typing to the tables:
 6. `_write` in store.py keeps the change, the object's new row, its words for search and its job, through `app/tables.py`, and queues an index job when its prose changed.
 7. A refusal is kept as a failed job. Any other error leaves nothing behind.
 
-The back end is at `d7071dd` on Python 3.12.13 with 15,682 lines of Python across `app/`. It holds 347 test cases. The stack is final: React 19 + Vite, Mantine 8, AG Grid Community, React Flow for maps, Tiptap for CRAFT text documents, zustand for client state, and Collabora unchanged for Office files.
+The back end is at `0470d8e` on Python 3.12.13 with 15,812 lines of Python across `app/`. It holds 348 test cases. The stack is final: React 19 + Vite, Mantine 8, AG Grid Community, React Flow for maps, Tiptap for CRAFT text documents, zustand for client state, and Collabora unchanged for Office files.

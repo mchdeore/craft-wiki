@@ -8,7 +8,7 @@ The Dec 18 executive demo runs on Solid `main` (owner decision 2026-12-03). The 
 
 ### React port server
 
-The front end is being ported from SolidJS to React 19 + Mantine 8 (`web/react`, branch `port/react`). 10 of 11 batch tickets (#851–#861) are closed. The 11th (#861) covers parity proof, Playwright walk, axe scan and cutover. The remaining open port-criteria tickets (#841–#850) and issues #862–#863 are left to the port pipeline.
+The front end is being ported from SolidJS to React 19 + Mantine 8 (`web/react`, branch `port/react`). 0 of 11 batch tickets (#851–#861) are closed. The port-criteria issues (#841–#850) and issues #862–#863 are left to the port pipeline.
 
 ### Storage, SQL and operations
 

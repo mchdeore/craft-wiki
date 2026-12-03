@@ -11,12 +11,12 @@ How CRAFT is worked on: where it runs, how a change ships, what it is held to, a
 ## How a change ships
 
 1. A pull request, for one change.
-2. The agent's automated review: it reads every changed line for bugs and for simpler code, and leaves each finding as a thread. Only nits or nothing prompts the merge gate; otherwise the owner is assigned and his review requested.
-3. The merge gate: it merges the pull request onto the newest main, runs the four checks below, and squash-merges it when all pass, the review has finished and every thread is resolved.
+2. The agent's automated review (critique only): it reads every changed line for bugs and for simpler code, and leaves each finding as a thread. Only nits or nothing prompts the merge gate; otherwise the owner is assigned and his review requested, and a Discord message is sent. No automatic fix rounds run.
+3. The merge gate on fntophub: when all checks pass, the review has finished and every thread is resolved, it squash-merges the pull request onto the newest main.
 4. The image: a merge to main runs the checks again and builds the image, kept under its commit.
-5. The live VM: a timer runs `deploy/pull` every 3 minutes. It deploys the newest main once its image is built, and puts the one before back if it does not come up ([deploying](running.md#deploying)).
+5. The live VM: an auto-release timer runs `deploy/pull` every 3 minutes. It deploys the newest main once its image is built, and puts the one before back if it does not come up ([deploying](running.md#deploying)).
 
-Only the gate merges. Who does what is on [agents and automation](agents.md).
+Only the gate merges. The owner may use `/agent ship` to fast-track a pull request: no review, only the checks on fntophub; when they pass, the bot squash-merges as the owner (branch rules still apply), closes the linked issue and deletes the branch. The auto-release timer still ships main — the bot never deploys. Who does what is on [agents and automation](agents.md).
 
 ## Ideals
 
@@ -32,6 +32,7 @@ Only the gate merges. Who does what is on [agents and automation](agents.md).
 - The executive demo is on 2026-12-18. Until then, small pull requests that are easy to undo.
 - A broken main is the worst outcome: nothing merges that has not passed every check on top of the newest main.
 - The Dec 18 demo runs on Solid `main`; the React port is not deployed before then.
+- The front end is being ported from SolidJS to React 19 + Mantine 8 in `web/react`, on branch `port/react`, batch by batch (#851–#861). None of that goes to production before the demo.
 - No ONLYOFFICE: Word, Excel and PowerPoint open in [the CRAFT editor](documents.md).
 - PowerPoint work waits until after the demo.
 
@@ -53,6 +54,7 @@ The map of the repository is in its `README.md`, and the map of the screens in `
 | `scripts/dev screens` | builds the screens, then draws each panel and view once |
 | `python3 app/design/check.py` | the design files: every example replays, and what they declare holds |
 | `npm run build && node check.mjs`, in `web` | builds the screens, then draws every panel and view once over a stand-in library |
+| `cd web/react && npx vitest run --maxWorkers=4` | the React port's test suite (on branch `port/react`) |
 | `machine/prove` | the launcher on this host, against hostile code; it needs `/dev/kvm` and the built image, and no other may run beside it |
 | `scripts/speed` | how fast search, history and what a person does are in a large library, in the test database whose address is in `CRAFT_TEST_DATABASE`; `scripts/dev database` starts one and says it |
 
@@ -68,7 +70,7 @@ Cases are in `app/tests`, by topic. A case is a function under the sentence it a
 2. Change the code. Keep it short, in plain words, like the code around it. Remove before adding.
 3. Add a case when there is behaviour to hold. Give it a name that says what is true.
 4. Run `scripts/check` and `scripts/dev test db`, `scripts/dev screens` when the screens changed, and `python3 app/design/check.py` when a design file did.
-5. Open a pull request. The agent reviews it and the merge gate merges it ([how a change ships](#how-a-change-ships)). After a change to `machine/` or to what reads a file (`readers.py`, `office.py`, `keys.py` and `values.py` in `app/`), put the fingerprint the machine workflow says in `machine/print`, or the host goes on with the machine it has.
+5. Open a pull request. The agent reviews it (critique only) and labels it `agent-approved` (only nits or nothing) or `needs-owner` (otherwise, the owner assigned and his review requested). The owner may then ask `/agent fix <direction>` to fix open threads, or `/agent ship` to fast-track it. The merge gate merges it ([how a change ships](#how-a-change-ships)). After a change to `machine/` or to what reads a file (`readers.py`, `office.py`, `keys.py` and `values.py` in `app/`), put the fingerprint the machine workflow says in `machine/print`, or the host goes on with the machine it has.
 
 Some rules hold everywhere:
 
@@ -111,12 +113,12 @@ Ask the owner first: a job's name is in the design files.
 | Workflow | When | What it does |
 |---|---|---|
 | `checks` | each pull request, and main | the checks of the merge gate |
-| `agent` | each pull request, and on the owner's `/agent` commands | automated review (critique only; labels `agent-approved` or `needs-owner`), `agent fix`, `agent ship`, `agent tix`, `agent wiki` and the other commands; see [agents](agents.md) |
+| `agent` | each pull request (on open or push), and on the owner's `/agent` commands | automated review (critique only; labels `agent-approved` or `needs-owner` and requests the owner's review on the latter), `/agent fix`, `/agent ship`, `/agent tix`, `/agent triage`, `/agent wiki`, `/agent veto`, `/agent ideals` and the other commands; see [agents](agents.md) |
 | `agent-watch` | every 5 minutes | re-queues stuck agent items |
 | `agent-health` | daily | checks the agent system is working |
 | `image` | a merge to main | runs the checks in memory and on PostgreSQL, builds `craft` and keeps it under its commit |
 | `machine` | a merge that changes the machine, what reads a file or the workflow, each month, and by hand | builds `craft-machine` and keeps it under its fingerprint |
 | `deps` | each pull request | checks that `.github/agent/deps.md` matches the manifests |
-| `wiki` | after every fifth merge, and by hand | rewrites this site from what main changed; see [agents](agents.md) |
+| `wiki` | after every fifth merge to main, and by hand | rewrites this site from what `main` changed; see [agents](agents.md) |
 
 No workflow deploys, and this site needs none ([how it is published](EDITING.md#how-it-is-published)). The host that runs CRAFT fetches what was built, or builds it from the commit ([deploying](running.md#deploying)).

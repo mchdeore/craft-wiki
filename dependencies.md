@@ -20,11 +20,18 @@ Without a database the app needs Python alone.
 
 | What | Version | Why | Named in |
 |---|---|---|---|
-| SolidJS | 1.9.20 | draws the screens; the one package that reaches the browser | `web/package.json`, locked in `web/package-lock.json` |
-| Vite | 7.3.8 | builds the screens, and serves them while developing | the same |
-| vite-plugin-solid | 2.11.17 | lets Vite build Solid's components | the same |
+| React | 19.3.1 | draws the screens; the one package that reaches the browser | `web/package.json`, locked in `web/package-lock.json` |
+| Vite | 8.4.1 | builds the screens, and serves them while developing | the same |
+| Mantine | 8.3.18 | components and hooks | the same |
+| AG Grid Community | 36.3.0 | data grids (no Enterprise; our own paste handler) | the same |
+| React Flow (`@xyflow/react`) | 13.0.3 | maps and graphs | the same |
+| Tiptap (`@tiptap/react` and extensions) | 3.35.1 | CRAFT text documents and notebook notes | the same |
+| zustand | 5.1.0 | client state | the same |
+| recharts | 3.11.3 | charts | the same |
+| dayjs | 1.11.19 | dates and times | the same |
+| Fontsource (Hanken Grotesk, JetBrains Mono) | 5.3.0 | fonts | the same |
 
-The front end is being ported to React 19 + Mantine 8 in `web/react` (branch `port/react`). The Dec 18 executive demo runs on Solid `main`; the port is not deployed before then. The final stack (decided 2026-12-03, #835): React 19 + Vite, Mantine 8, AG Grid Community (our own paste handler, no Enterprise), React Flow for maps, Tiptap for CRAFT text documents and notebook notes, zustand for client state, and Collabora unchanged for Office files. No other library without the owner (#841).
+This is the final stack, decided 2026-12-03 (#835). The front end was ported from SolidJS (`web/src`) to React + Mantine in `web/react` (branch `port/react`). The Dec 18 executive demo runs on Solid `main`; the port is not deployed before then. No other library without the owner (#841).
 
 ## The CRAFT editor
 
@@ -77,4 +84,4 @@ Optional: one model answers for Sprout and one makes vectors. They are named in 
 
 ## The agent system
 
-The agent bot runs on fntophub with two Azure-hosted models (AGENT_MODEL, AGENT_REVIEW_MODEL, AGENT_WIKI_MODEL), pinned command-line agents (`agent/versions.env`) and a shared monthly spend cap of US$140. Before using a library API, read the pinned version's docs from `.github/agent/deps.md`; don't rely on memory. Each command runs its own role (`.github/agent/roles/`). The bot never deploys or ships, and never touches production, the gate database or the k8s craft namespaces.
+The agent bot runs on fntophub with three Azure-hosted models (AGENT_MODEL, AGENT_REVIEW_MODEL, AGENT_WIKI_MODEL), pinned command-line agents (`agent/versions.env`) and a shared monthly spend cap of US$500 (raised from $140 on 2026-12-03, #890). Before using a library API, read the pinned version's docs from `.github/agent/deps.md`; don't rely on memory. Each command runs its own role (`.github/agent/roles/`). The bot never deploys or ships, and never touches production, the gate database or the k8s craft namespaces.

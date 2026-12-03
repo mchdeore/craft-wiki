@@ -31,7 +31,7 @@ The owner triggers these by commenting `/agent` on an issue or pull request:
 
 ### Wiki updates
 
-After every fifth merge to `main`, the wiki is rewritten in full. The Quickview page's figures are computed by `agent/quickview.py`; the other pages are written by the wiki model (`AGENT_WIKI_MODEL`). All pages following `EDITING.md` and the facts gathered from the code.
+After every fifth merge to `main`, the wiki is rewritten in full. The Quickview page's figures are computed by `agent/quickview.py`; the other pages are written by the wiki model (`AGENT_WIKI_MODEL`). All pages follow `EDITING.md` and the facts gathered from the code.
 
 ## What the bot does not do
 
@@ -50,7 +50,7 @@ After every fifth merge to `main`, the wiki is rewritten in full. The Quickview 
 | Models | `AGENT_MODEL`, `AGENT_REVIEW_MODEL`, `AGENT_WIKI_MODEL` (owner's Azure); no GitHub Models |
 | Agent version | Pinned in `agent/versions.env` |
 | Command-line agents | Pinned in `agent/versions.env` |
-| Spend cap | US$140/month shared with the React port |
+| Spend cap | US$500/month shared with the React port (`AGENT_CAP`) |
 | Warnings | 80% spent = Discord warning; 100% = commands refused |
 | Tokens | `OWNER_TOKEN` (for GitHub writes), `AGENT_API_KEY` (for model calls) |
 | Context | Copied from `main` at job start; falls back to `~/agent-work/context-lkg` if broken |
@@ -107,7 +107,7 @@ The bot runs unattended:
 
 | Metric | Value |
 |---|---|
-| Agent spend this month | C$0.17 (US$0.12) |
-| Context stamp | `ideals v2 · decisions 2026-12-03 · deps bbe9c0f · pack e3596c2` |
-| Last 5 merges | `d7071dd` (versions.env fix), `403a146` (read access), `b3df4ac` (glossary), `ac7411e` (review loop), `a5caae1` (demo walk) |
+| Agent spend this month | C$2.59 (US$1.82) |
+| Context stamp | `ideals v2 · decisions 2026-12-03 · deps a6834f0 · pack 42bb317` |
+| Last 5 merges | `0470d8e` (spend cap $500), `5d49f9a` (React port), `94a72ae` (fix review), `9f17508` (setup uv), `8f5f05d` (checks on fntophub) |
 | Last release | `release-2026-12-03-4` |
