@@ -24,6 +24,8 @@ Without a database the app needs Python alone.
 | Vite | 7.3.8 | builds the screens, and serves them while developing | the same |
 | vite-plugin-solid | 2.11.17 | lets Vite build Solid's components | the same |
 
+The front end is being ported to React 19 + Mantine 8 in `web/react` (branch `port/react`). The Dec 18 executive demo runs on Solid `main`; the port is not deployed before then. The final stack (decided 2026-12-03, #835): React 19 + Vite, Mantine 8, AG Grid Community (our own paste handler, no Enterprise), React Flow for maps, Tiptap for CRAFT text documents and notebook notes, zustand for client state, and Collabora unchanged for Office files. No other library without the owner (#841).
+
 ## The CRAFT editor
 
 | What | Version | Why | Named in |
@@ -72,3 +74,7 @@ The agents that review and build CRAFT are on [their own page](agents.md).
 ## Hosted models
 
 Optional: one model answers for Sprout and one makes vectors. They are named in the settings (`.env.example`) and asked over HTTPS with no library of their makers. `CRAFT_MODEL_API` picks which of two hosted providers' APIs Sprout's is asked through.
+
+## The agent system
+
+The agent bot runs on fntophub with two Azure-hosted models (AGENT_MODEL, AGENT_REVIEW_MODEL, AGENT_WIKI_MODEL), pinned command-line agents (`agent/versions.env`) and a shared monthly spend cap of US$140. Before using a library API, read the pinned version's docs from `.github/agent/deps.md`; don't rely on memory. Each command runs its own role (`.github/agent/roles/`). The bot never deploys or ships, and never touches production, the gate database or the k8s craft namespaces.

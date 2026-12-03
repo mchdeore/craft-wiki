@@ -2,6 +2,31 @@
 
 What CRAFT does not do yet. The other pages say what it does now.
 
+## After Dec 18
+
+The Dec 18 executive demo runs on Solid `main` (owner decision 2026-12-03). The items below are planned for after it.
+
+### React port server
+
+The front end is being ported from SolidJS to React 19 + Mantine 8 (`web/react`, branch `port/react`). 10 of 11 batch tickets (#851–#861) are closed. The 11th (#861) covers parity proof, Playwright walk, axe scan and cutover. The remaining open port-criteria tickets (#841–#850) and issues #862–#863 are left to the port pipeline.
+
+### Storage, SQL and operations
+
+| What | Now | Planned | Tracking |
+|---|---|---|---|
+| Per-object PostgreSQL tables | all objects in one library | per-object tables for growth and isolation | #508, #507 |
+| Staging environment | dev namespace on the cluster, made by `deploy/dev` | a full staging namespace, production CI | #676, #714 |
+| Thinning and deleting for good | objects are put in the bin; only the owner may remove for good | storage growth limits and permanent delete | #507 |
+
+### Agent, security and sharing
+
+| What | Now | Planned | Tracking |
+|---|---|---|---|
+| Sprout proposals reviewed in Changes | proposals are posted as changes; they wait, and a person applies or declines them in Changes (`views/Changes.jsx`, `app/agent.py`) | same, once the port lands | #516 (Plan 10) |
+| Approval wait per space | not built; `Store.approval_waits` is off (owner decision 2026-12-03, #816) | open decision (#803) | #803 |
+| Audit log | no audit log | tracked for design | #558 |
+| Run SQL per person | SQL runs as the library read | per-person permissions in SQL | #508 |
+
 ## Deferred
 
 Put off, or not decided yet.
@@ -9,12 +34,13 @@ Put off, or not decided yet.
 | What | Now |
 |---|---|
 | Running a skill's steps as a workflow, with a screen to build and follow one | Sprout follows a skill for one message, and only proposes changes |
-| Making a PowerPoint file from **+ New** | one uploaded is read and opened in the CRAFT editor |
-| Schedules that queue jobs, as the person who last changed them | the kind is designed; nothing acts on it |
-| Email in and out | the kind is designed; nothing reads or sends one |
+| Making a PowerPoint file from **+ New** | one uploaded is read and opened in the CRAFT editor (PowerPoint work waits until after Dec 18, owner decision 2026-12-03) |
+| Schedules that queue jobs, as the person who last changed them | the kind is designed (`app/design/content.schedule.json`); nothing acts on it |
+| Email in and out | the kind is designed (`app/design/content.email.json`); nothing reads or sends one |
 | A vector for each section of a long object | one vector stands for a whole object, made from its first part |
 | Keeping a notebook's variables alive for a short time between runs | each run starts fresh |
 | A nightly check that replays a sample of objects | each read of a past version checks the copy it starts from |
+| Comparing two different documents (not two versions of one) | only two versions of an object can be compared | #743 |
 
 ## Vision
 

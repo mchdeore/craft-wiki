@@ -17,13 +17,13 @@ Everything is an object: a text, a table, a space, a conversation, a person's se
 
 A kind is a file of data in `app/design`. It says what the content may hold, what text it exposes and what is checked. It holds no code. `app/design/envelope.json` says what all kinds share.
 
-A link between objects is an edge on the map of a space, from one object or a part of it to another. Each end is pinned to what its part held when it was drawn: a fingerprint of the part, or the version of a whole object. Whether an end is stale or broken is worked out on each read of the map, never kept. A document's parameters are part of its content, under ids that never change, so a link to one survives a rename.
+A link between objects is an edge on the map of a space, from one object or a part of it to another. Each end is pinned to what its part held when it was drawn: a fingerprint of the part, or the version of a whole object. Whether an end is stale or broken is worked out on each read of the map, never kept. A document's values (parameters) are part of its content, under ids that never change, so a link to one survives a rename.
 
 Every change is kept as a version: what changed, who made it, when and why. Any older version that was not squashed is read back by replaying the changes. Copies, merges and restores are versions too.
 
 ## The calls
 
-There are nine ways in, and no other.
+There are eight ways in, and no other.
 
 | Call | What it does |
 |---|---|
@@ -32,12 +32,11 @@ There are nine ways in, and no other.
 | find | search by words, meaning, fields or SQL |
 | push | change an object or make one; also copies, merges, restores and imports |
 | run | ask for a job |
-| convert | make a table from a sheet of a workbook, or a workbook from a table, as a new object |
 | squash | make an object's early changes into one |
 | remove | take an object in the bin away for good, or cancel a job |
 | sweep | delete bytes that no version names any more; the server does not take it from outside |
 
-A push works out the smallest change, checks that the caller may write each part of it, checks the result against the rules of its kind, and lands whole or not at all. Two people who change different pieces both land. Where both change the same piece, a writer who said which version they read is refused, with what it was, what it is and what was wanted. One who did not say so lands, and the history keeps what was there before.
+A push works out the smallest change, checks that the caller may write each part of it, checks the result against the rules of its kind, and lands whole or not at all. Two people who change different pieces both land. Where both change the same piece, a writer who said which version they read is refused, with what it was, what it is and what was wanted. One who did not say so lands, and the history keeps what was there before. A change within the poster's rights applies at once; one beyond them is refused. Store.approval_waits (off) restores an older behaviour no longer used.
 
 The rules are in `app/store.py`, with `app/checks.py`, `app/copies.py` and `app/runs.py` beside it. Who may do what is on [access](access.md).
 
@@ -91,7 +90,7 @@ Word, Excel and PowerPoint files are edited in Collabora Online, run unchanged a
 
 1. A screen asks the server's `office` call for an object. It is given the editor's address and a token, signed by the server, that names the person, the object and the version they opened, and lasts ten hours.
 2. The page posts the token into the editor's frame. The editor asks CRAFT, with that token, what the file is, and for its bytes. Every read is the person's own call, so a reader is told they may only read.
-3. On each save, the editor gives the whole file back. It is sent over the object as an upload is: a new version in the person's name, then read by an import job like any file. The object's parameters are carried over.
+3. On each save, the editor gives the whole file back. It is sent over the object as an upload is: a new version in the person's name, then read by an import job like any file. The object's values (parameters) are carried over.
 4. A save over a version that is no longer the newest is a clash, and the editor asks the person what to do.
 
 Nothing writes a token, or what a file holds, to a log.
@@ -104,16 +103,18 @@ Sprout's model is asked through one of two hosted providers' APIs, picked by `CR
 
 ## The screens
 
-The screens are a SolidJS app in `web`. A frame holds them (`web/src/frame`): the top bar, the library's tree on the left, pages such as Home, the Inbox and Search in the middle, and the dock on the right, with Sprout, Details and the Inbox. A view opens one object, and there is a view for each kind people open; Word, Excel and PowerPoint share the editor's. Every read and change is one of the calls above. What a person types is a draft in their own browser until they save it as one version. What they have open is a settings object, so it follows them to another browser.
+The screens are a SolidJS app in `web`, being ported to React 19 + Mantine 8 in `web/react` on branch `port/react`. The Dec 18 executive demo runs on Solid `main`; the port is not deployed before then. 10 of the 11 batch tickets (#851–#861) are closed. A frame holds them: the top bar, the library's tree on the left, pages such as Spaces (the one explorer — there is no Home), the Inbox and Search in the middle, and the dock on the right, with Sprout, Details and the Inbox. Desktop only: no phone layout. A view opens one object, and there is a view for each kind people open; Word, Excel and PowerPoint share the editor's. Every read and change is one of the calls above. What a person types is a draft in their own browser until they save it as one version. What they have open is a settings object, so it follows them to another browser.
 
 ## The path of a change
 
 What happens from a person's typing to the tables:
 
-1. What they type is kept as a draft by `web/src/draft.js`. Commit asks for the object's version, reads the object again if that is not the one on screen, and sends only the pieces they changed, as one push, under the one note.
+1. What they type is kept as a draft by `web/src/draft.js` (or the equivalent in the React port). Commit asks for the object's version, reads the object again if that is not the one on screen, and sends only the pieces they changed, as one push, under the one note.
 2. `web/src/library/ask.js` sends it, with the session and the name of whose screen it is.
 3. `app/server.py` finds out who asks before it reads the body, looks once more after it, and makes the call.
 4. `app/pg.py` makes the call one transaction, under the library's lock. In a folder it is written to the file of calls.
 5. `push` in `app/store.py` looks whether the asker may read the object, works out the smallest change, and looks whether they may write each path in it. `check` in `app/checks.py` then holds it to the rules of its kind.
 6. `_write` in store.py keeps the change, the object's new row, its words for search and its job, through `app/tables.py`, and queues an index job when its prose changed.
 7. A refusal is kept as a failed job. Any other error leaves nothing behind.
+
+The back end is at `d7071dd` on Python 3.12.13 with 15,682 lines of Python across `app/`. It holds 347 test cases. The stack is final: React 19 + Vite, Mantine 8, AG Grid Community, React Flow for maps, Tiptap for CRAFT text documents, zustand for client state, and Collabora unchanged for Office files.
