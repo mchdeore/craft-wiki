@@ -1,6 +1,6 @@
 # Quickview
 
-Figures for `main` at `176805b`, computed by `agent/quickview.py` on 2026-12-04 08:11 UTC. No figure here is written by a model.
+Figures for `main` at `691e347`, computed by `agent/quickview.py` on 2026-12-04 08:37 UTC. No figure here is written by a model.
 
 ## Lines of code
 
@@ -8,16 +8,16 @@ Figures for `main` at `176805b`, computed by `agent/quickview.py` on 2026-12-04 
 |---|---|---|
 | CSS | 0 | 1130 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 10331 |
+| JavaScript | 0 | 10434 |
 | JavaScript (JSX) | 0 | 15332 |
-| Python | 16602 | 44 |
+| Python | 16668 | 114 |
 | SQL | 96 | 0 |
-| Shell | 0 | 88 |
-| **All** | 16698 | 26953 |
+| Shell | 0 | 121 |
+| **All** | 16764 | 27159 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 381
+- Back-end cases (`@case` in `app/tests`): 384
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,11 +27,11 @@ Figures for `main` at `176805b`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Last five merges
 
-- `176805b` 2026-12-04: Open schedules with run times and a Run now button (#956)
-- `a3a576d` 2026-12-04: Use one file tree for every space (#947)
-- `44b7db2` 2026-12-04: Add CodeMirror editing and formatted notes to notebooks (#957)
-- `00bcf51` 2026-12-04: Stabilize the CRAFT editor layout and opening zoom (#943)
-- `25ca42b` 2026-12-04: Recover from failed reads of map contents (#920)
+- `691e347` 2026-12-04: Isolate seeded browser sign-ins and fix the PostgreSQL test fixture (#927)
+- `4b3744e` 2026-12-04: agent.yml: the runners that build can be widened with AGENT_BUILD_RUNS_ON (#978)
+- `6ee23e0` 2026-12-04: agent-watch: a closed pull request's running agent runs are cancelled too (#977)
+- `64d00f3` 2026-12-04: Agent roles: fix walls and keep moving, spend only what the ticket needs (#976)
+- `cde7208` 2026-12-04: Agent bot: find conflicts itself, rebase through fix runs, land work in order, unstick answer-only fixes, gate timeouts (#975)
 
 ## Last release
 
@@ -43,23 +43,23 @@ Figures for `main` at `176805b`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Agent spend this month
 
-C$450.97 (US$316.12)
+C$456.87 (US$320.25)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$450.97 | US$316.12 |, from the agent ledger.
+| 2026-12 | C$456.87 | US$320.25 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v3 · decisions 2026-12-04 · deps 14243e6 · pack f83507a`
+`context: ideals v3 · decisions 2026-12-04 · deps 14243e6 · pack 5c7c73a`
 
 Owner ideals: v3 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
-- 2026-12-04 [Process]: before its model call each run reserves its limit (`AGENT_RUN_MAX`) in the shared ledger, so of runs starting together near the cap at most one passes; a reservation ends at the run's next row or release, or after `AGENT_RESERVE_TTL_MIN` (270) minutes; Foundry's budget block stays the backstop. A runner off fntophub never sums its own local ledger: it reads fntophub's over ssh, and an unreadable ledger holds the run (#910, #911).
 - 2026-12-04 [Process]: this replaces "Otherwise `needs-owner` ... no automatic fix rounds" above. The bot never waits on the owner: review findings start an automatic `/agent fix` (at most AGENT_AUTOFIX_ROUNDS, default 2, a pull request, then `agent-stuck` for the orchestrator), and every choice or assumption it makes is recorded in its "Decisions I made" table or a "Decision recorded" comment, which the owner corrects with `/agent fix <choice>`.
 - 2026-12-04 [Notebooks]: Jupyter notebooks (`.ipynb`) are the only files CRAFT runs, so there is one maintained base. Other code files (`.py`, `.sql`, `.r` and so on) open read-only in the numbered plain editor, with no Run. Running them waits for an owner decision. This supersedes #868's "every code file runs in the Playground" (#949).
 - 2026-12-04 [Notebooks]: outputs are temporary and vanish when the kernel restarts or the notebook closes. There is no Save output button. To keep something, code writes it to the user's home drive (`craft.home`), and Home's "Add to space" ingests it as the user's object in a supported format (#949).
 - 2026-12-04 [Notebooks]: outputs are never stored. Data and code are saved, so any output can be made again by rerunning. A notebook version holds code cells, notes and inputs, never outputs, and nothing saves outputs on a timer or on Save. The existing output-to-picture path (`convert ... to "picture"` from a cell's output, and the Save… on a picture output) goes, replaced by writing to `craft.home` and Home's "Add to space" (#949).
+- 2026-12-04 [Process]: the bot fixes the walls it runs into and keeps going. A blocker in a file it may edit is fixed in the same change, smallest fix first, and named in the report. A blocker in its own rule or runner files (`agent/`, `.github/`, `.dx/`, `AGENTS.md`, `scripts/agent-setup`) is reported as one `WALL:` line with the proposed fix, and the orchestrator applies it by hand and gives the command again. The bot never edits those files itself, so it can't loosen its own cap or guards. Every run spends only what finishing the ticket needs.
 
 ## Dependencies and their docs
 

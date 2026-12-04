@@ -62,7 +62,7 @@ The map of the repository is in its `README.md`, and the map of the screens in `
 
 A word after the first two runs only the cases whose name holds it, or those of the file it names: `scripts/check equation`, `scripts/check app/tests/test_sql.py`. `scripts/check --list` lists them. They fail when a case fails, when none ran, and when a file of cases could not be read, and name at the end the cases that failed.
 
-The merge gate and the workflow `checks` run `scripts/check`, `scripts/check db`, `app/design/check.py`, `cd web && npm run check` and the seeded end-to-end checks.
+The merge gate and the workflow `checks` run `scripts/check`, `scripts/check db`, `app/design/check.py`, and `cd web && npm run check`. The seeded end-to-end checks are run separately when a change touches web files.
 
 Cases are in `app/tests`, by topic. A case is a function under the sentence it asserts. It makes every object it needs, so it runs alone, in any order and beside others: on Linux several run at once, so no two may use one port or one file. It goes above the last line of its file, which runs the cases that are there by then. No case asks a hosted model. The program inside a machine is run in the test's own process; one case does the same in real machines, says so, and is skipped where the host has none.
 

@@ -1,4 +1,3 @@
----
 # Roadmap
 
 What CRAFT does not do yet. The other pages say what it does now.
@@ -19,7 +18,7 @@ The Dec 18 demo runs on `main` with React 19 + Mantine 8. The items below are pl
 
 | What | Now | Planned | Tracking |
 |---|---|---|---|
-| Sprout proposals reviewed in Changes | proposals are posted as changes; they wait, and a person applies or declines them in Changes (`app/agent.py`, `app/store.py` `push post`) | same, once the port is settled | #797 |
+| Sprout proposals reviewed in Changes | proposals are posted as changes; they wait, and a person applies or declines them in Changes (`app/agent.py`, `app/store.py` `push post`) | same, once settled | #797 |
 | Approval wait per space | not built; `Store.approval_waits` is off (owner decision 2026-12-03, #816) | open decision (#803) | #803 |
 | Audit log | no audit log | tracked for design | #558 |
 | Run SQL per person | SQL runs as the library read (`app/sql.py`) | per-person permissions in SQL | #508 |

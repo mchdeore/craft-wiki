@@ -1,6 +1,6 @@
 # CRAFT
 
-CRAFT is a place for a small group to keep what it knows and work on it together: documents, tables, notebooks, files and conversations. Each is an object in one library. Every change is a version, and the library itself decides who may see what.
+CRAFT is a place for a small group to keep what it knows and work on it together: documents, tables, notebooks, files and conversations, each an object in one library. Every change is a version, and the library itself decides who may see what.
 
 You use it in a browser. Someone who looks after CRAFT makes your account; there is no sign-up.
 

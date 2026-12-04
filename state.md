@@ -22,8 +22,8 @@ CRAFT is a working back end (`app/`) and a React 19 + Mantine 8 front end (`web/
 
 ### Tests and code size
 
-- 381 back-end cases (`app/tests/`, `@case`).
-- 16 698 lines of Python in `app/`, 26 953 lines of JavaScript/JSX/CSS/HTML in `web/src/` (React now).
+- 384 back-end cases (`app/tests/`, `@case`).
+- 16 668 lines of Python in `app/`, 27 159 lines of JavaScript/JSX/CSS/HTML in `web/src/` (React now).
 - 0 React tests yet.
 
 ### The React port
@@ -50,7 +50,7 @@ The React port (formerly batches #851–#861) is merged: `web/src` is React 19 +
 
 ### Agent bot
 
-The bot runs on `fnhub` (two agent runners, CI) and `fntophub` (one agent runner, merge gate, ledger, local-state workflows) with one review per non-draft pull request (critique only). The owner's commands (`/agent fix`, `/agent ship`, `/agent tix`, `/agent veto`, `/agent triage`, `/agent ideals`, `/agent cancel`, `/agent wiki`) are handled by separate roles (`.github/agent/roles/`). The bot never deploys, never touches production, and uses a shared spend cap of C$500 (US$350.48 in the ledger). This month (2026-12): C$450.97 (US$316.12) spent.
+The bot runs on `fnhub` (two agent runners, CI) and `fntophub` (one agent runner, merge gate, ledger, local-state workflows) with one review per non-draft pull request (critique only). The owner's commands (`/agent fix`, `/agent ship`, `/agent tix`, `/agent veto`, `/agent triage`, `/agent ideals`, `/agent cancel`, `/agent wiki`) are handled by separate roles (`.github/agent/roles/`). The bot never deploys, never touches production, and uses a shared spend cap of C$500 (US$350.48 in the ledger). This month (2026-12): C$456.87 (US$320.25) spent.
 
 ### Last release
 
