@@ -1,6 +1,6 @@
 # Quickview
 
-Figures for `main` at `5074c82`, computed by `agent/quickview.py` on 2026-12-04 07:21 UTC. No figure here is written by a model.
+Figures for `main` at `c93d31e`, computed by `agent/quickview.py` on 2026-12-04 08:04 UTC. No figure here is written by a model.
 
 ## Lines of code
 
@@ -27,15 +27,15 @@ Figures for `main` at `5074c82`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Last five merges
 
-- `5074c82` 2026-12-04: Align demo dates and verify the database name through libpq (#921)
-- `9e8f5a7` 2026-12-04: Fit table columns and show full clipped values (#923)
-- `777ff86` 2026-12-04: Start Sprout conversations from the rail’s New menu (#936)
-- `5a32840` 2026-12-04: Add one-click My version actions (#944)
-- `8dc954d` 2026-12-04: CI: start the test database on a port the host says is free (#962)
+- `c93d31e` 2026-12-04: Decisions: notebooks are the only runnable files; outputs kept only through the home drive (#973)
+- `6d5b40f` 2026-12-04: Agent bot: start the next ticket when idle, ask rebases for conflicting PRs, unstick no-commit fixes (#970)
+- `c28143e` 2026-12-04: agent-watch: one waiting scan instead of a growing queue (#969)
+- `6d8c4e5` 2026-12-04: Document the agent bot commands (#907)
+- `a9e8cba` 2026-12-04: Add the ideal for grouping related controls (#965)
 
 ## Last release
 
-`release-2026-12-04-5`
+`release-2026-12-04-6`
 
 ## The React port
 
@@ -43,23 +43,23 @@ Figures for `main` at `5074c82`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Agent spend this month
 
-C$431.50 (US$302.47)
+C$445.45 (US$312.24)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$431.50 | US$302.47 |, from the agent ledger.
+| 2026-12 | C$445.45 | US$312.24 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v2 · decisions 2026-12-04 · deps a6834f0 · pack 7357d3f`
+`context: ideals v3 · decisions 2026-12-04 · deps a6834f0 · pack e3788a1`
 
-Owner ideals: v2 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
+Owner ideals: v3 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
-- 2026-12-04 [Front end and stack]: #887 is merged: `web/src` is React 19 + Mantine 8 on `main`, and the Solid front end is gone. Where the criteria name `web/react` or `port/react`, they mean `web/src` and `main`; the Dec 18 demo runs on `main`, which is React. This supersedes the 2026-12-03 lines that put the demo on Solid `main` and the port on `port/react`.
-- 2026-12-04 [Process]: no tracking issue and no Discord: this supersedes every earlier line that names either. The `agent:ready` label is retired.
 - 2026-12-04 [Process]: the bot's prompt carries the full criteria, `docs/feature-map.md` and `app/design/README.md` only for a change to `web/` or `app/` (and the wiki), an index otherwise; codex reads no `AGENTS.md` of its own. A model never commits: the runner commits with its `title`. A re-review under the same rules focuses on the commits after the last finished review and sees the open threads. Light jobs (`agent-watch`, `deps`, `agent-context`, the health report) run on fnhub; main's checks and image build only main's newest commit; a run never plans to spend past the cap; ledger corrections go in `ledger-adjust.tsv`.
 - 2026-12-04 [Process]: before its model call each run reserves its limit (`AGENT_RUN_MAX`) in the shared ledger, so of runs starting together near the cap at most one passes; a reservation ends at the run's next row or release, or after `AGENT_RESERVE_TTL_MIN` (270) minutes; Foundry's budget block stays the backstop. A runner off fntophub never sums its own local ledger: it reads fntophub's over ssh, and an unreadable ledger holds the run (#910, #911).
 - 2026-12-04 [Process]: this replaces "Otherwise `needs-owner` ... no automatic fix rounds" above. The bot never waits on the owner: review findings start an automatic `/agent fix` (at most AGENT_AUTOFIX_ROUNDS, default 2, a pull request, then `agent-stuck` for the orchestrator), and every choice or assumption it makes is recorded in its "Decisions I made" table or a "Decision recorded" comment, which the owner corrects with `/agent fix <choice>`.
+- 2026-12-04 [Notebooks]: Jupyter notebooks (`.ipynb`) are the only files CRAFT runs, so there is one maintained base. Other code files (`.py`, `.sql`, `.r` and so on) open read-only in the numbered plain editor, with no Run. Running them waits for an owner decision. This supersedes #868's "every code file runs in the Playground" (#949).
+- 2026-12-04 [Notebooks]: outputs are temporary and vanish when the kernel restarts or the notebook closes. There is no Save output button. To keep something, code writes it to the user's home drive (`craft.home`), and Home's "Add to space" ingests it as the user's object in a supported format (#949).
 
 ## Dependencies and their docs
 

@@ -13,7 +13,7 @@ How CRAFT is worked on: where it runs, how a change ships, what it is held to, a
 ## How a change ships
 
 1. A pull request, for one change.
-2. The agent's automated review (critique only): it reads every changed line for bugs and for simpler code, and leaves each finding as a thread. Only nits or nothing prompts the merge gate; otherwise an automatic `/agent fix` runs (at most AGENT_AUTOFIX_ROUNDS, default 2). If that still leaves findings, the pull request is marked `agent-stuck` for the orchestrator.
+2. The agent's automated review (critique only): it reads every changed line for bugs and for simpler code, and leaves each finding as a thread. Only nits or nothing prompts the merge gate; otherwise an automatic `/agent fix` runs (at most 2 rounds). If that still leaves findings, the pull request is marked `agent-stuck` for the orchestrator.
 3. The merge gate on fntophub: when all checks pass, the review has finished and every thread is resolved, it squash-merges the pull request onto the newest main.
 4. The image: a merge to main runs the checks again and builds the image, kept under its commit.
 5. The live VM: an auto-release timer runs `deploy/pull` every 3 minutes. It deploys the newest main once its image is built, and puts the one before back if it does not come up ([deploying](running.md#deploying)).
