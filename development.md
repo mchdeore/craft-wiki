@@ -33,8 +33,8 @@ Only the gate merges. The owner may use `/agent ship` to fast-track a pull reque
 
 - The executive demo is on 2026-12-18. Until then, small pull requests that are easy to undo.
 - A broken main is the worst outcome: nothing merges that has not passed every check on top of the newest main.
-- The Dec 18 demo runs on Solid `main`; the React port is not deployed before then.
-- The front end is being ported from SolidJS to React 19 + Mantine 8 in `web/react`, on branch `port/react`, batch by batch (#851-#861). None of that goes to production before the demo.
+- The Dec 18 demo runs on `main`, which is now React 19 + Mantine 8 (the SolidJS front end is gone after #887).
+- The front end stack is final: React 19 + Vite, Mantine 8, AG Grid Community, React Flow, Tiptap and zustand.
 - No ONLYOFFICE: Word, Excel and PowerPoint open in [the CRAFT editor](documents.md).
 - PowerPoint work waits until after the demo.
 
@@ -55,14 +55,14 @@ The map of the repository is in its `README.md`, and the map of the screens in `
 | `scripts/dev test db` | the same, in a throwaway PostgreSQL it starts, which stays up until `scripts/dev reset` |
 | `scripts/dev screens` | builds the screens, then draws each panel and view once |
 | `python3 app/design/check.py` | the design files: every example replays, and what they declare holds |
-| `npm run build && node check.mjs`, in `web` | builds the screens, then draws every panel and view once over a stand-in library |
-| `cd web/react && npx vitest run --maxWorkers=4` | the React port's test suite (on branch `port/react`) |
+| `cd web && npm run check` | builds the screens (Vite) and runs the unit checks (Vitest) |
+| `cd web && bash tools/seeded-e2e.sh` | the seeded end-to-end checks (Playwright) |
 | `machine/prove` | the launcher on this host, against hostile code; it needs `/dev/kvm` and the built image, and no other may run beside it |
 | `scripts/speed` | how fast search, history and what a person does are in a large library, in the test database whose address is in `CRAFT_TEST_DATABASE`; `scripts/dev database` starts one and says it |
 
 A word after the first two runs only the cases whose name holds it, or those of the file it names: `scripts/check equation`, `scripts/check app/tests/test_sql.py`. `scripts/check --list` lists them. They fail when a case fails, when none ran, and when a file of cases could not be read, and name at the end the cases that failed.
 
-The merge gate and the workflow `checks` run `scripts/check`, `scripts/check db`, `app/design/check.py` and the web build with `node check.mjs`.
+The merge gate and the workflow `checks` run `scripts/check`, `scripts/check db`, `app/design/check.py`, `cd web && npm run check` and the seeded end-to-end checks.
 
 Cases are in `app/tests`, by topic. A case is a function under the sentence it asserts. It makes every object it needs, so it runs alone, in any order and beside others: on Linux several run at once, so no two may use one port or one file. It goes above the last line of its file, which runs the cases that are there by then. No case asks a hosted model. The program inside a machine is run in the test's own process; one case does the same in real machines, says so, and is skipped where the host has none.
 
@@ -71,7 +71,7 @@ Cases are in `app/tests`, by topic. A case is a function under the sentence it a
 1. Make a branch from main, for one change.
 2. Change the code. Keep it short, in plain words, like the code around it. Remove before adding.
 3. Add a case when there is behaviour to hold. Give it a name that says what is true.
-4. Run `scripts/check` and `scripts/dev test db`, `scripts/dev screens` when the screens changed, and `python3 app/design/check.py` when a design file did.
+4. Run the checks for the paths you changed (see the table in `AGENTS.md`): for `app/` run `scripts/check` and `scripts/check db`; for `app/design/` also `python3 app/design/check.py`; for `web/` run `npm run check` and then the seeded end-to-end checks.
 5. Open a pull request. The agent reviews it (critique only) and labels it `agent-approved` (only nits or nothing) or `needs-owner` (otherwise, the owner assigned and his review requested). The owner may then ask `/agent fix <direction>` to fix open threads, or `/agent ship` to fast-track it. The merge gate merges it ([how a change ships](#how-a-change-ships)). After a change to `machine/` or to what reads a file (`readers.py`, `office.py`, `keys.py` and `values.py` in `app/`), put the fingerprint the machine workflow says in `machine/print`, or the host goes on with the machine it has.
 
 Some rules hold everywhere:

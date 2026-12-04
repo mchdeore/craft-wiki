@@ -1,6 +1,6 @@
 ## State of CRAFT
 
-CRAFT is a working back end (`app/`), a SolidJS front end (`web/src/`) deployed to the live VM, and a React 19 + Mantine 8 port in progress (`web/react` on branch `port/react`). The Dec 18 executive demo runs on Solid `main`; the port is not deployed before then.
+CRAFT is a working back end (`app/`) and a React 19 + Mantine 8 front end (`web/src/`) on `main`. The SolidJS front end has been replaced (#887) – the Dec 18 executive demo runs on `main`, which is React. The port is complete; no batch tickets remain.
 
 ### What works
 
@@ -22,17 +22,17 @@ CRAFT is a working back end (`app/`), a SolidJS front end (`web/src/`) deployed 
 
 ### Tests and code size
 
-- 350 back-end cases (`app/tests/`).
-- 15 870 lines of Python in `app/`, 25 084 lines of JavaScript/JSX/CSS/HTML in `web/src/` (SolidJS).
+- 376 back-end cases (`app/tests/`, `@case`).
+- 16 437 lines of Python in `app/`, 25 084 lines of JavaScript/JSX/CSS/HTML in `web/src/` (React now).
 - 0 React tests yet.
 
 ### The React port
 
-0 of 11 batch tickets (#851–#861) are closed. The port follows criteria C1–C10 (#841–#850) covering visual foundation, component contracts, interaction, rights, values/quotes/maps, changes/history, spaces/rail, document views, accessibility. The last batch (#861) is parity proof, drift replay, full Playwright walk and axe scan, then cutover. The Dec 18 executive demo runs on Solid `main`; the port is not deployed before then.
+The React port (formerly batches #851–#861) is merged: `web/src` is React 19 + Mantine 8 on `main`. The Solid front end is gone. This supersedes earlier plans that put the demo on Solid `main` and the port on `port/react`. The Dec 18 demo runs on `main`, which is React.
 
 ### In progress or blocked
 
-- **Open issues**: no open issues at this time (React port tickets #851–#861 and port-criteria items are tracked in their own pipeline).
+- **Open issues**: no open issues listed at this time. The React port tickets and port-criteria items are resolved.
 - **Key items**: values and Playground improvements, search speed, rail and space list refinements – all on hold until after Dec 18.
 - **Per-object PostgreSQL tables** and **PowerPoint work** wait until after Dec 18.
 - **Staging and production** not yet set up; the live site runs `main` from the live VM's `CRAFT_BRANCH`.
@@ -50,8 +50,8 @@ CRAFT is a working back end (`app/`), a SolidJS front end (`web/src/`) deployed 
 
 ### Agent bot
 
-The bot runs on `fnhub` (two agent runners) and `fntophub` (one agent runner, merge gate, ledger, local-state workflows) with one review per non-draft pull request (critique only). The owner's commands (`/agent fix`, `/agent ship`, `/agent tix`, `/agent veto`, `/agent triage`, `/agent ideals`, `/agent cancel`, `/agent wiki`) are handled by separate roles (`.github/agent/roles/`). The bot never deploys, never touches production, and uses a shared spend cap of C$500/month (US$350.48). This month: C$132.58 (US$92.94) spent.
+The bot runs on `fnhub` (two agent runners, CI) and `fntophub` (one agent runner, merge gate, ledger, local-state workflows) with one review per non-draft pull request (critique only). The owner's commands (`/agent fix`, `/agent ship`, `/agent tix`, `/agent veto`, `/agent triage`, `/agent ideals`, `/agent cancel`, `/agent wiki`) are handled by separate roles (`.github/agent/roles/`). The bot never deploys, never touches production, and uses a shared spend cap of C$500 (US$350.48 in the ledger). This month (2026-12): C$170.40 (US$119.45) spent.
 
 ### Last release
 
-`release-2026-12-03-4`
+`release-2026-12-04-2`

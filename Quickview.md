@@ -1,6 +1,6 @@
 # Quickview
 
-Figures for `main` at `72bb8d4`, computed by `agent/quickview.py` on 2026-12-04 01:19 UTC. No figure here is written by a model.
+Figures for `main` at `8c3b710`, computed by `agent/quickview.py` on 2026-12-04 03:47 UTC. No figure here is written by a model.
 
 ## Lines of code
 
@@ -10,14 +10,14 @@ Figures for `main` at `72bb8d4`, computed by `agent/quickview.py` on 2026-12-04 
 | HTML | 0 | 28 |
 | JavaScript | 0 | 9346 |
 | JavaScript (JSX) | 0 | 14568 |
-| Python | 15776 | 0 |
+| Python | 16343 | 0 |
 | SQL | 94 | 0 |
 | Shell | 0 | 77 |
-| **All** | 15870 | 25084 |
+| **All** | 16437 | 25084 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 350
+- Back-end cases (`@case` in `app/tests`): 376
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `72bb8d4`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Last five merges
 
+- `8c3b710` 2026-12-03: Agent bot: less waiting for runners, faster checks, setup checked before spend, ledger reservations (#928)
+- `38c549e` 2026-12-03: Agent bot: leaner and faster, correct spend, asks the owner only when needed, cost receipt on merge (#926)
 - `72bb8d4` 2026-12-03: Agent bot: GitHub-only storylines, lighter comments, fewer items, status kept true (#918)
 - `f54ce8f` 2026-12-03: agent.yml passes vars.AGENT_COMPACT_TOKENS to the run (#909)
 - `2929ae2` 2026-12-03: Agent: compact at 160k tokens and re-read the ticket after (#908)
-- `3fa50f7` 2026-12-03: Agent: decide, don't ask; every build and fix ends in a pull request (#906)
-- `eec6d96` 2026-12-03: Spend cap: C$500 in all, earlier port spend carried over (#904)
 
 ## Last release
 
-`release-2026-12-03-4`
+`release-2026-12-04-2`
 
 ## The React port
 
@@ -43,23 +43,23 @@ Figures for `main` at `72bb8d4`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Agent spend this month
 
-C$139.65 (US$97.89)
+C$170.40 (US$119.45)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$139.65 | US$97.89 |, from the agent ledger.
+| 2026-12 | C$170.40 | US$119.45 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v2 · decisions 2026-12-04 · deps a6834f0 · pack 68cc2f4`
+`context: ideals v2 · decisions 2026-12-04 · deps a6834f0 · pack c6a44a3`
 
 Owner ideals: v2 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
-- 2026-12-04 [Process]: the cap is C$500 in all, not US$500: AGENT_CAP=350.48 (US$, at 1.4266 USD→CAD on Dec 4). The React port's earlier runs (US$88.04, agents/port/ledger.tsv) carry over as one `carry-over` row in fntophub's ledger, so they count toward it.
-- 2026-12-03 [Process]: all CI runs on fnhub (runners labelled `ci`, `big`); fntophub keeps the merge gate, the ledger, the local-state workflows and one agent runner, and fnhub has two, so agent jobs run on both. If fnhub is down, fntophub takes the `ci` label back until it returns.
-- 2026-12-04 [Process]: builds and fixes never stop to ask. Where a ticket is unclear, the agent picks the best option within the ideals and these decisions (simpler and lower demo risk on a tie), builds it, and lists each choice in a "Decisions I made" table; one `/agent fix` reverses any. Only a hard rule (secrets, production, forbidden paths, the cap) stops a build.
-- 2026-12-04 [Process]: Fewer tickets and pull requests, more storyline: every bot comment leads with a line of tags (status, labels, checks, cost, the run) and a TL;DR of at most 40 words, with plans and details folded at the bottom; each action adds one short line to the item's history (▶️ started, ⏳ queued, ✅/⚠️/❌ result). `/agent triage` opens no tracking issue (what remains is folded into its comment) and runs by itself every Monday; a veto makes at most five child tickets. `agent/watch.py tidy` (every 30 minutes and on every closed pull request, no model) keeps status true: closed items lose the bot's working labels, an issue a merged pull request closes is closed, every open item sits in a milestone.
 - 2026-12-04 [Process]: GitHub only, no Discord. Every agent action leaves a short comment in its item's history: "🔍 Reviewing…" at the start and the result at the end ("✅ Review: nothing found, merging.", the findings, or the failure). Alerts with no item go on one alerts issue (`vars.AGENT_ALERTS_ISSUE`). Every issue and pull request the bot makes gets a milestone (its ticket's, else the next due), so milestones track everything in one place.
+- 2026-12-04 [Front end and stack]: #887 is merged: `web/src` is React 19 + Mantine 8 on `main`, and the Solid front end is gone. Where the criteria name `web/react` or `port/react`, they mean `web/src` and `main`; the Dec 18 demo runs on `main`, which is React. This supersedes the 2026-12-03 lines that put the demo on Solid `main` and the port on `port/react`.
+- 2026-12-04 [Process]: no tracking issue and no Discord: this supersedes every earlier line that names either. The `agent:ready` label is retired.
+- 2026-12-04 [Process]: the bot's prompt carries the full criteria, `docs/feature-map.md` and `app/design/README.md` only for a change to `web/` or `app/` (and the wiki), an index otherwise; codex reads no `AGENTS.md` of its own. A model never commits: the runner commits with its `title`. A re-review under the same rules focuses on the commits after the last finished review and sees the open threads. Light jobs (`agent-watch`, `deps`, `agent-context`, the health report) run on fnhub; main's checks and image build only main's newest commit; a run never plans to spend past the cap; ledger corrections go in `ledger-adjust.tsv`.
+- 2026-12-04 [Process]: before its model call each run reserves its limit (`AGENT_RUN_MAX`) in the shared ledger, so of runs starting together near the cap at most one passes; a reservation ends at the run's next row or release, or after `AGENT_RESERVE_TTL_MIN` (270) minutes; Foundry's budget block stays the backstop. A runner off fntophub never sums its own local ledger: it reads fntophub's over ssh, and an unreadable ledger holds the run (#910, #911).
 
 ## Dependencies and their docs
 

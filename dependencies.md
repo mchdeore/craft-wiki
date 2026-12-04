@@ -31,7 +31,7 @@ Without a database the app needs Python alone.
 | dayjs | 1.11.19 | dates and times | the same |
 | Fontsource (Hanken Grotesk, JetBrains Mono) | 5.3.0 | fonts | the same |
 
-This is the final stack, decided 2026-12-03 (#835). The front end was ported from SolidJS (`web/src`) to React + Mantine in `web/react` (branch `port/react`). The Dec 18 executive demo runs on Solid `main`; the port is not deployed before then. No other library without the owner (#841).
+This is the final stack, decided 2026-12-03 (#835). The front end was ported from SolidJS to React 19 + Mantine 8; the port is merged (#887) and `web/src` is now React on `main`. No other library without the owner (#841).
 
 ## The CRAFT editor
 

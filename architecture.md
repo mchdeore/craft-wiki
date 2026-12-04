@@ -103,13 +103,13 @@ Sprout's model is asked through one of two hosted providers' APIs, picked by `CR
 
 ## The screens
 
-The screens are a SolidJS app in `web`, being ported to React 19 + Mantine 8 in `web/react` on branch `port/react`. The Dec 18 executive demo runs on Solid `main`; the port is not deployed before then. 0 of the 11 batch tickets (#851–#861) are closed. A frame holds them: the top bar, the library's tree on the left, pages such as Spaces (the one explorer — there is no Home), the Inbox and Search in the middle, and the dock on the right, with Sprout, Details and the Inbox. Desktop only: no phone layout. A view opens one object, and there is a view for each kind people open; Word, Excel and PowerPoint share the editor's. Every read and change is one of the calls above. What a person types is a draft in their own browser until they save it as one version. What they have open is a settings object, so it follows them to another browser.
+The screens are built with React 19 + Mantine 8 in `web/src/`, with the SolidJS front end removed (#887). The stack is final: React 19 + Vite, Mantine 8, AG Grid Community (own paste handler, no Enterprise), React Flow for maps, Tiptap for CRAFT text documents and notebook notes, zustand for client state, and Collabora unchanged for Office files. Desktop only: no phone layout. A frame holds them: the top bar, the library's tree on the left, pages such as Spaces (the one explorer — there is no Home), the Inbox and Search in the middle, and the dock on the right, with Sprout, Details and the Inbox. A view opens one object, and there is a view for each kind people open; Word, Excel and PowerPoint share the editor's. Every read and change is one of the calls above. What a person types is a draft in their own browser until they save it as one version. What they have open is a settings object, so it follows them to another browser.
 
 ## The path of a change
 
 What happens from a person's typing to the tables:
 
-1. What they type is kept as a draft by `web/src/draft.js` (or the equivalent in the React port). Commit asks for the object's version, reads the object again if that is not the one on screen, and sends only the pieces they changed, as one push, under the one note.
+1. What they type is kept as a draft by `web/src/draft.js`. Commit asks for the object's version, reads the object again if that is not the one on screen, and sends only the pieces they changed, as one push, under the one note.
 2. `web/src/library/ask.js` sends it, with the session and the name of whose screen it is.
 3. `app/server.py` finds out who asks before it reads the body, looks once more after it, and makes the call.
 4. `app/pg.py` makes the call one transaction, under the library's lock. In a folder it is written to the file of calls.
@@ -117,4 +117,4 @@ What happens from a person's typing to the tables:
 6. `_write` in store.py keeps the change, the object's new row, its words for search and its job, through `app/tables.py`, and queues an index job when its prose changed.
 7. A refusal is kept as a failed job. Any other error leaves nothing behind.
 
-The back end is at `eec6d96` on Python 3.12.13 with 15,770 lines of Python across `app/` (as of 2026-12-04). It holds 350 test cases. The stack is final: React 19 + Vite, Mantine 8, AG Grid Community, React Flow for maps, Tiptap for CRAFT text documents, zustand for client state, and Collabora unchanged for Office files.
+The back end is on Python 3.12.13 with 16,343 lines of Python across `app/` (as of 2026-12-04). It holds 376 test cases.

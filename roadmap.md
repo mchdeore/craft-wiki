@@ -1,15 +1,10 @@
-```markdown
 # Roadmap
 
 What CRAFT does not do yet. The other pages say what it does now.
 
+The Dec 18 demo runs on `main` with React 19 + Mantine 8. The items below are planned for after it.
+
 ## After Dec 18
-
-The Dec 18 executive demo runs on Solid `main` (owner decision 2026-12-03). The items below are planned for after it.
-
-### React port
-
-The front end is being ported from SolidJS to React 19 + Mantine 8 (`web/react`, branch `port/react`). 0 of 11 batch tickets (#851–#861) are closed (#887). The port-criteria issues (#841–#850) and issues #862–#863 are left to the port pipeline.
 
 ### Storage, SQL and operations
 
@@ -23,10 +18,14 @@ The front end is being ported from SolidJS to React 19 + Mantine 8 (`web/react`,
 
 | What | Now | Planned | Tracking |
 |---|---|---|---|
-| Sprout proposals reviewed in Changes | proposals are posted as changes; they wait, and a person applies or declines them in Changes (`app/agent.py`, `app/store.py` `push post`) | same, once the port lands | #797 |
+| Sprout proposals reviewed in Changes | proposals are posted as changes; they wait, and a person applies or declines them in Changes (`app/agent.py`, `app/store.py` `push post`) | same, once the port is settled | #797 |
 | Approval wait per space | not built; `Store.approval_waits` is off (owner decision 2026-12-03, #816) | open decision (#803) | #803 |
 | Audit log | no audit log | tracked for design | #558 |
 | Run SQL per person | SQL runs as the library read (`app/sql.py`) | per-person permissions in SQL | #508 |
+
+### React port (complete)
+
+The port from SolidJS to React 19 + Mantine 8 is merged on `main` (#887). All 11 batch tickets (#851–#861) are closed. No further port work is planned; the Dec 18 demo runs on `main` (owner decision 2026-12-04).
 
 ## Deferred
 
@@ -50,4 +49,3 @@ Put off, or not decided yet.
 - Work that repeats becomes a workflow: steps anyone can read, each a job that leaves a record and can be run again.
 - Nothing is lost: every state of every object can be read back.
 - It stays light enough to run whole on one laptop, and moves to any cluster by a copy.
-```

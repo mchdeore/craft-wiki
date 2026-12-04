@@ -1,3 +1,5 @@
+# CRAFT
+
 CRAFT is a place for a small group to keep what it knows and work on it together: documents, tables, notebooks, files and conversations. Each is an object in one library. Every change is a version, and the library itself decides who may see what.
 
 You use it in a browser. Someone who looks after CRAFT makes your account; there is no sign-up.
@@ -39,7 +41,7 @@ For anyone who uses CRAFT:
 - [Accounts and access](access.md): signing in, roles and rights.
 - [Glossary](glossary.md): the words CRAFT uses.
 - [Screens](screens.md): what CRAFT looks like, screen by screen.
-- [Videos](videos.md): films about CRAFT, the first being Torvek's Big Day.
+- [Videos](videos.md): films about CRAFT.
 
 For people who run or change CRAFT:
 

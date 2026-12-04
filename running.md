@@ -1,16 +1,16 @@
 # Dependencies
 
-The tech stack and every dependency with its pinned version and documentation link, from `.github/agent/deps.md` and the code manifests. Versions from `main` at `72bb8d4` (2026-12-04).
+The tech stack and every dependency with its pinned version and documentation link, from `.github/agent/deps.md` and the code manifests. Versions from `main` at `8c3b710` (2026-12-04).
 
 ## Stack overview
 
 - **Back end**: Python 3.12.13, standard library HTTP server, sqlite3, threading. PostgreSQL 18 with pgvector (0.8.7-pg18) via psycopg 3 (unpinned, newest at each image build).
-- **Front end**: React 19 + Mantine 8, built by Vite 8.4.1 with `@vitejs/plugin-react` 6.3.1, in `web/react` (branch `port/react`). The SolidJS front end in `web/src` remains deployed for the Dec 18 demo; the port is built batch by batch and replaces it after the demo.
+- **Front end**: React 19 + Mantine 8, built by Vite 8.4.1 with `@vitejs/plugin-react` 6.3.1, in `web/src` on `main`. The SolidJS front end is gone; React replaces it.
 - **Office files**: Collabora Online 26.04.6.1.1 (CRAFT editor for Word, Excel, PowerPoint) via WOPI.
 - **Machine jobs**: Alpine‑based micro‑VM (Cloud Hypervisor), Python 3.12‑alpine image; launcher on a Linux host with `/dev/kvm`.
 - **Container images**: `node:22-alpine`, `python:3.12-alpine`, `debian:trixie-20261104-slim`.
 
-## Front end (`web/package.json`, React port)
+## Front end (`web/package.json`)
 
 | Package | Version | Docs |
 |---|---|---|

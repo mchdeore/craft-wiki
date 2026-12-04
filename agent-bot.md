@@ -14,24 +14,30 @@ Every non-draft pull request, on each push:
 2. If only minor or nit findings remain, the bot labels the pull request `agent-approved`. The merge gate on fntophub (`.dx/gate`) merges it once all checks pass and all threads are resolved.
 3. Otherwise, the bot labels it `needs-owner`, assigns the owner, and requests the owner's review. No automatic fix runs.
 
+Every action leaves a short comment in the item's history: a "🔍 Reviewing…" at the start and the result at the end ("✅ Review: nothing found, merging.", the findings, or the failure). There is no Discord.
+
 The bot never edits a pull request, never merges directly, and never weakens a test.
 
 ### Commands (owner only)
 
 The owner triggers these by commenting `/agent` on an issue or pull request:
 
-- **`/agent fix [direction]`** — fixes the pull request. The fixer (`AGENT_MODEL`, about US$3) follows the owner's direction and then addresses every open review thread: reproduces or refutes each, fixes with a test, replies and resolves. The checks run on fntophub and the push triggers a fresh review.
-- **`/agent ship`** — merges as the owner. On a pull request: runs every check (at most 3 fix rounds, about US$4), then squash-merges, deletes the branch, closes the linked issue, and resolves threads. On an issue: builds a ticket first. The bot never deploys — the auto-release timer ships `main` within 15 minutes.
+- **`/agent fix [direction]`** — fixes the pull request. The fixer (`AGENT_MODEL`, about US$3) follows the owner's direction and then addresses every open review thread: reproduces or refutes each, fixes with a test, replies and resolves. The checks run on the runner and the push triggers a fresh review.
+- **`/agent ship`** — merges as the owner. On a pull request: runs every check (at most 3 fix rounds, about US$4), then squash-merges, deletes the branch, closes the linked issue, and resolves threads. On an issue: builds a ticket first. The bot never deploys — the auto-release timer ships `main` within 15 minutes. One line in the item's history at the end.
 - **`/agent tix`** — builds a ticket from an issue. First runs the standalone ticket check; if it passes, the builder creates a pull request with the ticket.
-- **`/agent veto <comments>`** — remakes an issue or pull request to match the owner's comments, logs the veto in `decisions.md`, and supersedes old issues.
+- **`/agent veto <comments>`** — remakes an issue or pull request to match the owner's comments, logs the veto in `decisions.md`, and supersedes old issues (at most five child tickets).
 - **`/agent ideals <change>`** — edits `.github/agent/ideals.md`, raises the version, and opens a pull request.
-- **`/agent triage`** — tidies open issues into standalone tickets, linking them to a tracking issue. Never touches the React port tickets.
+- **`/agent triage`** — tidies open issues into standalone tickets; opens no tracking issue (what remains is folded into its comment). Never touches the React port tickets. Runs by itself every Monday.
 - **`/agent wiki [notes]`** — runs a full wiki update immediately.
-- **`/agent cancel`** — stops queued or running jobs for the item.
+- **`/agent cancel`** — stops queued or running jobs for the item and removes working labels.
 
 ### Wiki updates
 
-After every fifth merge to `main`, the wiki is rewritten in full. The Quickview page's figures are computed by `agent/quickview.py`; the other pages are written by the wiki model (`AGENT_WIKI_MODEL`). All pages follow `EDITING.md` and the facts gathered from the code.
+After every fifth merge to `main`, the wiki is rewritten in full. The Quickview page's figures are computed by `agent/quickview.py`; the other pages are written by the wiki model (`AGENT_WIKI_MODEL`) against the facts gathered from the code. All pages follow `EDITING.md`.
+
+### Background housekeeping
+
+`agent/watch.py tidy` runs every 30 minutes and on every closed pull request (no model). It keeps status true: closed items lose the bot's working labels, an issue a merged pull request closes is closed, and every open item sits in a milestone.
 
 ## What the bot does not do
 
@@ -48,13 +54,12 @@ After every fifth merge to `main`, the wiki is rewritten in full. The Quickview 
 |---|---|
 | Runners | fnhub (two, CI labelled `ci`/`big` also runs agent jobs), fntophub (one, also merge gate and ledger) |
 | Models | `AGENT_MODEL`, `AGENT_REVIEW_MODEL`, `AGENT_WIKI_MODEL` (owner's Azure); no GitHub Models |
-| Agent version | Pinned in `agent/versions.env` |
 | Command-line agents | Pinned in `agent/versions.env` |
-| Spend cap | C$500 in all (US$350.48 at Dec 4 rate), shared with the React port (`AGENT_CAP`) |
+| Spend cap | C$500 in all (US$350.48 at Dec 4 rate), shared with the React port (`AGENT_CAP`). Each run reserves its limit in the shared ledger before its model call. |
 | Warnings | 80% spent = alert; 100% = commands refused |
 | Tokens | `OWNER_TOKEN` (for GitHub writes), `AGENT_API_KEY` (for model calls) |
-| Context | Copied from `main` at job start; falls back to `~/agent-work/context-lkg` if broken |
-| Ledger | On fntophub, both fnhub runners read and write to it over ssh (`agent/ledger.py`) |
+| Context | Copied from `main` at job start; falls back to `~/agent-work/context-lkg` if broken; re-review focuses on commits after the last finished review and sees open threads |
+| Ledger | On fntophub; fnhub runners read and write to it over ssh (`agent/ledger.py`). An unreadable ledger holds the run. |
 | Concurrency | One item's runs behind each other per workflow; different items run at the same time on different runners |
 
 ## Where the bot's rules live
@@ -68,7 +73,7 @@ All of the bot's configuration is in the repository:
 | `.github/workflows/agent.yml` | The agent's main workflow |
 | `agent/run.sh` | Wrapper: one entry per model, one result shape, one ledger |
 | `.github/workflows/agent-health.yml` | Daily health check |
-| `.github/workflows/agent-watch.yml` | Re-queue stuck items |
+| `.github/workflows/agent-watch.yml` | Re-queue stuck items, run `agent/watch.py tidy` |
 | `.github/agent/RUNBOOK.md` | What each alert means |
 
 ## The review flow (diagram)
@@ -97,7 +102,7 @@ The bot runs unattended:
 
 - Rate limits are waited out and runs resumed.
 - Missing deployments use `*_FALLBACK` variables.
-- A refused key or token stops with one alert (on the alerts issue, `vars.AGENT_ALERTS_ISSUE`).
+- A refused key or token stops with one alert on the alerts issue (`vars.AGENT_ALERTS_ISSUE`). There is no Discord.
 - Context pack is checked per job; last good copy is kept in `~/agent-work/context-lkg`.
 - Reruns continue from the state in the summary comment.
 - Stuck items are re-queued once.
@@ -110,8 +115,8 @@ The bot runs unattended:
 
 | Metric | Value |
 |---|---|
-| Agent spend this month | C$139.65 (US$97.89) |
-| Context stamp (this run) | `ideals v2 · decisions 2026-12-04 · deps a6834f0 · pack 68cc2f4` |
-| Last 5 merges | `72bb8d4` (storylines), `f54ce8f` (compact tokens), `2929ae2` (160k tokens), `3fa50f7` (decide don't ask), `eec6d96` (spend cap) |
-| Last release | `release-2026-12-03-4` |
-| Open issues | 0 (all closed) |
+| Agent spend this month | C$170.40 (US$119.45) |
+| Context stamp (this run) | `ideals v2 · decisions 2026-12-04 · deps a6834f0 · pack c6a44a3` |
+| Last 5 merges | `8c3b710` (reservations), `38c549e` (leaner), `72bb8d4` (storylines), `f54ce8f` (compact tokens), `2929ae2` (160k tokens) |
+| Last release | `release-2026-12-04-2` |
+| Open issues | None (all closed) |
