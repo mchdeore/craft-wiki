@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `5d5704e`, computed by `agent/quickview.py` on 2026-12-04 09:43 UTC. No figure here is written by a model.
+Figures for `main` at `05c2d06`, computed by `agent/quickview.py` on 2026-12-04 13:04 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 1264 |
+| CSS | 0 | 1300 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 10619 |
-| JavaScript (JSX) | 0 | 15678 |
-| Python | 16669 | 114 |
+| JavaScript | 0 | 11337 |
+| JavaScript (JSX) | 0 | 16515 |
+| Python | 17731 | 114 |
 | SQL | 96 | 0 |
 | Shell | 0 | 121 |
-| **All** | 16765 | 27824 |
+| **All** | 17827 | 29415 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 384
+- Back-end cases (`@case` in `app/tests`): 398
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `5d5704e`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Last five merges
 
-- `5d5704e` 2026-12-04: Make rail menus close on a second press (#922)
-- `6ae728a` 2026-12-04: Render conversation Markdown and show titled citations (#963)
-- `d75671b` 2026-12-04: Add six colour schemes to CRAFT (#937)
-- `af774b1` 2026-12-04: Put Sprout’s context buttons together (#968)
-- `2d3d981` 2026-12-04: Add I9 Layout craft to the owner ideals (#967)
+- `05c2d06` 2026-12-04: Add SQL joins, saved results, and notebook queries (#985)
+- `91966fc` 2026-12-04: Add direct map editing and docked node details (#988)
+- `9abe606` 2026-12-04: Edit object card fields in place (#940)
+- `ca8e754` 2026-12-04: Give CRAFT-system ownership of seeded and donated files (#971)
+- `c034d9c` 2026-12-04: Save shared icons and colours on objects (#942)
 
 ## Last release
 
-`release-2026-12-04-6`
+`release-2026-12-04-8`
 
 ## The React port
 
@@ -43,23 +43,23 @@ Figures for `main` at `5d5704e`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Agent spend this month
 
-C$483.21 (US$338.71)
+C$540.12 (US$378.61)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$483.21 | US$338.71 |, from the agent ledger.
+| 2026-12 | C$540.12 | US$378.61 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v3 · decisions 2026-12-04 · deps 14243e6 · pack 6e5afbc`
+`context: ideals v3 · decisions 2026-12-04 · deps f718622 · pack 757ac92`
 
 Owner ideals: v3 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
-- 2026-12-04 [Notebooks]: Jupyter notebooks (`.ipynb`) are the only files CRAFT runs, so there is one maintained base. Other code files (`.py`, `.sql`, `.r` and so on) open read-only in the numbered plain editor, with no Run. Running them waits for an owner decision. This supersedes #868's "every code file runs in the Playground" (#949).
 - 2026-12-04 [Notebooks]: outputs are temporary and vanish when the kernel restarts or the notebook closes. There is no Save output button. To keep something, code writes it to the user's home drive (`craft.home`), and Home's "Add to space" ingests it as the user's object in a supported format (#949).
 - 2026-12-04 [Notebooks]: outputs are never stored. Data and code are saved, so any output can be made again by rerunning. A notebook version holds code cells, notes and inputs, never outputs, and nothing saves outputs on a timer or on Save. The existing output-to-picture path (`convert ... to "picture"` from a cell's output, and the Save… on a picture output) goes, replaced by writing to `craft.home` and Home's "Add to space" (#949).
 - 2026-12-04 [Process]: the bot fixes the walls it runs into and keeps going. A blocker in a file it may edit is fixed in the same change, smallest fix first, and named in the report. A blocker in its own rule or runner files (`agent/`, `.github/`, `.dx/`, `AGENTS.md`, `scripts/agent-setup`) is reported as one `WALL:` line with the proposed fix, and the orchestrator applies it by hand and gives the command again. The bot never edits those files itself, so it can't loosen its own cap or guards. Every run spends only what finishing the ticket needs.
 - 2026-12-04 [Process]: the bot never asks for work of its own. No scheduled triage, no tickets or follow-up pull requests it files itself, and no `/agent` commands on other items. Only the owner (and the orchestrator for the owner) writes tickets. The dispatcher only starts tickets that already exist, one pull request per ticket at a time: a ticket already named by an open pull request (`Closes #N` or `Part of #N`) is never started again. Rebase and gate-failure fixes stay, because they act on the same pull request.
+- 2026-12-04 [Appearance]: an object's shared icon and colour (`meta.icon`, `meta.colour`) are part of its meta. Only someone with the edit right sets them, and `_allow()` is the one place that checks it. Undo restores them like any other field. `app/design` (envelope.json and its README) describes them. (#933, #942)
 
 ## Dependencies and their docs
 
@@ -70,6 +70,7 @@ From `.github/agent/deps.md` (written by `agent/deps-docs.py`).
 | Package | Version | Docs |
 |---|---|---|
 | `@axe-core/playwright` | `4.14.1` | [github.com](https://github.com/dequelabs/axe-core/blob/v4.14.1/doc/API.md) |
+| `@codemirror/autocomplete` | `6.20.4` | [www.npmjs.com](https://www.npmjs.com/package/@codemirror/autocomplete/v/6.20.4) |
 | `@codemirror/commands` | `6.11.2` | [www.npmjs.com](https://www.npmjs.com/package/@codemirror/commands/v/6.11.2) |
 | `@codemirror/lang-markdown` | `6.5.3` | [www.npmjs.com](https://www.npmjs.com/package/@codemirror/lang-markdown/v/6.5.3) |
 | `@codemirror/lang-python` | `6.2.1` | [github.com](https://github.com/codemirror/lang-python#readme) |
