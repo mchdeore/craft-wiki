@@ -115,8 +115,8 @@ The bot runs unattended:
 
 | Metric | Value |
 |---|---|
-| Agent spend this month | C$170.40 (US$119.45) |
-| Context stamp (this run) | `ideals v2 · decisions 2026-12-04 · deps a6834f0 · pack c6a44a3` |
-| Last 5 merges | `8c3b710` (reservations), `38c549e` (leaner), `72bb8d4` (storylines), `f54ce8f` (compact tokens), `2929ae2` (160k tokens) |
-| Last release | `release-2026-12-04-2` |
+| Agent spend this month | C$421.54 (US$295.48) |
+| Context stamp (this run) | `ideals v2 · decisions 2026-12-04 · deps a6834f0 · pack 62756af` |
+| Last 5 merges | `ad71214` (feature map status), `8684e2d` (ledger test), `066f21c` (spend ledger), `8c3b710` (reservations), `38c549e` (leaner) |
+| Last release | `release-2026-12-04-4` |
 | Open issues | None (all closed) |

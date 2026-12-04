@@ -8,7 +8,7 @@ CRAFT is a working back end (`app/`) and a React 19 + Mantine 8 front end (`web/
 - **Documents and Office files**: text, Word, Excel and PowerPoint edited in the browser (Collabora); PDFs shown with text from `pypdf`; pictures uploaded, seen and captioned.
 - **Tables**: SQL queries, column formulas (`app/equations.py`), type changes (`app/retype.py`).
 - **Notebooks**: cells edited and run in isolated machines (one per job, no network).
-- **Values** (formerly parameters): typed by hand or quoted from a part, listed on the document, usable in Playground formulas. "Make it a value…" on paragraphs, cells, rows, notebook outputs.
+- **Values** (the word in the UI – "parameter" survives only in older code): typed by hand or quoted from a part, listed on the document, usable in Playground formulas. "Make it a value…" on paragraphs, cells, rows, notebook outputs. The two words are one feature; triage merges "parameter" and "value" tickets together.
 - **Quotes**: a copy of a part of any version, with a "Quoted from" header and "Quoted in" on the source.
 - **Links on maps**: drawn between objects, typed, drawn on a space map (React Flow). Maps support drag, snap, grab and link handles, frozen nodes.
 - **Spaces**: the one explorer, with filters (Whose, Tag, Owner, Changed), pins, colour, nested space tree in the rail. No Home page.
@@ -18,7 +18,7 @@ CRAFT is a working back end (`app/`) and a React 19 + Mantine 8 front end (`web/
 - **Sprout**: agent that reads what the asker may read, cites it, and proposes changes.
 - **Playground**: values charted over time, formulas with units, notebook `@analysis` functions.
 - **Sign-in**, **Inbox**, **History**, **squash**, **bin**. 
-- **Demo seed**: Mission Kestrel with seven days of work, real data, parameters, conversations, notebooks.
+- **Demo seed**: Mission Kestrel with seven days of work, real data, values, conversations, notebooks.
 
 ### Tests and code size
 
@@ -50,8 +50,8 @@ The React port (formerly batches #851–#861) is merged: `web/src` is React 19 +
 
 ### Agent bot
 
-The bot runs on `fnhub` (two agent runners, CI) and `fntophub` (one agent runner, merge gate, ledger, local-state workflows) with one review per non-draft pull request (critique only). The owner's commands (`/agent fix`, `/agent ship`, `/agent tix`, `/agent veto`, `/agent triage`, `/agent ideals`, `/agent cancel`, `/agent wiki`) are handled by separate roles (`.github/agent/roles/`). The bot never deploys, never touches production, and uses a shared spend cap of C$500 (US$350.48 in the ledger). This month (2026-12): C$170.40 (US$119.45) spent.
+The bot runs on `fnhub` (two agent runners, CI) and `fntophub` (one agent runner, merge gate, ledger, local-state workflows) with one review per non-draft pull request (critique only). The owner's commands (`/agent fix`, `/agent ship`, `/agent tix`, `/agent veto`, `/agent triage`, `/agent ideals`, `/agent cancel`, `/agent wiki`) are handled by separate roles (`.github/agent/roles/`). The bot never deploys, never touches production, and uses a shared spend cap of C$500 (US$350.48 in the ledger). This month (2026-12): C$421.54 (US$295.48) spent.
 
 ### Last release
 
-`release-2026-12-04-2`
+`release-2026-12-04-4`

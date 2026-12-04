@@ -1,11 +1,11 @@
 # Dependencies
 
-The tech stack and every dependency with its pinned version and documentation link, from `.github/agent/deps.md` and the code manifests. Versions from `main` at `8c3b710` (2026-12-04).
+The tech stack and every dependency with its pinned version and documentation link, from `.github/agent/deps.md` and the code manifests. Versions from `main` at `ad71214` (2026-12-04).
 
 ## Stack overview
 
 - **Back end**: Python 3.12.13, standard library HTTP server, sqlite3, threading. PostgreSQL 18 with pgvector (0.8.7-pg18) via psycopg 3 (unpinned, newest at each image build).
-- **Front end**: React 19 + Mantine 8, built by Vite 8.4.1 with `@vitejs/plugin-react` 6.3.1, in `web/src` on `main`. The SolidJS front end is gone; React replaces it.
+- **Front end**: React 19 + Mantine 8, built by Vite 8.4.1 with `@vitejs/plugin-react` 6.3.1, in `web/src` on `main`. The SolidJS front end is gone (PR #887).
 - **Office files**: Collabora Online 26.04.6.1.1 (CRAFT editor for Word, Excel, PowerPoint) via WOPI.
 - **Machine jobs**: Alpine‑based micro‑VM (Cloud Hypervisor), Python 3.12‑alpine image; launcher on a Linux host with `/dev/kvm`.
 - **Container images**: `node:22-alpine`, `python:3.12-alpine`, `debian:trixie-20261104-slim`.
@@ -29,7 +29,7 @@ The tech stack and every dependency with its pinned version and documentation li
 | @mantine/tiptap | 8.3.18 | [v8.mantine.dev/llms.txt](https://v8.mantine.dev/llms.txt) |
 | ag-grid-community | 36.3.0 | [www.ag-grid.com](https://www.ag-grid.com/archive/36.3.0/react-data-grid/) + [llms.txt](https://www.ag-grid.com/llms.txt) |
 | ag-grid-react | 36.3.0 | [www.ag-grid.com](https://www.ag-grid.com/archive/36.3.0/react-data-grid/) + [llms.txt](https://www.ag-grid.com/llms.txt) |
-| @xyflow/react | 13.0.3 | [reactflow.dev](https://reactflow.dev/llms.txt) + [api-reference](https://reactflow.dev/api-reference) |
+| @xyflow/react | 13.0.3 | [reactflow.dev](https://reactflow.dev/llms.txt) + [api](https://reactflow.dev/api-reference) |
 | @tiptap/react | 3.35.1 | [tiptap.dev/llms.txt](https://tiptap.dev/llms.txt) |
 | @tiptap/starter-kit | 3.35.1 | [tiptap.dev/llms.txt](https://tiptap.dev/llms.txt) |
 | @tiptap/extension-image | 3.35.1 | [tiptap.dev/llms.txt](https://tiptap.dev/llms.txt) |
@@ -73,10 +73,10 @@ The tech stack and every dependency with its pinned version and documentation li
 
 | Part | Version | Docs |
 |---|---|---|
-| Python 3.12.13 (server stack: http.server, sqlite3, threading) | 3.12.13 | [docs.python.org](https://docs.python.org/3.12/) |
+| Python 3.12.13 (server stack) | 3.12.13 | [docs.python.org](https://docs.python.org/3.12/) |
 | psycopg 3 (PostgreSQL driver) | 3, unpinned (newest at each image build) | [www.psycopg.org](https://www.psycopg.org/psycopg3/docs/) |
-| PostgreSQL with pgvector | 0.8.7-pg18 | [www.postgresql.org](https://www.postgresql.org/docs/18/) [github.com](https://github.com/pgvector/pgvector/blob/v0.8.7/README.md) |
-| Collabora Online + WOPI | 26.04.6.1.1 | [sdk.collaboraonline.com](https://sdk.collaboraonline.com/docs/) [learn.microsoft.com](https://learn.microsoft.com/en-us/microsoft-365/cloud-storage-partner-program/rest/) |
+| PostgreSQL with pgvector | 0.8.7-pg18 | [www.postgresql.org](https://www.postgresql.org/docs/18/) + [github.com](https://github.com/pgvector/pgvector/blob/v0.8.7/README.md) |
+| Collabora Online + WOPI | 26.04.6.1.1 | [sdk.collaboraonline.com](https://sdk.collaboraonline.com/docs/) + [learn.microsoft.com](https://learn.microsoft.com/en-us/microsoft-365/cloud-storage-partner-program/rest/) |
 
 ## Container images
 
@@ -86,4 +86,4 @@ The tech stack and every dependency with its pinned version and documentation li
 | python (Dockerfile) | 3.12-alpine | [hub.docker.com](https://hub.docker.com/_/python) |
 | debian (machine/Dockerfile) | trixie-20261104-slim | [hub.docker.com](https://hub.docker.com/_/debian) |
 
-These are set in `Dockerfile` and `machine/Dockerfile`; the lock files (`machine/uv.lock`, `web/package-lock.json`) pin exact versions. The docs links are maintained by `agent/deps-docs.py` from `.github/agent/docs-map.yml`.
+These are set in `Dockerfile` and `machine/Dockerfile`; the lock files (`machine/uv.lock`, `web/package-lock.json`) pin exact versions. The docs links are maintained by `agent/deps-docs.py` from the manifests.

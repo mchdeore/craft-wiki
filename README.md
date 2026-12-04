@@ -8,7 +8,7 @@ You use it in a browser. Someone who looks after CRAFT makes your account; there
 
 | Question | Answer |
 |---|---|
-| What can I put in it? | Texts, Word, Excel, PowerPoint and PDF files, tables, notebooks, values, conversations and skills. See [documents](documents.md), [tables](tables.md) and [notebooks](notebooks.md). |
+| What can I put in it? | Texts, Word, Excel, PowerPoint and PDF files, tables, notebooks, values, conversations and skills. See [user features](user-features.md). |
 | Who sees what I make? | You, until you share it. An admin sees everything. Where CRAFT is set up with hosted models, some of its text is sent to them: see [search](search.md#by-meaning) and [Sprout](sprout.md#what-leaves-craft). See also [sharing](spaces.md#sharing). |
 | Can two people work on one thing? | Yes. Each edits a draft and saves it. Different pieces both land. See [saving](spaces.md#saving). |
 | Can I get an old version back? | Yes, unless the object was removed for good or its early history was joined into one change. Every save is a version. See [versions](spaces.md#versions-and-restore). |
@@ -18,32 +18,21 @@ You use it in a browser. Someone who looks after CRAFT makes your account; there
 
 To see it first, watch [the videos](videos.md).
 
-## The screen
+## Getting started
 
-- The bar across the top shows where you are, **Search or jump to…**, **+ New**, whether what is in front is saved, **Share** for its owner, **Sprout**, and your initials. These open a menu with light or dark colours, the keyboard shortcuts and **Sign out…**.
-- The rail on the left is one tree: **Spaces** (the one explorer, with filters, pins and colour), **Inbox**, **Changes**, **Playground** and the **Bin**. There is no Home, Favourites or Shared with me page or tree. The menu button at the left of the top bar hides it.
-- What you open is a tab in the middle. Your open tabs are kept in the library, so they are there in any browser you sign in to.
-- The dock on the right shows **Sprout**, **Details** or the **Inbox** of the object in front, one at a time. Its width can be dragged.
-- **Spaces** (the page you land on after signing in) lists what waits for you, your pinned objects, your recent objects, then the spaces at the top, what My files holds and what others shared with you (shared by whom, New while unread). Filters in chips combine: Whose (Mine, Shared with me), Tag, Owner, Changed (today, 7 or 30 days), Version (1, 2 to 5, 6 to 20, over 20). They stay on the URL. A space can be shown as a list or as a map.
-- A line says what just happened. When the library refuses something, it says why, in the library's own words.
+See [getting started](getting-started.md) for how to sign in, find your way around, and make your first document, table or notebook.
 
-## Pages
+## User features
 
-For anyone who uses CRAFT:
+See [user features](user-features.md) for what you can do in CRAFT: documents, tables, notebooks, values, search, Sprout, sharing and more.
 
-- [Spaces and objects](spaces.md): what an object is, sharing, links and tags, saving, versions, copies, the bin.
-- [Documents](documents.md): text, Word, Excel, PowerPoint and PDF files, tables, in and out, the CRAFT editor, and values (parameters).
-- [Tables](tables.md): columns and types, SQL, formulas.
-- [Notebooks](notebooks.md): cells, inputs and runs.
-- [Search](search.md): by words and by meaning.
-- [Sprout](sprout.md): the assistant, and skills.
-- [Inbox and jobs](notices.md): what you are told, and work that takes a while.
-- [Accounts and access](access.md): signing in, roles and rights.
-- [Glossary](glossary.md): the words CRAFT uses.
-- [Screens](screens.md): what CRAFT looks like, screen by screen.
-- [Videos](videos.md): films about CRAFT.
+## Screens
 
-For people who run or change CRAFT:
+See [screens](screens.md) for a visual tour of every part of the CRAFT screen, in the order a new user meets it.
+
+## For developers
+
+These pages are for people who run or change CRAFT:
 
 - [Architecture](architecture.md): the parts of CRAFT and how they connect.
 - [Machines](machines.md): where a person's code runs and uploaded files are read.

@@ -1,6 +1,6 @@
 # Quickview
 
-Figures for `main` at `8c3b710`, computed by `agent/quickview.py` on 2026-12-04 03:47 UTC. No figure here is written by a model.
+Figures for `main` at `ad71214`, computed by `agent/quickview.py` on 2026-12-04 06:52 UTC. No figure here is written by a model.
 
 ## Lines of code
 
@@ -24,34 +24,50 @@ Figures for `main` at `8c3b710`, computed by `agent/quickview.py` on 2026-12-04 
 
 | Label | Open | Closed |
 |---|---|---|
+| ui | 69 | 70 |
+| owner-request | 48 | 2 |
+| store | 17 | 32 |
+| ops | 16 | 25 |
+| values | 12 | 18 |
+| tracking | 10 | 6 |
+| security | 9 | 25 |
+| office | 8 | 8 |
+| on-hold | 8 | 0 |
+| needs-owner | 6 | 19 |
+| owner-approved | 5 | 25 |
+| sprout | 4 | 18 |
+| agent:working | 3 | 0 |
+| docs | 3 | 7 |
+| (no label) | 1 | 88 |
+| react-port | 0 | 12 |
 
 ## Last five merges
 
+- `ad71214` 2026-12-04: Builder role: the feature map's Status cell takes only its four values (#951)
+- `8684e2d` 2026-12-04: Ledger test: expect the Dec 3 Azure correction (#945)
+- `066f21c` 2026-12-03: Spend ledger: count Azure's Dec 3 model bill the ledger missed (#938)
 - `8c3b710` 2026-12-03: Agent bot: less waiting for runners, faster checks, setup checked before spend, ledger reservations (#928)
 - `38c549e` 2026-12-03: Agent bot: leaner and faster, correct spend, asks the owner only when needed, cost receipt on merge (#926)
-- `72bb8d4` 2026-12-03: Agent bot: GitHub-only storylines, lighter comments, fewer items, status kept true (#918)
-- `f54ce8f` 2026-12-03: agent.yml passes vars.AGENT_COMPACT_TOKENS to the run (#909)
-- `2929ae2` 2026-12-03: Agent: compact at 160k tokens and re-read the ticket after (#908)
 
 ## Last release
 
-`release-2026-12-04-2`
+`release-2026-12-04-4`
 
 ## The React port
 
-0 of 11 batch tickets (#851–#861) closed
+11 of 11 batch tickets (#851–#861) closed
 
 ## Agent spend this month
 
-C$170.40 (US$119.45)
+C$421.54 (US$295.48)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$170.40 | US$119.45 |, from the agent ledger.
+| 2026-12 | C$421.54 | US$295.48 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v2 · decisions 2026-12-04 · deps a6834f0 · pack c6a44a3`
+`context: ideals v2 · decisions 2026-12-04 · deps a6834f0 · pack 62756af`
 
 Owner ideals: v2 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
