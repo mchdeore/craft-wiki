@@ -13,7 +13,7 @@ How CRAFT is worked on: where it runs, how a change ships, what it is held to, a
 ## How a change ships
 
 1. A pull request, for one change.
-2. The agent's automated review (critique only): it reads every changed line for bugs and for simpler code, and leaves each finding as a thread. Only nits or nothing prompts the merge gate; otherwise the owner is assigned and his review requested, and it stops. No automatic fix rounds run.
+2. The agent's automated review (critique only): it reads every changed line for bugs and for simpler code, and leaves each finding as a thread. Only nits or nothing prompts the merge gate; otherwise an automatic `/agent fix` runs (at most AGENT_AUTOFIX_ROUNDS, default 2). If that still leaves findings, the pull request is marked `agent-stuck` for the orchestrator.
 3. The merge gate on fntophub: when all checks pass, the review has finished and every thread is resolved, it squash-merges the pull request onto the newest main.
 4. The image: a merge to main runs the checks again and builds the image, kept under its commit.
 5. The live VM: an auto-release timer runs `deploy/pull` every 3 minutes. It deploys the newest main once its image is built, and puts the one before back if it does not come up ([deploying](running.md#deploying)).
@@ -72,7 +72,7 @@ Cases are in `app/tests`, by topic. A case is a function under the sentence it a
 2. Change the code. Keep it short, in plain words, like the code around it. Remove before adding.
 3. Add a case when there is behaviour to hold. Give it a name that says what is true.
 4. Run the checks for the paths you changed (see the table in `AGENTS.md`): for `app/` run `scripts/check` and `scripts/check db`; for `app/design/` also `python3 app/design/check.py`; for `web/` run `npm run check` and then the seeded end-to-end checks.
-5. Open a pull request. The agent reviews it (critique only) and labels it `agent-approved` (only nits or nothing) or `needs-owner` (otherwise, the owner assigned and his review requested). The owner may then ask `/agent fix <direction>` to fix open threads, or `/agent ship` to fast-track it. The merge gate merges it ([how a change ships](#how-a-change-ships)). After a change to `machine/` or to what reads a file (`readers.py`, `office.py`, `keys.py` and `values.py` in `app/`), put the fingerprint the machine workflow says in `machine/print`, or the host goes on with the machine it has.
+5. Open a pull request. The agent reviews it (critique only) and either labels it `agent-approved` (only nits or nothing, and the gate merges) or starts an automatic `/agent fix` (at most 2 rounds). The owner may also use `/agent fix <direction>` or `/agent ship`. The merge gate merges it ([how a change ships](#how-a-change-ships)). After a change to `machine/` or to what reads a file (`readers.py`, `office.py`, `keys.py` and `values.py` in `app/`), put the fingerprint the machine workflow says in `machine/print`, or the host goes on with the machine it has.
 
 Some rules hold everywhere:
 
@@ -115,7 +115,7 @@ Ask the owner first: a job's name is in the design files.
 | Workflow | When | What it does |
 |---|---|---|
 | `checks` | each pull request, and main | the checks of the merge gate |
-| `agent` | each pull request (on open or push), and on the owner's `/agent` commands | automated review (critique only; labels `agent-approved` or `needs-owner` and requests the owner's review on the latter), `/agent fix`, `/agent ship`, `/agent tix`, `/agent triage`, `/agent wiki`, `/agent veto`, `/agent ideals` and the other commands; see [agents](agents.md) |
+| `agent` | each pull request (on open or push), and on the owner's `/agent` commands | automated review (critique only; either labels `agent-approved` or starts automatic `/agent fix`), `/agent fix`, `/agent ship`, `/agent tix`, `/agent triage`, `/agent wiki`, `/agent veto`, `/agent ideals` and the other commands; see [agents](agents.md) |
 | `agent-watch` | every 5 minutes | re-queues stuck agent items |
 | `agent-health` | daily | checks the agent system is working |
 | `image` | a merge to main | runs the checks in memory and on PostgreSQL, builds `craft` and keeps it under its commit |

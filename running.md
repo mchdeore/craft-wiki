@@ -1,6 +1,6 @@
 # Dependencies
 
-The tech stack and every dependency with its pinned version and documentation link, from `.github/agent/deps.md` and the code manifests. Versions from `main` at `ad71214` (2026-12-04).
+The tech stack and every dependency with its pinned version and documentation link, from `.github/agent/deps.md` and the code manifests. Versions from `main` at `5074c82` (2026-12-04).
 
 ## Stack overview
 
@@ -29,7 +29,7 @@ The tech stack and every dependency with its pinned version and documentation li
 | @mantine/tiptap | 8.3.18 | [v8.mantine.dev/llms.txt](https://v8.mantine.dev/llms.txt) |
 | ag-grid-community | 36.3.0 | [www.ag-grid.com](https://www.ag-grid.com/archive/36.3.0/react-data-grid/) + [llms.txt](https://www.ag-grid.com/llms.txt) |
 | ag-grid-react | 36.3.0 | [www.ag-grid.com](https://www.ag-grid.com/archive/36.3.0/react-data-grid/) + [llms.txt](https://www.ag-grid.com/llms.txt) |
-| @xyflow/react | 13.0.3 | [reactflow.dev](https://reactflow.dev/llms.txt) + [api](https://reactflow.dev/api-reference) |
+| @xyflow/react | 13.0.3 | [reactflow.dev/llms.txt](https://reactflow.dev/llms.txt) + [api](https://reactflow.dev/api-reference) |
 | @tiptap/react | 3.35.1 | [tiptap.dev/llms.txt](https://tiptap.dev/llms.txt) |
 | @tiptap/starter-kit | 3.35.1 | [tiptap.dev/llms.txt](https://tiptap.dev/llms.txt) |
 | @tiptap/extension-image | 3.35.1 | [tiptap.dev/llms.txt](https://tiptap.dev/llms.txt) |

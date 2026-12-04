@@ -41,7 +41,7 @@ This is the final stack, decided 2026-12-03 (#835). The front end was ported fro
 
 ## The machine
 
-Python is as uv fetches it. Its libraries are chosen in `machine/pyproject.toml` and locked, with fingerprints, in `machine/uv.lock`, as they stood on 2026-11-17. People's code uses them; CRAFT itself uses only the ones marked.
+Python is as uv fetches it. Its libraries are chosen in `machine/pyproject.toml` and locked, with fingerprints, in `machine/uv.lock`. People's code uses them; CRAFT itself uses only the ones marked.
 
 | What | Why |
 |---|---|
@@ -76,7 +76,7 @@ Elsewhere than k3s, leave out or replace the Traefik parts and give the backup a
 | GitHub Actions | each pinned in its workflow | the checks, the images, the review and the wiki | `.github/workflows` |
 | GitHub Pages | | this site | [how it is published](EDITING.md#how-it-is-published) |
 
-The agents that review and build CRAFT are on [their own page](agents.md).
+The agents that review and build CRAFT are on [their own page](agent-bot.md).
 
 ## Hosted models
 

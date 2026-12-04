@@ -22,8 +22,8 @@ CRAFT is a working back end (`app/`) and a React 19 + Mantine 8 front end (`web/
 
 ### Tests and code size
 
-- 376 back-end cases (`app/tests/`, `@case`).
-- 16 437 lines of Python in `app/`, 25 084 lines of JavaScript/JSX/CSS/HTML in `web/src/` (React now).
+- 380 back-end cases (`app/tests/`, `@case`).
+- 16 537 lines of Python in `app/`, 25 084 lines of JavaScript/JSX/CSS/HTML in `web/src/` (React now).
 - 0 React tests yet.
 
 ### The React port
@@ -32,7 +32,7 @@ The React port (formerly batches #851–#861) is merged: `web/src` is React 19 +
 
 ### In progress or blocked
 
-- **Open issues**: no open issues listed at this time. The React port tickets and port-criteria items are resolved.
+- **Open issues**: none of note. The React port tickets and port-criteria items are resolved.
 - **Key items**: values and Playground improvements, search speed, rail and space list refinements – all on hold until after Dec 18.
 - **Per-object PostgreSQL tables** and **PowerPoint work** wait until after Dec 18.
 - **Staging and production** not yet set up; the live site runs `main` from the live VM's `CRAFT_BRANCH`.
@@ -50,8 +50,8 @@ The React port (formerly batches #851–#861) is merged: `web/src` is React 19 +
 
 ### Agent bot
 
-The bot runs on `fnhub` (two agent runners, CI) and `fntophub` (one agent runner, merge gate, ledger, local-state workflows) with one review per non-draft pull request (critique only). The owner's commands (`/agent fix`, `/agent ship`, `/agent tix`, `/agent veto`, `/agent triage`, `/agent ideals`, `/agent cancel`, `/agent wiki`) are handled by separate roles (`.github/agent/roles/`). The bot never deploys, never touches production, and uses a shared spend cap of C$500 (US$350.48 in the ledger). This month (2026-12): C$421.54 (US$295.48) spent.
+The bot runs on `fnhub` (two agent runners, CI) and `fntophub` (one agent runner, merge gate, ledger, local-state workflows) with one review per non-draft pull request (critique only). The owner's commands (`/agent fix`, `/agent ship`, `/agent tix`, `/agent veto`, `/agent triage`, `/agent ideals`, `/agent cancel`, `/agent wiki`) are handled by separate roles (`.github/agent/roles/`). The bot never deploys, never touches production, and uses a shared spend cap of C$500 (US$350.48 in the ledger). This month (2026-12): C$431.50 (US$302.47) spent.
 
 ### Last release
 
-`release-2026-12-04-4`
+`release-2026-12-04-5`

@@ -41,6 +41,7 @@ These pages are for people who run or change CRAFT:
 - [Dependencies](dependencies.md)
 - [Agent bot](agent-bot.md): who builds, reviews and merges CRAFT, and how each is started and stopped.
 - [Roadmap](roadmap.md)
+- [State](state.md): what is done, in progress and blocked.
 - [Editing this site](EDITING.md)
 
 Some pages name files of the code. The code is in a private repository, and the pages make sense without it.

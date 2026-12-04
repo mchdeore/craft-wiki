@@ -12,7 +12,7 @@ Every non-draft pull request, on each push:
 
 1. The reviewer role (`gpt-5.4`, set as `AGENT_REVIEW_MODEL`) critiques the change against the owner ideals, decisions and the context pack. It posts one review comment per finding and a summary comment.
 2. If only minor or nit findings remain, the bot labels the pull request `agent-approved`. The merge gate on fntophub (`.dx/gate`) merges it once all checks pass and all threads are resolved.
-3. Otherwise, the bot labels it `needs-owner`, assigns the owner, and requests the owner's review. No automatic fix runs.
+3. Otherwise, it starts an automatic `/agent fix` (at most AGENT_AUTOFIX_ROUNDS, default 2), then `agent-stuck` for the orchestrator. Every choice or assumption is recorded in a "Decisions I made" table or a "Decision recorded" comment. The bot never waits on the owner.
 
 Every action leaves a short comment in the item's history: a "🔍 Reviewing…" at the start and the result at the end ("✅ Review: nothing found, merging.", the findings, or the failure). There is no Discord.
 
@@ -83,16 +83,19 @@ flowchart LR
     A[Pull request opened or pushed] --> B{Review}
     B -->|Only nits or nothing| C[agent-approved]
     C --> D[Merge gate merges]
-    B -->|Needs owner| E[needs-owner]
-    E --> F[Owner reviews]
-    F --> G{/agent fix or /agent ship}
-    G -->|fix| H[Fixer resolves threads]
-    H --> A
-    G -->|ship| I[Checks pass?
+    B -->|Needs fix| E[Automatic /agent fix
+    up to 2 rounds]
+    E --> A
+    E -->|Stuck| F[agent-stuck]
+    F --> G[Owner reviews]
+    G --> H{/agent fix or /agent ship}
+    H -->|fix| I[Fixer resolves threads]
+    I --> A
+    H -->|ship| J[Checks pass?
     at most 3 rounds]
-    I -->|Yes| J[Squash merge,
+    J -->|Yes| K[Squash merge,
     close issue, delete branch]
-    I -->|No| K[ship-failed
+    J -->|No| L[ship-failed
     one comment]
 ```
 
@@ -115,8 +118,8 @@ The bot runs unattended:
 
 | Metric | Value |
 |---|---|
-| Agent spend this month | C$421.54 (US$295.48) |
-| Context stamp (this run) | `ideals v2 · decisions 2026-12-04 · deps a6834f0 · pack 62756af` |
-| Last 5 merges | `ad71214` (feature map status), `8684e2d` (ledger test), `066f21c` (spend ledger), `8c3b710` (reservations), `38c549e` (leaner) |
-| Last release | `release-2026-12-04-4` |
+| Agent spend this month | C$431.50 (US$302.47) |
+| Context stamp (this run) | `ideals v2 · decisions 2026-12-04 · deps a6834f0 · pack 7357d3f` |
+| Last 5 merges | `5074c82` (demo dates and libpq), `9e8f5a7` (fit columns), `777ff86` (Sprout from New menu), `5a32840` (My version actions), `8dc954d` (CI free port) |
+| Last release | `release-2026-12-04-5` |
 | Open issues | None (all closed) |

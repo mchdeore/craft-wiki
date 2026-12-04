@@ -117,4 +117,4 @@ What happens from a person's typing to the tables:
 6. `_write` in store.py keeps the change, the object's new row, its words for search and its job, through `app/tables.py`, and queues an index job when its prose changed.
 7. A refusal is kept as a failed job. Any other error leaves nothing behind.
 
-The back end is on Python 3.12.13 with 16,343 lines of Python across `app/` (as of 2026-12-04). It holds 376 test cases.
+The back end is on Python 3.12.13 with 16,537 lines of Python across `app/` (as of 2026-12-04). It holds 380 test cases.

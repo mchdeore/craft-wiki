@@ -1,81 +1,65 @@
 # Quickview
 
-Figures for `main` at `ad71214`, computed by `agent/quickview.py` on 2026-12-04 06:52 UTC. No figure here is written by a model.
+Figures for `main` at `5074c82`, computed by `agent/quickview.py` on 2026-12-04 07:21 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 1065 |
+| CSS | 0 | 1073 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 9346 |
-| JavaScript (JSX) | 0 | 14568 |
-| Python | 16343 | 0 |
+| JavaScript | 0 | 9496 |
+| JavaScript (JSX) | 0 | 14663 |
+| Python | 16537 | 0 |
 | SQL | 94 | 0 |
-| Shell | 0 | 77 |
-| **All** | 16437 | 25084 |
+| Shell | 0 | 83 |
+| **All** | 16631 | 25343 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 376
+- Back-end cases (`@case` in `app/tests`): 380
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
 
 | Label | Open | Closed |
 |---|---|---|
-| ui | 69 | 70 |
-| owner-request | 48 | 2 |
-| store | 17 | 32 |
-| ops | 16 | 25 |
-| values | 12 | 18 |
-| tracking | 10 | 6 |
-| security | 9 | 25 |
-| office | 8 | 8 |
-| on-hold | 8 | 0 |
-| needs-owner | 6 | 19 |
-| owner-approved | 5 | 25 |
-| sprout | 4 | 18 |
-| agent:working | 3 | 0 |
-| docs | 3 | 7 |
-| (no label) | 1 | 88 |
-| react-port | 0 | 12 |
 
 ## Last five merges
 
-- `ad71214` 2026-12-04: Builder role: the feature map's Status cell takes only its four values (#951)
-- `8684e2d` 2026-12-04: Ledger test: expect the Dec 3 Azure correction (#945)
-- `066f21c` 2026-12-03: Spend ledger: count Azure's Dec 3 model bill the ledger missed (#938)
-- `8c3b710` 2026-12-03: Agent bot: less waiting for runners, faster checks, setup checked before spend, ledger reservations (#928)
-- `38c549e` 2026-12-03: Agent bot: leaner and faster, correct spend, asks the owner only when needed, cost receipt on merge (#926)
+- `5074c82` 2026-12-04: Align demo dates and verify the database name through libpq (#921)
+- `9e8f5a7` 2026-12-04: Fit table columns and show full clipped values (#923)
+- `777ff86` 2026-12-04: Start Sprout conversations from the rail’s New menu (#936)
+- `5a32840` 2026-12-04: Add one-click My version actions (#944)
+- `8dc954d` 2026-12-04: CI: start the test database on a port the host says is free (#962)
 
 ## Last release
 
-`release-2026-12-04-4`
+`release-2026-12-04-5`
 
 ## The React port
 
-11 of 11 batch tickets (#851–#861) closed
+0 of 11 batch tickets (#851–#861) closed
 
 ## Agent spend this month
 
-C$421.54 (US$295.48)
+C$431.50 (US$302.47)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$421.54 | US$295.48 |, from the agent ledger.
+| 2026-12 | C$431.50 | US$302.47 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v2 · decisions 2026-12-04 · deps a6834f0 · pack 62756af`
+`context: ideals v2 · decisions 2026-12-04 · deps a6834f0 · pack 7357d3f`
 
 Owner ideals: v2 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
-- 2026-12-04 [Process]: GitHub only, no Discord. Every agent action leaves a short comment in its item's history: "🔍 Reviewing…" at the start and the result at the end ("✅ Review: nothing found, merging.", the findings, or the failure). Alerts with no item go on one alerts issue (`vars.AGENT_ALERTS_ISSUE`). Every issue and pull request the bot makes gets a milestone (its ticket's, else the next due), so milestones track everything in one place.
 - 2026-12-04 [Front end and stack]: #887 is merged: `web/src` is React 19 + Mantine 8 on `main`, and the Solid front end is gone. Where the criteria name `web/react` or `port/react`, they mean `web/src` and `main`; the Dec 18 demo runs on `main`, which is React. This supersedes the 2026-12-03 lines that put the demo on Solid `main` and the port on `port/react`.
 - 2026-12-04 [Process]: no tracking issue and no Discord: this supersedes every earlier line that names either. The `agent:ready` label is retired.
 - 2026-12-04 [Process]: the bot's prompt carries the full criteria, `docs/feature-map.md` and `app/design/README.md` only for a change to `web/` or `app/` (and the wiki), an index otherwise; codex reads no `AGENTS.md` of its own. A model never commits: the runner commits with its `title`. A re-review under the same rules focuses on the commits after the last finished review and sees the open threads. Light jobs (`agent-watch`, `deps`, `agent-context`, the health report) run on fnhub; main's checks and image build only main's newest commit; a run never plans to spend past the cap; ledger corrections go in `ledger-adjust.tsv`.
 - 2026-12-04 [Process]: before its model call each run reserves its limit (`AGENT_RUN_MAX`) in the shared ledger, so of runs starting together near the cap at most one passes; a reservation ends at the run's next row or release, or after `AGENT_RESERVE_TTL_MIN` (270) minutes; Foundry's budget block stays the backstop. A runner off fntophub never sums its own local ledger: it reads fntophub's over ssh, and an unreadable ledger holds the run (#910, #911).
+- 2026-12-04 [Process]: this replaces "Otherwise `needs-owner` ... no automatic fix rounds" above. The bot never waits on the owner: review findings start an automatic `/agent fix` (at most AGENT_AUTOFIX_ROUNDS, default 2, a pull request, then `agent-stuck` for the orchestrator), and every choice or assumption it makes is recorded in its "Decisions I made" table or a "Decision recorded" comment, which the owner corrects with `/agent fix <choice>`.
 
 ## Dependencies and their docs
 
