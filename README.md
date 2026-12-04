@@ -13,7 +13,7 @@ You use it in a browser. Someone who looks after CRAFT makes your account; there
 | Can two people work on one thing? | Yes. Each edits a draft and saves it. Different pieces both land. See [saving](spaces.md#saving). |
 | Can I get an old version back? | Yes, unless the object was removed for good or its early history was joined into one change. Every save is a version. See [versions](spaces.md#versions-and-restore). |
 | Can I link one thing to another? | Yes: a paragraph, a row, a cell or a whole document can be linked to another, or to a part of one, and is marked when that changes. See [links](spaces.md#links-and-tags). |
-| Can it run code? | Yes: Python in notebooks and in table formulas, in a small machine used once, with no network. See [notebooks](notebooks.md) and [machines](machines.md). |
+| Can it run code? | Yes: Python in notebooks and in table formulas, in a small machine used once, with no network. Other code files (`.py`, `.sql`, `.r`) open read-only. See [notebooks](notebooks.md) and [machines](machines.md). |
 | Is there an assistant? | Sprout. It reads what you may read and proposes changes that you make or decline. See [Sprout](sprout.md). |
 
 To see it first, watch [the videos](videos.md).

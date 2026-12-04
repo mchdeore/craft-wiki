@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `c93d31e`, computed by `agent/quickview.py` on 2026-12-04 08:04 UTC. No figure here is written by a model.
+Figures for `main` at `176805b`, computed by `agent/quickview.py` on 2026-12-04 08:11 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 1073 |
+| CSS | 0 | 1130 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 9496 |
-| JavaScript (JSX) | 0 | 14663 |
-| Python | 16537 | 0 |
-| SQL | 94 | 0 |
-| Shell | 0 | 83 |
-| **All** | 16631 | 25343 |
+| JavaScript | 0 | 10331 |
+| JavaScript (JSX) | 0 | 15332 |
+| Python | 16602 | 44 |
+| SQL | 96 | 0 |
+| Shell | 0 | 88 |
+| **All** | 16698 | 26953 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 380
+- Back-end cases (`@case` in `app/tests`): 381
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,11 +27,11 @@ Figures for `main` at `c93d31e`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Last five merges
 
-- `c93d31e` 2026-12-04: Decisions: notebooks are the only runnable files; outputs kept only through the home drive (#973)
-- `6d5b40f` 2026-12-04: Agent bot: start the next ticket when idle, ask rebases for conflicting PRs, unstick no-commit fixes (#970)
-- `c28143e` 2026-12-04: agent-watch: one waiting scan instead of a growing queue (#969)
-- `6d8c4e5` 2026-12-04: Document the agent bot commands (#907)
-- `a9e8cba` 2026-12-04: Add the ideal for grouping related controls (#965)
+- `176805b` 2026-12-04: Open schedules with run times and a Run now button (#956)
+- `a3a576d` 2026-12-04: Use one file tree for every space (#947)
+- `44b7db2` 2026-12-04: Add CodeMirror editing and formatted notes to notebooks (#957)
+- `00bcf51` 2026-12-04: Stabilize the CRAFT editor layout and opening zoom (#943)
+- `25ca42b` 2026-12-04: Recover from failed reads of map contents (#920)
 
 ## Last release
 
@@ -43,23 +43,23 @@ Figures for `main` at `c93d31e`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Agent spend this month
 
-C$445.45 (US$312.24)
+C$450.97 (US$316.12)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$445.45 | US$312.24 |, from the agent ledger.
+| 2026-12 | C$450.97 | US$316.12 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v3 · decisions 2026-12-04 · deps a6834f0 · pack e3788a1`
+`context: ideals v3 · decisions 2026-12-04 · deps 14243e6 · pack f83507a`
 
 Owner ideals: v3 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
-- 2026-12-04 [Process]: the bot's prompt carries the full criteria, `docs/feature-map.md` and `app/design/README.md` only for a change to `web/` or `app/` (and the wiki), an index otherwise; codex reads no `AGENTS.md` of its own. A model never commits: the runner commits with its `title`. A re-review under the same rules focuses on the commits after the last finished review and sees the open threads. Light jobs (`agent-watch`, `deps`, `agent-context`, the health report) run on fnhub; main's checks and image build only main's newest commit; a run never plans to spend past the cap; ledger corrections go in `ledger-adjust.tsv`.
 - 2026-12-04 [Process]: before its model call each run reserves its limit (`AGENT_RUN_MAX`) in the shared ledger, so of runs starting together near the cap at most one passes; a reservation ends at the run's next row or release, or after `AGENT_RESERVE_TTL_MIN` (270) minutes; Foundry's budget block stays the backstop. A runner off fntophub never sums its own local ledger: it reads fntophub's over ssh, and an unreadable ledger holds the run (#910, #911).
 - 2026-12-04 [Process]: this replaces "Otherwise `needs-owner` ... no automatic fix rounds" above. The bot never waits on the owner: review findings start an automatic `/agent fix` (at most AGENT_AUTOFIX_ROUNDS, default 2, a pull request, then `agent-stuck` for the orchestrator), and every choice or assumption it makes is recorded in its "Decisions I made" table or a "Decision recorded" comment, which the owner corrects with `/agent fix <choice>`.
 - 2026-12-04 [Notebooks]: Jupyter notebooks (`.ipynb`) are the only files CRAFT runs, so there is one maintained base. Other code files (`.py`, `.sql`, `.r` and so on) open read-only in the numbered plain editor, with no Run. Running them waits for an owner decision. This supersedes #868's "every code file runs in the Playground" (#949).
 - 2026-12-04 [Notebooks]: outputs are temporary and vanish when the kernel restarts or the notebook closes. There is no Save output button. To keep something, code writes it to the user's home drive (`craft.home`), and Home's "Add to space" ingests it as the user's object in a supported format (#949).
+- 2026-12-04 [Notebooks]: outputs are never stored. Data and code are saved, so any output can be made again by rerunning. A notebook version holds code cells, notes and inputs, never outputs, and nothing saves outputs on a timer or on Save. The existing output-to-picture path (`convert ... to "picture"` from a cell's output, and the Save… on a picture output) goes, replaced by writing to `craft.home` and Home's "Add to space" (#949).
 
 ## Dependencies and their docs
 
@@ -70,8 +70,17 @@ From `.github/agent/deps.md` (written by `agent/deps-docs.py`).
 | Package | Version | Docs |
 |---|---|---|
 | `@axe-core/playwright` | `4.14.1` | [github.com](https://github.com/dequelabs/axe-core/blob/v4.14.1/doc/API.md) |
+| `@codemirror/commands` | `6.11.2` | [www.npmjs.com](https://www.npmjs.com/package/@codemirror/commands/v/6.11.2) |
+| `@codemirror/lang-markdown` | `6.5.3` | [www.npmjs.com](https://www.npmjs.com/package/@codemirror/lang-markdown/v/6.5.3) |
+| `@codemirror/lang-python` | `6.2.1` | [github.com](https://github.com/codemirror/lang-python#readme) |
+| `@codemirror/lang-sql` | `6.10.0` | [github.com](https://github.com/codemirror/lang-sql#readme) |
+| `@codemirror/language` | `6.13.1` | [www.npmjs.com](https://www.npmjs.com/package/@codemirror/language/v/6.13.1) |
+| `@codemirror/search` | `6.7.3` | [www.npmjs.com](https://www.npmjs.com/package/@codemirror/search/v/6.7.3) |
+| `@codemirror/state` | `6.7.6` | [www.npmjs.com](https://www.npmjs.com/package/@codemirror/state/v/6.7.6) |
+| `@codemirror/view` | `6.44.2` | [www.npmjs.com](https://www.npmjs.com/package/@codemirror/view/v/6.44.2) |
 | `@fontsource-variable/hanken-grotesk` | `5.3.0` | [fontsource.org](https://fontsource.org/fonts/hanken-grotesk) |
 | `@fontsource-variable/jetbrains-mono` | `5.3.0` | [fontsource.org](https://fontsource.org/fonts/jetbrains-mono) |
+| `@lezer/highlight` | `1.2.5` | [www.npmjs.com](https://www.npmjs.com/package/@lezer/highlight/v/1.2.5) |
 | `@mantine/charts` | `8.3.18` | [v8.mantine.dev/llms.txt](https://v8.mantine.dev/llms.txt) |
 | `@mantine/core` | `8.3.18` | [v8.mantine.dev/llms.txt](https://v8.mantine.dev/llms.txt) |
 | `@mantine/dates` | `8.3.18` | [v8.mantine.dev/llms.txt](https://v8.mantine.dev/llms.txt) |

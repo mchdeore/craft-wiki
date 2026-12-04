@@ -52,7 +52,7 @@ The same store runs over three places. Its rules do not change between them.
 
 In PostgreSQL the tables are objects, changes, jobs and blobs (bytes, each kept once under its fingerprint), the text index, and a small table of counts, where the month's spending on models is. The text index is written with the change itself, so a search by words is never behind. Vectors are a column on the objects, using pgvector. See `app/pg.py`, `app/tables.py` and `app/library.sql`.
 
-People, password hashes and sessions are not objects. They are two files in the server's folder.
+The server's own configuration and the person store (names, password hashes, sessions) are not objects. They are read from environment variables or two files in the server's folder.
 
 ## The server
 
@@ -117,4 +117,8 @@ What happens from a person's typing to the tables:
 6. `_write` in store.py keeps the change, the object's new row, its words for search and its job, through `app/tables.py`, and queues an index job when its prose changed.
 7. A refusal is kept as a failed job. Any other error leaves nothing behind.
 
-The back end is on Python 3.12.13 with 16,537 lines of Python across `app/` (as of 2026-12-04). It holds 380 test cases.
+The back end is on Python 3.12.13 with 16,602 lines of Python across `app/` (as of 2026-12-04). It holds 381 test cases.
+
+## Person store location
+
+People, password hashes and sessions are not objects. They are two files in the server's folder (`app/signin.py`).

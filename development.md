@@ -6,7 +6,7 @@ How CRAFT is worked on: where it runs, how a change ships, what it is held to, a
 
 - The live site runs on a cloud VM, with k3s.
 - CI runs on fnhub (runners labelled `ci` and `big`).
-- fntophub keeps the merge gate, the spend ledger, the local-state workflows (wiki, health, watch, machine, deps, context) and one agent runner.
+- fntophub keeps the merge gate, the spend ledger, the local-state workflows and one agent runner.
 - Two more agent runners are on fnhub. If fnhub is down, CI waits and fntophub takes the `ci` label back until it returns.
 - Nothing is built, checked or run on the owner's own computer. It is where the owner's sessions plan and look on.
 
@@ -18,7 +18,7 @@ How CRAFT is worked on: where it runs, how a change ships, what it is held to, a
 4. The image: a merge to main runs the checks again and builds the image, kept under its commit.
 5. The live VM: an auto-release timer runs `deploy/pull` every 3 minutes. It deploys the newest main once its image is built, and puts the one before back if it does not come up ([deploying](running.md#deploying)).
 
-Only the gate merges. The owner may use `/agent ship` to fast-track a pull request: no review, only the checks on fntophub; when they pass, the bot squash-merges as the owner (branch rules still apply), closes the linked issue and deletes the branch. The auto-release timer still ships main — the bot never deploys. Who does what is on [agents and automation](agents.md).
+Only the gate merges. The owner may use `/agent ship` to fast-track a pull request: no review, only the checks on fntophub; when they pass, the bot squash-merges as the owner, closes the linked issue and deletes the branch. The auto-release timer still ships main — the bot never deploys. Who does what is on [agents and automation](agents.md).
 
 ## Ideals
 

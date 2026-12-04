@@ -118,8 +118,8 @@ The bot runs unattended:
 
 | Metric | Value |
 |---|---|
-| Agent spend this month | C$445.45 (US$312.24) |
-| Context stamp (this run) | `ideals v3 · decisions 2026-12-04 · deps a6834f0 · pack e3788a1` |
-| Last 5 merges | `c93d31e` (notebooks and home drive), `6d5b40f` (idle ticket start), `c28143e` (agent-watch), `6d8c4e5` (agent commands doc), `a9e8cba` (grouping ideal) |
+| Agent spend this month | C$450.97 (US$316.12) |
+| Context stamp (this run) | `ideals v3 · decisions 2026-12-04 · deps 14243e6 · pack f83507a` |
+| Last 5 merges | `176805b` (open schedules), `a3a576d` (one file tree), `44b7db2` (CodeMirror notebooks), `00bcf51` (CRAFT editor layout), `25ca42b` (recover failed map reads) |
 | Last release | `release-2026-12-04-6` |
 | Open issues | None (all closed) |

@@ -1,3 +1,4 @@
+---
 # Roadmap
 
 What CRAFT does not do yet. The other pages say what it does now.
@@ -38,9 +39,10 @@ Put off, or not decided yet.
 | Schedules that queue jobs, as the person who last changed them | the kind is designed (`app/design/content.schedule.json`); nothing acts on it |
 | Email in and out | the kind is designed (`app/design/content.email.json`); nothing reads or sends one |
 | A vector for each section of a long object | one vector stands for a whole object, made from its first part (`app/index.py`) |
-| Keeping a notebook's variables alive for a short time between runs | each run starts fresh (`app/notebook.py`); owner decision 2026-12-04 also notes outputs vanish on kernel restart or close |
+| Keeping a notebook's variables alive for a short time between runs | each run starts fresh (`app/notebook.py`); outputs also vanish on kernel restart or close (owner decision 2026-12-04) |
 | A nightly check that replays a sample of objects | each read of a past version checks the copy it starts from |
 | Comparing two different documents (not two versions of one) | only two versions of an object can be compared | #743 |
+| Running code files (.py, .sql, .r, etc.) | files open read-only in a plain editor with no Run button; only `.ipynb` runs (owner decision 2026-12-04) | waits for an owner decision (#949) |
 
 ## Vision
 
