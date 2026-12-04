@@ -1,6 +1,6 @@
 # Quickview
 
-Figures for `main` at `0a2aec6`, computed by `agent/quickview.py` on 2026-12-04 17:07 UTC. No figure here is written by a model.
+Figures for `main` at `9ad0caa`, computed by `agent/quickview.py` on 2026-12-04 18:49 UTC. No figure here is written by a model.
 
 ## Lines of code
 
@@ -8,16 +8,16 @@ Figures for `main` at `0a2aec6`, computed by `agent/quickview.py` on 2026-12-04 
 |---|---|---|
 | CSS | 0 | 1319 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 11997 |
-| JavaScript (JSX) | 0 | 16938 |
-| Python | 18178 | 114 |
+| JavaScript | 0 | 12081 |
+| JavaScript (JSX) | 0 | 16984 |
+| Python | 18565 | 114 |
 | SQL | 96 | 0 |
 | Shell | 0 | 122 |
-| **All** | 18274 | 30518 |
+| **All** | 18661 | 30648 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 400
+- Back-end cases (`@case` in `app/tests`): 410
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `0a2aec6`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Last five merges
 
-- `0a2aec6` 2026-12-04: Sync Office chrome and PDF frames with CRAFT’s colour scheme (#990)
-- `2bd52bb` 2026-12-04: Preview Office draft changes before posting (#992)
-- `074fe97` 2026-12-04: Review stale value uses in one panel (#991)
-- `0590282` 2026-12-04: A partial build says Part of its ticket, not Closes (#993)
-- `c783f2c` 2026-12-04: ledger.py: 30-second ssh connect timeout for a busy ledger host (#989)
+- `9ad0caa` 2026-12-04: Open Spaces at its canonical URL and keep values in filtered Search (#999)
+- `126706c` 2026-12-04: Show the right Details for pages and unreadable tabs (#998)
+- `e85840b` 2026-12-04: Object header test: ignore an icon tooltip's title (#996)
+- `fdc814b` 2026-12-04: Hold a run when too little is left under the cap (#997)
+- `29cfd70` 2026-12-04: Add the opt-in adopted Kestrel demo (#983)
 
 ## Last release
 
-`release-2026-12-04-11`
+`release-2026-12-04-12`
 
 ## The React port
 
@@ -43,11 +43,11 @@ Figures for `main` at `0a2aec6`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Agent spend this month
 
-C$627.44 (US$439.82)
+C$645.58 (US$452.53)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$627.44 | US$439.82 |, from the agent ledger.
+| 2026-12 | C$645.58 | US$452.53 |, from the agent ledger.
 
 ## The agent's context
 
