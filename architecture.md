@@ -117,4 +117,4 @@ What happens from a person's typing to the tables:
 6. `_write` in store.py keeps the change, the object's new row, its words for search and its job, through `app/tables.py`, and queues an index job when its prose changed.
 7. A refusal is kept as a failed job. Any other error leaves nothing behind.
 
-The back end is at `0470d8e` on Python 3.12.13 with 15,812 lines of Python across `app/`. It holds 348 test cases. The stack is final: React 19 + Vite, Mantine 8, AG Grid Community, React Flow for maps, Tiptap for CRAFT text documents, zustand for client state, and Collabora unchanged for Office files.
+The back end is at `eec6d96` on Python 3.12.13 with 15,770 lines of Python across `app/` (as of 2026-12-04). It holds 350 test cases. The stack is final: React 19 + Vite, Mantine 8, AG Grid Community, React Flow for maps, Tiptap for CRAFT text documents, zustand for client state, and Collabora unchanged for Office files.

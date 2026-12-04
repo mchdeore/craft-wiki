@@ -22,8 +22,8 @@ CRAFT is a working back end (`app/`), a SolidJS front end (`web/src/`) deployed 
 
 ### Tests and code size
 
-- 348 back-end cases (`app/tests/`).
-- 15 812 lines of Python in `app/`, 25 084 lines of JavaScript/JSX/CSS/HTML in `web/src/` (SolidJS).
+- 350 back-end cases (`app/tests/`).
+- 15 870 lines of Python in `app/`, 25 084 lines of JavaScript/JSX/CSS/HTML in `web/src/` (SolidJS).
 - 0 React tests yet.
 
 ### The React port
@@ -50,7 +50,7 @@ CRAFT is a working back end (`app/`), a SolidJS front end (`web/src/`) deployed 
 
 ### Agent bot
 
-The bot runs on `fntophub` with one review per non-draft pull request (critique only). The owner's commands (`/agent fix`, `/agent ship`, `/agent tix`, `/agent veto`, `/agent triage`, `/agent ideals`, `/agent cancel`, `/agent wiki`) are handled by separate roles (`.github/agent/roles/`). The bot never deploys, never touches production, and uses a shared spend cap of $500/month. This month: C$2.59 (US$1.82) spent.
+The bot runs on `fnhub` (two agent runners) and `fntophub` (one agent runner, merge gate, ledger, local-state workflows) with one review per non-draft pull request (critique only). The owner's commands (`/agent fix`, `/agent ship`, `/agent tix`, `/agent veto`, `/agent triage`, `/agent ideals`, `/agent cancel`, `/agent wiki`) are handled by separate roles (`.github/agent/roles/`). The bot never deploys, never touches production, and uses a shared spend cap of C$500/month (US$350.48). This month: C$132.58 (US$92.94) spent.
 
 ### Last release
 

@@ -1,6 +1,6 @@
 # Quickview
 
-Figures for `main` at `0470d8e`, computed by `agent/quickview.py` on 2026-12-03 23:41 UTC. No figure here is written by a model.
+Figures for `main` at `eec6d96`, computed by `agent/quickview.py` on 2026-12-04 00:42 UTC. No figure here is written by a model.
 
 ## Lines of code
 
@@ -10,14 +10,14 @@ Figures for `main` at `0470d8e`, computed by `agent/quickview.py` on 2026-12-03 
 | HTML | 0 | 28 |
 | JavaScript | 0 | 9346 |
 | JavaScript (JSX) | 0 | 14568 |
-| Python | 15718 | 0 |
+| Python | 15776 | 0 |
 | SQL | 94 | 0 |
 | Shell | 0 | 77 |
-| **All** | 15812 | 25084 |
+| **All** | 15870 | 25084 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 348
+- Back-end cases (`@case` in `app/tests`): 350
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,11 +27,11 @@ Figures for `main` at `0470d8e`, computed by `agent/quickview.py` on 2026-12-03 
 
 ## Last five merges
 
-- `0470d8e` 2026-12-03: Spend cap: $500, models unchanged (#890)
-- `5d49f9a` 2026-12-03: React port: replace the Solid front end with React 19 + Mantine 8 (#841–#861) (#887)
-- `94a72ae` 2026-12-03: Agent bot: fix two review findings from #888 (#889)
-- `9f17508` 2026-12-03: Agent bot: setup finds uv on any runner, checks its tools first, and says why it failed (#888)
-- `8f5f05d` 2026-12-03: Checks on fntophub: uv's own Python, and any free port for the test database (#886)
+- `eec6d96` 2026-12-03: Spend cap: C$500 in all, earlier port spend carried over (#904)
+- `62cbbb6` 2026-12-03: Seeded e2e: the cutover copy includes machine/ (#903)
+- `da8bdd3` 2026-12-03: Runners: fnhub beside fntophub (CI by label, agent jobs per item, shared ledger) (#900)
+- `a002d8b` 2026-12-03: Wiki ships to CRAFT's GitHub Pages site; Discord links open the PR (#902)
+- `5d48382` 2026-12-03: Discord messages read as a table with one link preview (#898)
 
 ## Last release
 
@@ -43,23 +43,23 @@ Figures for `main` at `0470d8e`, computed by `agent/quickview.py` on 2026-12-03 
 
 ## Agent spend this month
 
-C$2.59 (US$1.82)
+C$132.58 (US$92.94)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$2.59 | US$1.82 |, from the agent ledger.
+| 2026-12 | C$132.58 | US$92.94 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v2 · decisions 2026-12-03 · deps a6834f0 · pack 42bb317`
+`context: ideals v2 · decisions 2026-12-04 · deps a6834f0 · pack bbbf222`
 
 Owner ideals: v2 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
-- 2026-12-03 [Process]: `/agent ship` is the owner's "yes, send this out": no review; every check on fntophub; a failing check fixed by AGENT_MODEL (only what fails, never a weakened test; at most 3 rounds, about US$4); then a squash merge as the owner (branch rules still apply), the branch deleted, the linked issue closed and open threads resolved ("shipped by owner"). On an issue it builds the ticket first. One Discord message; when the checks still fail, one short comment and `ship-failed`. The bot still never deploys: the auto-release timer ships main.
-- 2026-12-03 [Process]: the bot comments on an issue only when the owner runs a command there (`/agent veto`, `/agent tix`, `/agent triage`); the ticket check on every new issue is dropped and runs only inside `/agent tix`. `/agent tickets` is renamed `/agent triage`.
 - 2026-12-03 [Process]: `/agent triage` works from a comment on any issue or pull request, open or closed, and from the Actions Run workflow button (also `wiki`); its TL;DR goes on that item and on the tracking issue.
 - 2026-12-03 [Process]: the bot runs unattended: rate limits are waited out and runs resumed, a missing deployment falls back (`*_FALLBACK` variables), a refused key or token stops with one Discord alert, the context pack is checked per job with a last good copy, reruns go on from the state in the summary comment, stuck items are re-queued once, `/agent cancel` stops a job, the spend warns at 80% and refuses at 100%, a daily health check runs, and the command-line agents are pinned (`agent/versions.env`). What each alert means: `.github/agent/RUNBOOK.md`.
 - 2026-12-03 [Process]: the shared spend cap is raised to $500 (AGENT_CAP); the models stay as they are.
+- 2026-12-04 [Process]: the cap is C$500 in all, not US$500: AGENT_CAP=350.48 (US$, at 1.4266 USD→CAD on Dec 4). The React port's earlier runs (US$88.04, agents/port/ledger.tsv) carry over as one `carry-over` row in fntophub's ledger, so they count toward it.
+- 2026-12-03 [Process]: all CI runs on fnhub (runners labelled `ci`, `big`); fntophub keeps the merge gate, the ledger, the local-state workflows and one agent runner, and fnhub has two, so agent jobs run on both. If fnhub is down, fntophub takes the `ci` label back until it returns.
 
 ## Dependencies and their docs
 

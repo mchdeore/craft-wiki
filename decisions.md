@@ -27,7 +27,7 @@
 ## Process decisions
 
 - **A batch the owner asks for**: one branch and one pull request, squash-merged by the owner, then shipped. (2026-12-03)
-- **Model spend**: for the port and the bot shares one cap of $140. A run is refused once the cap is reached. (2026-12-03)
+- **Model spend**: for the port and the bot shares one cap. Initially $140 (2026-12-03), later raised to $500 (2026-12-03), then changed to C$500 in all (AGENT_CAP=350.48 US$, at 1.4266 USD→CAD on Dec 4). The React port's earlier runs (US$88.04) carry over. (2026-12-04)
 - **Every GitHub agent**: uses the owner's Azure models (AGENT_MODEL, AGENT_REVIEW_MODEL, AGENT_WIKI_MODEL); no other paid key or GitHub Models. (2026-12-03)
 - **Bot never deploys or ships**: never touches production, the gate database or the k8s craft namespaces. (2026-12-03)
 - **Pull request review loop**: the automatic review only critiques: gpt-5.4 (AGENT_REVIEW_MODEL) reviews every non-draft pull request when it is opened or pushed, with one review comment per finding and the summary comment. Only nits or nothing: `agent-approved`, and the merge gate merges. Otherwise `needs-owner`, the owner assigned and his review requested, a Discord message, and it stops: no automatic fix rounds. (2026-12-03)
@@ -43,3 +43,4 @@
 - **Per-object PostgreSQL tables**: wait until after Dec 18. (2026-12-03)
 - **PowerPoint work**: waits until after Dec 18. (2026-12-03)
 - **The bot runs unattended**: rate limits are waited out and runs resumed, a missing deployment falls back (`*_FALLBACK` variables), a refused key or token stops with one Discord alert, the context pack is checked per job with a last good copy, reruns go on from the state in the summary comment, stuck items are re-queued once, `/agent cancel` stops a job, the spend warns at 80% and refuses at 100%, a daily health check runs, and the command-line agents are pinned (`agent/versions.env`). What each alert means: `.github/agent/RUNBOOK.md`. (2026-12-03)
+- **All CI runs on fnhub** (runners labelled `ci`, `big`); fntophub keeps the merge gate, the ledger, the local-state workflows and one agent runner, and fnhub has two, so agent jobs run on both. If fnhub is down, fntophub takes the `ci` label back until it returns. (2026-12-03)

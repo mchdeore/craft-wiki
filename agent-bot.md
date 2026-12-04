@@ -1,6 +1,6 @@
 # Agent bot
 
-The CRAFT repository runs an automated agent (the "bot") on a self-hosted runner at `fntophub`. It reviews pull requests, responds to the owner's commands, and keeps the wiki up to date — but never deploys or merges on its own.
+The CRAFT repository runs an automated agent (the "bot") on self-hosted runners at `fnhub` (two) and `fntophub` (one). It reviews pull requests, responds to the owner's commands, and keeps the wiki up to date — but never deploys or merges on its own.
 
 ## What the bot does
 
@@ -46,14 +46,16 @@ After every fifth merge to `main`, the wiki is rewritten in full. The Quickview 
 
 | Aspect | Detail |
 |---|---|
-| Runner | Self-hosted, `fntophub`, one job at a time |
+| Runners | fnhub (two, CI labelled `ci`/`big` also runs agent jobs), fntophub (one, also merge gate and ledger) |
 | Models | `AGENT_MODEL`, `AGENT_REVIEW_MODEL`, `AGENT_WIKI_MODEL` (owner's Azure); no GitHub Models |
 | Agent version | Pinned in `agent/versions.env` |
 | Command-line agents | Pinned in `agent/versions.env` |
-| Spend cap | US$500/month shared with the React port (`AGENT_CAP`) |
+| Spend cap | C$500 in all (US$350.48 at Dec 4 rate), shared with the React port (`AGENT_CAP`) |
 | Warnings | 80% spent = Discord warning; 100% = commands refused |
 | Tokens | `OWNER_TOKEN` (for GitHub writes), `AGENT_API_KEY` (for model calls) |
 | Context | Copied from `main` at job start; falls back to `~/agent-work/context-lkg` if broken |
+| Ledger | On fntophub, both fnhub runners read and write to it over ssh (`agent/ledger.py`) |
+| Concurrency | One item's runs behind each other per workflow; different items run at the same time on different runners |
 
 ## Where the bot's rules live
 
@@ -97,17 +99,19 @@ The bot runs unattended:
 - Rate limits are waited out and runs resumed.
 - Missing deployments use `*_FALLBACK` variables.
 - A refused key or token stops with one Discord alert.
-- Context pack is checked per job; last good copy is kept.
+- Context pack is checked per job; last good copy is kept in `~/agent-work/context-lkg`.
 - Reruns continue from the state in the summary comment.
 - Stuck items are re-queued once.
 - `/agent cancel` stops a job.
 - Daily health check (`agent-health.yml`) verifies everything.
+- Runner hooks wait for free memory and disk and clean up after each job (`scripts/runner/`).
+- If fnhub is down, fntophub's runner takes the `ci` label back until fnhub returns.
 
 ## Quickview (agent-bot facts)
 
 | Metric | Value |
 |---|---|
-| Agent spend this month | C$2.59 (US$1.82) |
-| Context stamp | `ideals v2 · decisions 2026-12-03 · deps a6834f0 · pack 42bb317` |
-| Last 5 merges | `0470d8e` (spend cap $500), `5d49f9a` (React port), `94a72ae` (fix review), `9f17508` (setup uv), `8f5f05d` (checks on fntophub) |
+| Agent spend this month | C$132.58 (US$92.94) |
+| Context stamp (this run) | `ideals v2 · decisions 2026-12-04 · deps a6834f0 · pack bbbf222` |
+| Last 5 merges | `eec6d96` (spend cap), `62cbbb6` (e2e copy), `da8bdd3` (runners), `a002d8b` (wiki ship), `5d48382` (Discord) |
 | Last release | `release-2026-12-03-4` |
