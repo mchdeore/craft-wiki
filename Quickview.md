@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `05c2d06`, computed by `agent/quickview.py` on 2026-12-04 13:04 UTC. No figure here is written by a model.
+Figures for `main` at `0a2aec6`, computed by `agent/quickview.py` on 2026-12-04 17:07 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 1300 |
+| CSS | 0 | 1319 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 11337 |
-| JavaScript (JSX) | 0 | 16515 |
-| Python | 17731 | 114 |
+| JavaScript | 0 | 11997 |
+| JavaScript (JSX) | 0 | 16938 |
+| Python | 18178 | 114 |
 | SQL | 96 | 0 |
-| Shell | 0 | 121 |
-| **All** | 17827 | 29415 |
+| Shell | 0 | 122 |
+| **All** | 18274 | 30518 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 398
+- Back-end cases (`@case` in `app/tests`): 400
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `05c2d06`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Last five merges
 
-- `05c2d06` 2026-12-04: Add SQL joins, saved results, and notebook queries (#985)
-- `91966fc` 2026-12-04: Add direct map editing and docked node details (#988)
-- `9abe606` 2026-12-04: Edit object card fields in place (#940)
-- `ca8e754` 2026-12-04: Give CRAFT-system ownership of seeded and donated files (#971)
-- `c034d9c` 2026-12-04: Save shared icons and colours on objects (#942)
+- `0a2aec6` 2026-12-04: Sync Office chrome and PDF frames with CRAFT’s colour scheme (#990)
+- `2bd52bb` 2026-12-04: Preview Office draft changes before posting (#992)
+- `074fe97` 2026-12-04: Review stale value uses in one panel (#991)
+- `0590282` 2026-12-04: A partial build says Part of its ticket, not Closes (#993)
+- `c783f2c` 2026-12-04: ledger.py: 30-second ssh connect timeout for a busy ledger host (#989)
 
 ## Last release
 
-`release-2026-12-04-8`
+`release-2026-12-04-11`
 
 ## The React port
 
@@ -43,11 +43,11 @@ Figures for `main` at `05c2d06`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Agent spend this month
 
-C$540.12 (US$378.61)
+C$627.44 (US$439.82)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$540.12 | US$378.61 |, from the agent ledger.
+| 2026-12 | C$627.44 | US$439.82 |, from the agent ledger.
 
 ## The agent's context
 
