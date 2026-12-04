@@ -1,19 +1,19 @@
 # Quickview
 
-Figures for `main` at `691e347`, computed by `agent/quickview.py` on 2026-12-04 08:37 UTC. No figure here is written by a model.
+Figures for `main` at `5d5704e`, computed by `agent/quickview.py` on 2026-12-04 09:43 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 1130 |
+| CSS | 0 | 1264 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 10434 |
-| JavaScript (JSX) | 0 | 15332 |
-| Python | 16668 | 114 |
+| JavaScript | 0 | 10619 |
+| JavaScript (JSX) | 0 | 15678 |
+| Python | 16669 | 114 |
 | SQL | 96 | 0 |
 | Shell | 0 | 121 |
-| **All** | 16764 | 27159 |
+| **All** | 16765 | 27824 |
 
 ## Tests
 
@@ -27,11 +27,11 @@ Figures for `main` at `691e347`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Last five merges
 
-- `691e347` 2026-12-04: Isolate seeded browser sign-ins and fix the PostgreSQL test fixture (#927)
-- `4b3744e` 2026-12-04: agent.yml: the runners that build can be widened with AGENT_BUILD_RUNS_ON (#978)
-- `6ee23e0` 2026-12-04: agent-watch: a closed pull request's running agent runs are cancelled too (#977)
-- `64d00f3` 2026-12-04: Agent roles: fix walls and keep moving, spend only what the ticket needs (#976)
-- `cde7208` 2026-12-04: Agent bot: find conflicts itself, rebase through fix runs, land work in order, unstick answer-only fixes, gate timeouts (#975)
+- `5d5704e` 2026-12-04: Make rail menus close on a second press (#922)
+- `6ae728a` 2026-12-04: Render conversation Markdown and show titled citations (#963)
+- `d75671b` 2026-12-04: Add six colour schemes to CRAFT (#937)
+- `af774b1` 2026-12-04: Put Sprout’s context buttons together (#968)
+- `2d3d981` 2026-12-04: Add I9 Layout craft to the owner ideals (#967)
 
 ## Last release
 
@@ -43,23 +43,23 @@ Figures for `main` at `691e347`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Agent spend this month
 
-C$456.87 (US$320.25)
+C$483.21 (US$338.71)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$456.87 | US$320.25 |, from the agent ledger.
+| 2026-12 | C$483.21 | US$338.71 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v3 · decisions 2026-12-04 · deps 14243e6 · pack 5c7c73a`
+`context: ideals v3 · decisions 2026-12-04 · deps 14243e6 · pack 6e5afbc`
 
 Owner ideals: v3 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
-- 2026-12-04 [Process]: this replaces "Otherwise `needs-owner` ... no automatic fix rounds" above. The bot never waits on the owner: review findings start an automatic `/agent fix` (at most AGENT_AUTOFIX_ROUNDS, default 2, a pull request, then `agent-stuck` for the orchestrator), and every choice or assumption it makes is recorded in its "Decisions I made" table or a "Decision recorded" comment, which the owner corrects with `/agent fix <choice>`.
 - 2026-12-04 [Notebooks]: Jupyter notebooks (`.ipynb`) are the only files CRAFT runs, so there is one maintained base. Other code files (`.py`, `.sql`, `.r` and so on) open read-only in the numbered plain editor, with no Run. Running them waits for an owner decision. This supersedes #868's "every code file runs in the Playground" (#949).
 - 2026-12-04 [Notebooks]: outputs are temporary and vanish when the kernel restarts or the notebook closes. There is no Save output button. To keep something, code writes it to the user's home drive (`craft.home`), and Home's "Add to space" ingests it as the user's object in a supported format (#949).
 - 2026-12-04 [Notebooks]: outputs are never stored. Data and code are saved, so any output can be made again by rerunning. A notebook version holds code cells, notes and inputs, never outputs, and nothing saves outputs on a timer or on Save. The existing output-to-picture path (`convert ... to "picture"` from a cell's output, and the Save… on a picture output) goes, replaced by writing to `craft.home` and Home's "Add to space" (#949).
 - 2026-12-04 [Process]: the bot fixes the walls it runs into and keeps going. A blocker in a file it may edit is fixed in the same change, smallest fix first, and named in the report. A blocker in its own rule or runner files (`agent/`, `.github/`, `.dx/`, `AGENTS.md`, `scripts/agent-setup`) is reported as one `WALL:` line with the proposed fix, and the orchestrator applies it by hand and gives the command again. The bot never edits those files itself, so it can't loosen its own cap or guards. Every run spends only what finishing the ticket needs.
+- 2026-12-04 [Process]: the bot never asks for work of its own. No scheduled triage, no tickets or follow-up pull requests it files itself, and no `/agent` commands on other items. Only the owner (and the orchestrator for the owner) writes tickets. The dispatcher only starts tickets that already exist, one pull request per ticket at a time: a ticket already named by an open pull request (`Closes #N` or `Part of #N`) is never started again. Rebase and gate-failure fixes stay, because they act on the same pull request.
 
 ## Dependencies and their docs
 

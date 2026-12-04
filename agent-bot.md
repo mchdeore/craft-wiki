@@ -69,7 +69,7 @@ All of the bot's configuration is in the repository:
 | Path | Purpose |
 |---|---|
 | `AGENTS.md` | Shared rules for all coding agents |
-| `.github/agent/` | Ideals (`ideals.md`, IDs I1‑I7), decisions (`decisions.md`), deps (`deps.md`), roles (one per command), playbooks, output schemas |
+| `.github/agent/` | Ideals (`ideals.md`, IDs I1‑I9), decisions (`decisions.md`), deps (`deps.md`), roles (one per command), playbooks, output schemas |
 | `.github/workflows/agent.yml` | The agent's main workflow |
 | `agent/run.sh` | Wrapper: one entry per model, one result shape, one ledger |
 | `.github/workflows/agent-health.yml` | Daily health check |
@@ -118,8 +118,8 @@ The bot runs unattended:
 
 | Metric | Value |
 |---|---|
-| Agent spend this month | C$456.87 (US$320.25) |
-| Context stamp (this run) | `ideals v3 · decisions 2026-12-04 · deps 14243e6 · pack 5c7c73a` |
-| Last 5 merges | `691e347` (test fixture), `4b3744e` (build runners), `6ee23e0` (watch cancel), `64d00f3` (fix walls), `cde7208` (conflicts, rebase) |
+| Agent spend this month | C$483.21 (US$338.71) |
+| Context stamp (this run) | `ideals v3 · decisions 2026-12-04 · deps 14243e6 · pack 6e5afbc` |
+| Last 5 merges | `5d5704e` (rail menus), `6ae728a` (conversation Markdown), `d75671b` (colour schemes), `af774b1` (Sprout buttons), `2d3d981` (I9 Layout craft) |
 | Last release | `release-2026-12-04-6` |
 | Open issues | None listed |

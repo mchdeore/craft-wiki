@@ -1,6 +1,6 @@
 # Dependencies
 
-The tech stack and every dependency with its pinned version and documentation link, from `.github/agent/deps.md` and the code manifests. Versions from `main` at `176805b` (2026-12-04).
+The tech stack and every dependency with its pinned version and documentation link, from `.github/agent/deps.md` and the code manifests. Versions from `main` at `5d5704e` (2026-12-04).
 
 ## Stack overview
 

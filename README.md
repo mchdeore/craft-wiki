@@ -2,6 +2,8 @@
 
 CRAFT is a place for a small group to keep what it knows and work on it together: documents, tables, notebooks, files and conversations, each an object in one library. Every change is a version, and the library itself decides who may see what.
 
+The back end lives in `app/` (the store, the server, the worker and the jobs) and the front end in `web/src` (React 19 + Mantine 8, after the port from SolidJS was merged with #887). Every object lives in one library and is read and changed by the same eight calls.
+
 You use it in a browser. Someone who looks after CRAFT makes your account; there is no sign-up.
 
 ## At a glance
@@ -42,8 +44,13 @@ These pages are for people who run or change CRAFT:
 - [Agent bot](agent-bot.md): who builds, reviews and merges CRAFT, and how each is started and stopped.
 - [Roadmap](roadmap.md)
 - [State](state.md): what is done, in progress and blocked.
+- [Decisions](decisions.md): the design choices and owner decisions behind CRAFT.
 - [Editing this site](EDITING.md)
 
 Some pages name files of the code. The code is in a private repository, and the pages make sense without it.
 
 CRAFT is not open source. Its code may not be run or used without its owner's written permission.
+
+## On GitHub
+
+Every pull request is reviewed by the agent bot: it critiques, labels `agent-approved` or `needs-owner`, and starts automatic fixes. The merge gate on fntophub merges `agent-approved` pull requests once every check passes. The owner runs `/agent fix`, `/agent ship`, `/agent tix`, `/agent veto`, `/agent ideals`, `/agent triage` and `/agent cancel`. The bot never deploys. The wiki is rewritten after every fifth merge. See [agent bot](agent-bot.md) for the full command reference.
