@@ -1,3 +1,4 @@
+```markdown
 # Roadmap
 
 What CRAFT does not do yet. The other pages say what it does now.
@@ -14,7 +15,7 @@ The front end is being ported from SolidJS to React 19 + Mantine 8 (`web/react`,
 
 | What | Now | Planned | Tracking |
 |---|---|---|---|
-| Per-object PostgreSQL tables | all objects in one library | per-object tables for growth and isolation | #508, #507 |
+| Per-object PostgreSQL tables | all objects in one library | per-object tables for growth and isolation | #508, #507; waits until after Dec 18 (owner decision 2026-12-03) |
 | Staging environment | dev namespace on the cluster, made by `deploy/dev` | a full staging namespace, production CI | #676, #714 |
 | Thinning and deleting for good | objects are put in the bin; only the owner may remove for good | storage growth limits and permanent delete | #507 |
 
@@ -49,3 +50,4 @@ Put off, or not decided yet.
 - Work that repeats becomes a workflow: steps anyone can read, each a job that leaves a record and can be run again.
 - Nothing is lost: every state of every object can be read back.
 - It stays light enough to run whole on one laptop, and moves to any cluster by a copy.
+```

@@ -30,7 +30,7 @@ To see it first, watch [the videos](videos.md).
 For anyone who uses CRAFT:
 
 - [Spaces and objects](spaces.md): what an object is, sharing, links and tags, saving, versions, copies, the bin.
-- [Documents](documents.md): text, Word, Excel, PowerPoint, PDF and table files, in and out, the CRAFT editor, and values (parameters).
+- [Documents](documents.md): text, Word, Excel, PowerPoint and PDF files, tables, in and out, the CRAFT editor, and values (parameters).
 - [Tables](tables.md): columns and types, SQL, formulas.
 - [Notebooks](notebooks.md): cells, inputs and runs.
 - [Search](search.md): by words and by meaning.
@@ -48,7 +48,7 @@ For people who run or change CRAFT:
 - [Running and backing up](running.md)
 - [Development](development.md)
 - [Dependencies](dependencies.md)
-- [Agents and automation](agents.md): who builds, reviews and merges CRAFT, and how each is started and stopped.
+- [Agent bot](agent-bot.md): who builds, reviews and merges CRAFT, and how each is started and stopped.
 - [Roadmap](roadmap.md)
 - [Editing this site](EDITING.md)
 

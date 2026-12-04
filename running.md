@@ -1,6 +1,6 @@
 # Dependencies
 
-The tech stack and every dependency with its pinned version and documentation link, from `.github/agent/deps.md` and the code manifests. Versions from `main` at `eec6d96` (2026-12-04).
+The tech stack and every dependency with its pinned version and documentation link, from `.github/agent/deps.md` and the code manifests. Versions from `main` at `72bb8d4` (2026-12-04).
 
 ## Stack overview
 
@@ -41,11 +41,11 @@ The tech stack and every dependency with its pinned version and documentation li
 | recharts | 3.11.3 | [github.com](https://github.com/recharts/recharts) |
 | @fontsource-variable/hanken-grotesk | 5.3.0 | [fontsource.org](https://fontsource.org/fonts/hanken-grotesk) |
 | @fontsource-variable/jetbrains-mono | 5.3.0 | [fontsource.org](https://fontsource.org/fonts/jetbrains-mono) |
-| vitest | 5.1.2 | [vitest.dev/llms.txt](https://vitest.dev/llms.txt) |
+| vitest | 5.1.2 | [vitest.dev/llms.txt](https://vitest.dev/llms.txt) + [api](https://vitest.dev/api/) |
 | jsdom | 31.0.1 | [github.com](https://github.com/jsdom/jsdom#readme) |
 | @testing-library/react | 16.3.3 | [github.com](https://github.com/testing-library/react-testing-library#readme) |
 | @testing-library/user-event | 14.6.14 | [github.com](https://github.com/testing-library/user-event#readme) |
-| @playwright/test | 1.65.2 | [playwright.dev](https://playwright.dev/docs/intro) |
+| @playwright/test | 1.65.2 | [playwright.dev](https://playwright.dev/docs/intro) + [api](https://playwright.dev/docs/api/class-playwright) |
 | @axe-core/playwright | 4.14.1 | [github.com](https://github.com/dequelabs/axe-core/blob/v4.14.1/doc/API.md) |
 
 ## Back end (Python packages in `machine/pyproject.toml`)
@@ -86,4 +86,4 @@ The tech stack and every dependency with its pinned version and documentation li
 | python (Dockerfile) | 3.12-alpine | [hub.docker.com](https://hub.docker.com/_/python) |
 | debian (machine/Dockerfile) | trixie-20261104-slim | [hub.docker.com](https://hub.docker.com/_/debian) |
 
-These are set in `Dockerfile` and `machine/Dockerfile`; the lock files (`machine/uv.lock`, `web/package-lock.json`) pin exact versions. The docs links are maintained by `agent/deps-docs.py`.
+These are set in `Dockerfile` and `machine/Dockerfile`; the lock files (`machine/uv.lock`, `web/package-lock.json`) pin exact versions. The docs links are maintained by `agent/deps-docs.py` from `.github/agent/docs-map.yml`.

@@ -5,13 +5,15 @@ How CRAFT is worked on: where it runs, how a change ships, what it is held to, a
 ## Where it runs
 
 - The live site runs on a cloud VM, with k3s.
-- Development runs on a server of its own: the agents' long jobs, the [merge gate](agents.md) and trial copies of CRAFT.
+- CI runs on fnhub (runners labelled `ci` and `big`).
+- fntophub keeps the merge gate, the spend ledger, the local-state workflows (wiki, health, watch, machine, deps, context) and one agent runner.
+- Two more agent runners are on fnhub. If fnhub is down, CI waits and fntophub takes the `ci` label back until it returns.
 - Nothing is built, checked or run on the owner's own computer. It is where the owner's sessions plan and look on.
 
 ## How a change ships
 
 1. A pull request, for one change.
-2. The agent's automated review (critique only): it reads every changed line for bugs and for simpler code, and leaves each finding as a thread. Only nits or nothing prompts the merge gate; otherwise the owner is assigned and his review requested, and a Discord message is sent. No automatic fix rounds run.
+2. The agent's automated review (critique only): it reads every changed line for bugs and for simpler code, and leaves each finding as a thread. Only nits or nothing prompts the merge gate; otherwise the owner is assigned and his review requested, and it stops. No automatic fix rounds run.
 3. The merge gate on fntophub: when all checks pass, the review has finished and every thread is resolved, it squash-merges the pull request onto the newest main.
 4. The image: a merge to main runs the checks again and builds the image, kept under its commit.
 5. The live VM: an auto-release timer runs `deploy/pull` every 3 minutes. It deploys the newest main once its image is built, and puts the one before back if it does not come up ([deploying](running.md#deploying)).
@@ -32,7 +34,7 @@ Only the gate merges. The owner may use `/agent ship` to fast-track a pull reque
 - The executive demo is on 2026-12-18. Until then, small pull requests that are easy to undo.
 - A broken main is the worst outcome: nothing merges that has not passed every check on top of the newest main.
 - The Dec 18 demo runs on Solid `main`; the React port is not deployed before then.
-- The front end is being ported from SolidJS to React 19 + Mantine 8 in `web/react`, on branch `port/react`, batch by batch (#851–#861). None of that goes to production before the demo.
+- The front end is being ported from SolidJS to React 19 + Mantine 8 in `web/react`, on branch `port/react`, batch by batch (#851-#861). None of that goes to production before the demo.
 - No ONLYOFFICE: Word, Excel and PowerPoint open in [the CRAFT editor](documents.md).
 - PowerPoint work waits until after the demo.
 
@@ -120,5 +122,6 @@ Ask the owner first: a job's name is in the design files.
 | `machine` | a merge that changes the machine, what reads a file or the workflow, each month, and by hand | builds `craft-machine` and keeps it under its fingerprint |
 | `deps` | each pull request | checks that `.github/agent/deps.md` matches the manifests |
 | `wiki` | after every fifth merge to main, and by hand | rewrites this site from what `main` changed; see [agents](agents.md) |
+| `agent-context` | when a change touches the agent's rules | re-checks the context pack |
 
 No workflow deploys, and this site needs none ([how it is published](EDITING.md#how-it-is-published)). The host that runs CRAFT fetches what was built, or builds it from the commit ([deploying](running.md#deploying)).

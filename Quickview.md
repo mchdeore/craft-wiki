@@ -1,6 +1,6 @@
 # Quickview
 
-Figures for `main` at `eec6d96`, computed by `agent/quickview.py` on 2026-12-04 00:42 UTC. No figure here is written by a model.
+Figures for `main` at `72bb8d4`, computed by `agent/quickview.py` on 2026-12-04 01:19 UTC. No figure here is written by a model.
 
 ## Lines of code
 
@@ -27,11 +27,11 @@ Figures for `main` at `eec6d96`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Last five merges
 
+- `72bb8d4` 2026-12-03: Agent bot: GitHub-only storylines, lighter comments, fewer items, status kept true (#918)
+- `f54ce8f` 2026-12-03: agent.yml passes vars.AGENT_COMPACT_TOKENS to the run (#909)
+- `2929ae2` 2026-12-03: Agent: compact at 160k tokens and re-read the ticket after (#908)
+- `3fa50f7` 2026-12-03: Agent: decide, don't ask; every build and fix ends in a pull request (#906)
 - `eec6d96` 2026-12-03: Spend cap: C$500 in all, earlier port spend carried over (#904)
-- `62cbbb6` 2026-12-03: Seeded e2e: the cutover copy includes machine/ (#903)
-- `da8bdd3` 2026-12-03: Runners: fnhub beside fntophub (CI by label, agent jobs per item, shared ledger) (#900)
-- `a002d8b` 2026-12-03: Wiki ships to CRAFT's GitHub Pages site; Discord links open the PR (#902)
-- `5d48382` 2026-12-03: Discord messages read as a table with one link preview (#898)
 
 ## Last release
 
@@ -43,23 +43,23 @@ Figures for `main` at `eec6d96`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Agent spend this month
 
-C$132.58 (US$92.94)
+C$139.65 (US$97.89)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$132.58 | US$92.94 |, from the agent ledger.
+| 2026-12 | C$139.65 | US$97.89 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v2 · decisions 2026-12-04 · deps a6834f0 · pack bbbf222`
+`context: ideals v2 · decisions 2026-12-04 · deps a6834f0 · pack 68cc2f4`
 
 Owner ideals: v2 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
-- 2026-12-03 [Process]: `/agent triage` works from a comment on any issue or pull request, open or closed, and from the Actions Run workflow button (also `wiki`); its TL;DR goes on that item and on the tracking issue.
-- 2026-12-03 [Process]: the bot runs unattended: rate limits are waited out and runs resumed, a missing deployment falls back (`*_FALLBACK` variables), a refused key or token stops with one Discord alert, the context pack is checked per job with a last good copy, reruns go on from the state in the summary comment, stuck items are re-queued once, `/agent cancel` stops a job, the spend warns at 80% and refuses at 100%, a daily health check runs, and the command-line agents are pinned (`agent/versions.env`). What each alert means: `.github/agent/RUNBOOK.md`.
-- 2026-12-03 [Process]: the shared spend cap is raised to $500 (AGENT_CAP); the models stay as they are.
 - 2026-12-04 [Process]: the cap is C$500 in all, not US$500: AGENT_CAP=350.48 (US$, at 1.4266 USD→CAD on Dec 4). The React port's earlier runs (US$88.04, agents/port/ledger.tsv) carry over as one `carry-over` row in fntophub's ledger, so they count toward it.
 - 2026-12-03 [Process]: all CI runs on fnhub (runners labelled `ci`, `big`); fntophub keeps the merge gate, the ledger, the local-state workflows and one agent runner, and fnhub has two, so agent jobs run on both. If fnhub is down, fntophub takes the `ci` label back until it returns.
+- 2026-12-04 [Process]: builds and fixes never stop to ask. Where a ticket is unclear, the agent picks the best option within the ideals and these decisions (simpler and lower demo risk on a tie), builds it, and lists each choice in a "Decisions I made" table; one `/agent fix` reverses any. Only a hard rule (secrets, production, forbidden paths, the cap) stops a build.
+- 2026-12-04 [Process]: Fewer tickets and pull requests, more storyline: every bot comment leads with a line of tags (status, labels, checks, cost, the run) and a TL;DR of at most 40 words, with plans and details folded at the bottom; each action adds one short line to the item's history (▶️ started, ⏳ queued, ✅/⚠️/❌ result). `/agent triage` opens no tracking issue (what remains is folded into its comment) and runs by itself every Monday; a veto makes at most five child tickets. `agent/watch.py tidy` (every 30 minutes and on every closed pull request, no model) keeps status true: closed items lose the bot's working labels, an issue a merged pull request closes is closed, every open item sits in a milestone.
+- 2026-12-04 [Process]: GitHub only, no Discord. Every agent action leaves a short comment in its item's history: "🔍 Reviewing…" at the start and the result at the end ("✅ Review: nothing found, merging.", the findings, or the failure). Alerts with no item go on one alerts issue (`vars.AGENT_ALERTS_ISSUE`). Every issue and pull request the bot makes gets a milestone (its ticket's, else the next due), so milestones track everything in one place.
 
 ## Dependencies and their docs
 
