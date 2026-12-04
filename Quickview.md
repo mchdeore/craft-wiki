@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `9ad0caa`, computed by `agent/quickview.py` on 2026-12-04 18:49 UTC. No figure here is written by a model.
+Figures for `main` at `c3ddef9`, computed by `agent/quickview.py` on 2026-12-04 20:47 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 1319 |
+| CSS | 0 | 1324 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 12081 |
-| JavaScript (JSX) | 0 | 16984 |
-| Python | 18565 | 114 |
+| JavaScript | 0 | 12207 |
+| JavaScript (JSX) | 0 | 17175 |
+| Python | 18738 | 114 |
 | SQL | 96 | 0 |
 | Shell | 0 | 122 |
-| **All** | 18661 | 30648 |
+| **All** | 18834 | 30970 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 410
+- Back-end cases (`@case` in `app/tests`): 412
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `9ad0caa`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Last five merges
 
-- `9ad0caa` 2026-12-04: Open Spaces at its canonical URL and keep values in filtered Search (#999)
-- `126706c` 2026-12-04: Show the right Details for pages and unreadable tabs (#998)
-- `e85840b` 2026-12-04: Object header test: ignore an icon tooltip's title (#996)
-- `fdc814b` 2026-12-04: Hold a run when too little is left under the cap (#997)
-- `29cfd70` 2026-12-04: Add the opt-in adopted Kestrel demo (#983)
+- `c3ddef9` 2026-12-04: Every fix run merges the newest main first (#1011)
+- `2ef41b7` 2026-12-04: Skip the ticket check on the owner's own tickets (#1008)
+- `ac695e2` 2026-12-04: Merge gate: admin-merge on GitHub's checks, past main's own e2e failures; builds one at a time (#1005)
+- `2b25d22` 2026-12-04: Show space read errors in Map (#1000)
+- `fb302f5` 2026-12-04: Manage tags from the tag picker (#995)
 
 ## Last release
 
-`release-2026-12-04-12`
+`release-2026-12-04-14`
 
 ## The React port
 
@@ -43,11 +43,11 @@ Figures for `main` at `9ad0caa`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Agent spend this month
 
-C$645.58 (US$452.53)
+C$701.99 (US$492.07)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$645.58 | US$452.53 |, from the agent ledger.
+| 2026-12 | C$701.99 | US$492.07 |, from the agent ledger.
 
 ## The agent's context
 
