@@ -1,6 +1,6 @@
 # Quickview
 
-Figures for `main` at `c3ddef9`, computed by `agent/quickview.py` on 2026-12-04 20:47 UTC. No figure here is written by a model.
+Figures for `main` at `0258b4f4`, computed by `agent/quickview.py` on 2026-12-04 22:35 UTC. No figure here is written by a model.
 
 ## Lines of code
 
@@ -27,15 +27,15 @@ Figures for `main` at `c3ddef9`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Last five merges
 
-- `c3ddef9` 2026-12-04: Every fix run merges the newest main first (#1011)
-- `2ef41b7` 2026-12-04: Skip the ticket check on the owner's own tickets (#1008)
-- `ac695e2` 2026-12-04: Merge gate: admin-merge on GitHub's checks, past main's own e2e failures; builds one at a time (#1005)
-- `2b25d22` 2026-12-04: Show space read errors in Map (#1000)
-- `fb302f5` 2026-12-04: Manage tags from the tag picker (#995)
+- `0258b4f4` 2026-12-04: UI design reference for the remake (#1018)
+- `07c5599b` 2026-12-04: Give the bot the UI design reference in .github/agent/ui/ (#1017)
+- `fc71884d` 2026-12-04: Put craft-dev's code in several configmaps so staging deploys again (#1015)
+- `82259057` 2026-12-04: Let a ticket's UI brief remake a view (#1013)
+- `df62a90f` 2026-12-04: Leave main's known failing end-to-end tests out of the web check (#1012)
 
 ## Last release
 
-`release-2026-12-04-14`
+`release-2026-12-04-17`
 
 ## The React port
 
@@ -43,23 +43,23 @@ Figures for `main` at `c3ddef9`, computed by `agent/quickview.py` on 2026-12-04 
 
 ## Agent spend this month
 
-C$701.99 (US$492.07)
+C$744.59 (US$523.88)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$701.99 | US$492.07 |, from the agent ledger.
+| 2026-12 | C$744.59 | US$523.88 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v3 · decisions 2026-12-04 · deps f718622 · pack 757ac92`
+`context: ideals v3 · decisions 2026-12-04 · deps f718622 · pack c056fb7`
 
 Owner ideals: v3 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
-- 2026-12-04 [Notebooks]: outputs are temporary and vanish when the kernel restarts or the notebook closes. There is no Save output button. To keep something, code writes it to the user's home drive (`craft.home`), and Home's "Add to space" ingests it as the user's object in a supported format (#949).
-- 2026-12-04 [Notebooks]: outputs are never stored. Data and code are saved, so any output can be made again by rerunning. A notebook version holds code cells, notes and inputs, never outputs, and nothing saves outputs on a timer or on Save. The existing output-to-picture path (`convert ... to "picture"` from a cell's output, and the Save… on a picture output) goes, replaced by writing to `craft.home` and Home's "Add to space" (#949).
 - 2026-12-04 [Process]: the bot fixes the walls it runs into and keeps going. A blocker in a file it may edit is fixed in the same change, smallest fix first, and named in the report. A blocker in its own rule or runner files (`agent/`, `.github/`, `.dx/`, `AGENTS.md`, `scripts/agent-setup`) is reported as one `WALL:` line with the proposed fix, and the orchestrator applies it by hand and gives the command again. The bot never edits those files itself, so it can't loosen its own cap or guards. Every run spends only what finishing the ticket needs.
 - 2026-12-04 [Process]: the bot never asks for work of its own. No scheduled triage, no tickets or follow-up pull requests it files itself, and no `/agent` commands on other items. Only the owner (and the orchestrator for the owner) writes tickets. The dispatcher only starts tickets that already exist, one pull request per ticket at a time: a ticket already named by an open pull request (`Closes #N` or `Part of #N`) is never started again. Rebase and gate-failure fixes stay, because they act on the same pull request.
 - 2026-12-04 [Appearance]: an object's shared icon and colour (`meta.icon`, `meta.colour`) are part of its meta. Only someone with the edit right sets them, and `_allow()` is the one place that checks it. Undo restores them like any other field. `app/design` (envelope.json and its README) describes them. (#933, #942)
+- 2026-12-04 [UI]: a ticket's UI reference brief (Mobbin screens and an exact view spec, posted by the owner's session) is that ticket's spec for the view. It may replace a view entirely: build the view the brief describes rather than adjusting the current layout, keep each feature it lists where it says, and drop only what it says to drop. Smallest change still means nothing beyond the brief. Desktop only (#895).
+- 2026-12-04 [UI]: the UI is being remade (owner: "scrap the tickets and make it do the ui remake"). `.github/agent/ui/` is the design reference: README.md is the design system, views/<view>.md the exact spec for each view, order.md the build order. A UI ticket's Spec line names its view file; that file wins over older UI tickets and over the current layout.
 
 ## Dependencies and their docs
 
