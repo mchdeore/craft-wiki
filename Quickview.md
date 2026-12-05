@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `bb0cfa83`, computed by `agent/quickview.py` on 2026-12-05 05:16 UTC. No figure here is written by a model.
+Figures for `main` at `59853e5d`, computed by `agent/quickview.py` on 2026-12-05 06:45 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 1750 |
+| CSS | 0 | 1941 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 13583 |
-| JavaScript (JSX) | 0 | 18591 |
-| Python | 19059 | 114 |
+| JavaScript | 0 | 13877 |
+| JavaScript (JSX) | 0 | 19154 |
+| Python | 19254 | 114 |
 | SQL | 96 | 0 |
 | Shell | 0 | 120 |
-| **All** | 19155 | 34186 |
+| **All** | 19350 | 35234 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 422
+- Back-end cases (`@case` in `app/tests`): 427
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `bb0cfa83`, computed by `agent/quickview.py` on 2026-12-05
 
 ## Last five merges
 
-- `bb0cfa83` 2026-12-05: Give a ship on an issue the build's time limit (#1048)
-- `61ab0be6` 2026-12-04: Ship builds directly: no automatic review, checks once at the end (#1046)
-- `a3199a31` 2026-12-04: Open saved document and map versions from History (#1009)
-- `1fa74d4f` 2026-12-04: Move open-object controls to the right zone (#1037)
-- `f95f272b` 2026-12-04: Browse spaces and import analysis sources in Playground (#1007)
+- `59853e5d` 2026-12-05: Put object details and actions in one right panel (#1051)
+- `71760267` 2026-12-05: Dispatch the next ticket with /agent ship (#1050)
+- `70d2ee03` 2026-12-05: Redesign Share and Inbox (#1049)
+- `df206c15` 2026-12-05: Apply per-kind layouts to the centre views (#1047)
+- `a381d2b1` 2026-12-05: Report touched parts in History and keep watch settings out of versions (#1038)
 
 ## Last release
 
-`release-2026-12-05-4`
+`release-2026-12-05-7`
 
 ## The React port
 
@@ -43,11 +43,11 @@ Figures for `main` at `bb0cfa83`, computed by `agent/quickview.py` on 2026-12-05
 
 ## Agent spend this month
 
-C$894.98 (US$629.69)
+C$920.32 (US$647.52)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$894.98 | US$629.69 |, from the agent ledger.
+| 2026-12 | C$920.32 | US$647.52 |, from the agent ledger.
 
 ## The agent's context
 
