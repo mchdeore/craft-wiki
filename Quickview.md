@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `eb52dce2`, computed by `agent/quickview.py` on 2026-12-05 21:53 UTC. No figure here is written by a model.
+Figures for `main` at `bf389604`, computed by `agent/quickview.py` on 2026-12-05 23:30 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 2259 |
+| CSS | 0 | 2265 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 15539 |
-| JavaScript (JSX) | 0 | 21870 |
-| Python | 21012 | 114 |
+| JavaScript | 0 | 16090 |
+| JavaScript (JSX) | 0 | 22024 |
+| Python | 21226 | 114 |
 | SQL | 99 | 0 |
-| Shell | 0 | 122 |
-| **All** | 21111 | 39932 |
+| Shell | 0 | 132 |
+| **All** | 21325 | 40653 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 458
+- Back-end cases (`@case` in `app/tests`): 461
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `eb52dce2`, computed by `agent/quickview.py` on 2026-12-05
 
 ## Last five merges
 
-- `eb52dce2` 2026-12-05: Builder: clean up as you go (#1086)
-- `7ddfce10` 2026-12-05: Builder: simplest, most visually informative UI (#1084)
-- `fe905268` 2026-12-05: Builder: also design for a NASA finance specialist (#1083)
-- `7153ab06` 2026-12-05: Builder: Mobbin research for every user-facing change (#1082)
-- `e8c9ad12` 2026-12-05: Harden app sessions, file handling, and data access (#1080)
+- `bf389604` 2026-12-05: Group edits under dated versions and record Word reviews (#1091)
+- `e2e9db9d` 2026-12-05: Known e2e: take out the 14 tests #1089 made pass (#1090)
+- `d14aa8db` 2026-12-05: Update seeded browser checks and restore notebook actions (#1089)
+- `e5909a4a` 2026-12-05: Remove vendor branding from the CRAFT editor (#1088)
+- `6d7e8a63` 2026-12-05: Make map links traceable and recover failed Spaces reads (#1087)
 
 ## Last release
 
-`release-2026-12-05-20`
+`release-2026-12-05-23`
 
 ## The React port
 
@@ -43,11 +43,11 @@ Figures for `main` at `eb52dce2`, computed by `agent/quickview.py` on 2026-12-05
 
 ## Agent spend this month
 
-C$1,026.14 (US$721.97)
+C$1,074.65 (US$756.10)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$1,026.14 | US$721.97 |, from the agent ledger.
+| 2026-12 | C$1,074.65 | US$756.10 |, from the agent ledger.
 
 ## The agent's context
 
