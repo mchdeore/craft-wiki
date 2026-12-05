@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `59853e5d`, computed by `agent/quickview.py` on 2026-12-05 06:45 UTC. No figure here is written by a model.
+Figures for `main` at `cef6b06b`, computed by `agent/quickview.py` on 2026-12-05 17:06 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 1941 |
+| CSS | 0 | 2092 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 13877 |
-| JavaScript (JSX) | 0 | 19154 |
-| Python | 19254 | 114 |
+| JavaScript | 0 | 14258 |
+| JavaScript (JSX) | 0 | 20777 |
+| Python | 19474 | 114 |
 | SQL | 96 | 0 |
 | Shell | 0 | 120 |
-| **All** | 19350 | 35234 |
+| **All** | 19570 | 37389 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 427
+- Back-end cases (`@case` in `app/tests`): 433
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `59853e5d`, computed by `agent/quickview.py` on 2026-12-05
 
 ## Last five merges
 
-- `59853e5d` 2026-12-05: Put object details and actions in one right panel (#1051)
-- `71760267` 2026-12-05: Dispatch the next ticket with /agent ship (#1050)
-- `70d2ee03` 2026-12-05: Redesign Share and Inbox (#1049)
-- `df206c15` 2026-12-05: Apply per-kind layouts to the centre views (#1047)
-- `a381d2b1` 2026-12-05: Report touched parts in History and keep watch settings out of versions (#1038)
+- `cef6b06b` 2026-12-05: Show saved versions in the centre and add Undo to restores (#1059)
+- `e4b0d34b` 2026-12-05: Unify copy and Sprout proposal review (#1058)
+- `ffd89321` 2026-12-05: Add Home to the Spaces tab (#1057)
+- `1b2e0945` 2026-12-05: Move map details and value uses into Info (#1053)
+- `8bc088c9` 2026-12-05: Add scoped questions and numbered sources to Sprout (#1052)
 
 ## Last release
 
-`release-2026-12-05-7`
+`release-2026-12-05-8`
 
 ## The React port
 
@@ -43,11 +43,11 @@ Figures for `main` at `59853e5d`, computed by `agent/quickview.py` on 2026-12-05
 
 ## Agent spend this month
 
-C$920.32 (US$647.52)
+C$945.37 (US$665.15)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$920.32 | US$647.52 |, from the agent ledger.
+| 2026-12 | C$945.37 | US$665.15 |, from the agent ledger.
 
 ## The agent's context
 
