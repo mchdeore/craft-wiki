@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `e4e360f4`, computed by `agent/quickview.py` on 2026-12-05 18:57 UTC. No figure here is written by a model.
+Figures for `main` at `7829c92e`, computed by `agent/quickview.py` on 2026-12-05 20:11 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 2161 |
+| CSS | 0 | 2259 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 14880 |
-| JavaScript (JSX) | 0 | 21434 |
-| Python | 19974 | 114 |
-| SQL | 96 | 0 |
+| JavaScript | 0 | 15499 |
+| JavaScript (JSX) | 0 | 21875 |
+| Python | 20694 | 114 |
+| SQL | 99 | 0 |
 | Shell | 0 | 122 |
-| **All** | 20070 | 38739 |
+| **All** | 20793 | 39897 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 438
+- Back-end cases (`@case` in `app/tests`): 446
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `e4e360f4`, computed by `agent/quickview.py` on 2026-12-05
 
 ## Last five merges
 
-- `e4e360f4` 2026-12-05: Remake notebooks in the JupyterLab style (#1075)
-- `82787d62` 2026-12-05: Tidy: leave reopened issues open (#1074)
-- `0f228559` 2026-12-05: Agent: Mobbin MCP search in the bot's runs (#1073)
-- `4dfb3ab0` 2026-12-05: Builder: design for a NASA engineer and reason through UI options before building (#1072)
-- `0b60d884` 2026-12-05: Ship merges main in and lands in one pull request; pictures on ship PRs; retire triage and veto (#1070)
+- `7829c92e` 2026-12-05: Consolidate duplicate helpers and name existing limits (#1079)
+- `e209bd76` 2026-12-05: Fit both side panels and order Info for reviews (#1078)
+- `8904507e` 2026-12-05: Show edit rights and send edit requests to Inbox (#1077)
+- `40b5978e` 2026-12-05: Load map cards in batches and make folders resizable (#1076)
+- `6953e830` 2026-12-05: Group edits under dated versions (#1069)
 
 ## Last release
 
-`release-2026-12-05-14`
+`release-2026-12-05-18`
 
 ## The React port
 
@@ -43,11 +43,11 @@ Figures for `main` at `e4e360f4`, computed by `agent/quickview.py` on 2026-12-05
 
 ## Agent spend this month
 
-C$981.91 (US$690.85)
+C$1,020.61 (US$718.08)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$981.91 | US$690.85 |, from the agent ledger.
+| 2026-12 | C$1,020.61 | US$718.08 |, from the agent ledger.
 
 ## The agent's context
 
