@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `f1e6912a`, computed by `agent/quickview.py` on 2026-12-05 03:54 UTC. No figure here is written by a model.
+Figures for `main` at `bb0cfa83`, computed by `agent/quickview.py` on 2026-12-05 05:16 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 1702 |
+| CSS | 0 | 1750 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 12980 |
-| JavaScript (JSX) | 0 | 17947 |
-| Python | 18908 | 114 |
+| JavaScript | 0 | 13583 |
+| JavaScript (JSX) | 0 | 18591 |
+| Python | 19059 | 114 |
 | SQL | 96 | 0 |
 | Shell | 0 | 120 |
-| **All** | 19004 | 32891 |
+| **All** | 19155 | 34186 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 417
+- Back-end cases (`@case` in `app/tests`): 422
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `f1e6912a`, computed by `agent/quickview.py` on 2026-12-05
 
 ## Last five merges
 
-- `f1e6912a` 2026-12-04: Build the three-zone desktop frame (#1034)
-- `72ac0ee4` 2026-12-04: Let independent tickets build in a second lane (#1036)
-- `d4d53ebb` 2026-12-04: Unify kind and state styling across CRAFT (#1033)
-- `4de34fab` 2026-12-04: Make file lists easier to scan and soften the Dark theme (#1002)
-- `5e07cb3d` 2026-12-04: Restore the full seeded web test suite (#1031)
+- `bb0cfa83` 2026-12-05: Give a ship on an issue the build's time limit (#1048)
+- `61ab0be6` 2026-12-04: Ship builds directly: no automatic review, checks once at the end (#1046)
+- `a3199a31` 2026-12-04: Open saved document and map versions from History (#1009)
+- `1fa74d4f` 2026-12-04: Move open-object controls to the right zone (#1037)
+- `f95f272b` 2026-12-04: Browse spaces and import analysis sources in Playground (#1007)
 
 ## Last release
 
-`release-2026-12-04-17`
+`release-2026-12-05-4`
 
 ## The React port
 
@@ -43,15 +43,15 @@ Figures for `main` at `f1e6912a`, computed by `agent/quickview.py` on 2026-12-05
 
 ## Agent spend this month
 
-C$853.15 (US$600.26)
+C$894.98 (US$629.69)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$853.15 | US$600.26 |, from the agent ledger.
+| 2026-12 | C$894.98 | US$629.69 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v3 · decisions 2026-12-04 · deps f718622 · pack 96fa516`
+`context: ideals v3 · decisions 2026-12-04 · deps f718622 · pack b850f34`
 
 Owner ideals: v3 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
