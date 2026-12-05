@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `1780e46e`, computed by `agent/quickview.py` on 2026-12-05 18:20 UTC. No figure here is written by a model.
+Figures for `main` at `e4e360f4`, computed by `agent/quickview.py` on 2026-12-05 18:57 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 2112 |
+| CSS | 0 | 2161 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 14691 |
-| JavaScript (JSX) | 0 | 21317 |
-| Python | 19933 | 114 |
+| JavaScript | 0 | 14880 |
+| JavaScript (JSX) | 0 | 21434 |
+| Python | 19974 | 114 |
 | SQL | 96 | 0 |
 | Shell | 0 | 122 |
-| **All** | 20029 | 38384 |
+| **All** | 20070 | 38739 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 436
+- Back-end cases (`@case` in `app/tests`): 438
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `1780e46e`, computed by `agent/quickview.py` on 2026-12-05
 
 ## Last five merges
 
-- `1780e46e` 2026-12-05: Let a run that starts under the cap finish past it (#1068)
-- `750f2875` 2026-12-05: Simplify review navigation, Spaces, and the right panel (#1064)
-- `36321234` 2026-12-05: Give the app 2 GiB of memory, as live now has (#1063)
-- `59e050f3` 2026-12-05: Move analysis workflows into Python notebooks (#1062)
-- `d066a037` 2026-12-05: Fill the Map pane and label its links (#1060)
+- `e4e360f4` 2026-12-05: Remake notebooks in the JupyterLab style (#1075)
+- `82787d62` 2026-12-05: Tidy: leave reopened issues open (#1074)
+- `0f228559` 2026-12-05: Agent: Mobbin MCP search in the bot's runs (#1073)
+- `4dfb3ab0` 2026-12-05: Builder: design for a NASA engineer and reason through UI options before building (#1072)
+- `0b60d884` 2026-12-05: Ship merges main in and lands in one pull request; pictures on ship PRs; retire triage and veto (#1070)
 
 ## Last release
 
-`release-2026-12-05-12`
+`release-2026-12-05-14`
 
 ## The React port
 
@@ -43,15 +43,15 @@ Figures for `main` at `1780e46e`, computed by `agent/quickview.py` on 2026-12-05
 
 ## Agent spend this month
 
-C$973.39 (US$684.86)
+C$981.91 (US$690.85)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$973.39 | US$684.86 |, from the agent ledger.
+| 2026-12 | C$981.91 | US$690.85 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v3 · decisions 2026-12-05 · deps f718622 · pack b850f34`
+`context: ideals v3 · decisions 2026-12-05 · deps 8c98cf3 · pack a61d2d8`
 
 Owner ideals: v3 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
@@ -92,6 +92,7 @@ From `.github/agent/deps.md` (written by `agent/deps-docs.py`).
 | `@mantine/spotlight` | `8.3.18` | [v8.mantine.dev/llms.txt](https://v8.mantine.dev/llms.txt) |
 | `@mantine/tiptap` | `8.3.18` | [v8.mantine.dev/llms.txt](https://v8.mantine.dev/llms.txt) |
 | `@playwright/test` | `1.65.2` | [playwright.dev](https://playwright.dev/docs/intro) [playwright.dev](https://playwright.dev/docs/api/class-playwright) |
+| `@replit/codemirror-indentation-markers` | `6.5.3` | [github.com](https://github.com/replit/codemirror-indentation-markers#readme) |
 | `@testing-library/react` | `16.3.3` | [github.com](https://github.com/testing-library/react-testing-library#readme) |
 | `@testing-library/user-event` | `14.6.14` | [github.com](https://github.com/testing-library/user-event#readme) |
 | `@tiptap/extension-image` | `3.35.1` | [tiptap.dev/llms.txt](https://tiptap.dev/llms.txt) [tiptap.dev](https://tiptap.dev/docs/editor/getting-started/overview) |
