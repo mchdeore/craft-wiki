@@ -1,6 +1,6 @@
 # Quickview
 
-Figures for `main` at `7829c92e`, computed by `agent/quickview.py` on 2026-12-05 20:11 UTC. No figure here is written by a model.
+Figures for `main` at `eb52dce2`, computed by `agent/quickview.py` on 2026-12-05 21:53 UTC. No figure here is written by a model.
 
 ## Lines of code
 
@@ -8,16 +8,16 @@ Figures for `main` at `7829c92e`, computed by `agent/quickview.py` on 2026-12-05
 |---|---|---|
 | CSS | 0 | 2259 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 15499 |
-| JavaScript (JSX) | 0 | 21875 |
-| Python | 20694 | 114 |
+| JavaScript | 0 | 15539 |
+| JavaScript (JSX) | 0 | 21870 |
+| Python | 21012 | 114 |
 | SQL | 99 | 0 |
 | Shell | 0 | 122 |
-| **All** | 20793 | 39897 |
+| **All** | 21111 | 39932 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 446
+- Back-end cases (`@case` in `app/tests`): 458
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `7829c92e`, computed by `agent/quickview.py` on 2026-12-05
 
 ## Last five merges
 
-- `7829c92e` 2026-12-05: Consolidate duplicate helpers and name existing limits (#1079)
-- `e209bd76` 2026-12-05: Fit both side panels and order Info for reviews (#1078)
-- `8904507e` 2026-12-05: Show edit rights and send edit requests to Inbox (#1077)
-- `40b5978e` 2026-12-05: Load map cards in batches and make folders resizable (#1076)
-- `6953e830` 2026-12-05: Group edits under dated versions (#1069)
+- `eb52dce2` 2026-12-05: Builder: clean up as you go (#1086)
+- `7ddfce10` 2026-12-05: Builder: simplest, most visually informative UI (#1084)
+- `fe905268` 2026-12-05: Builder: also design for a NASA finance specialist (#1083)
+- `7153ab06` 2026-12-05: Builder: Mobbin research for every user-facing change (#1082)
+- `e8c9ad12` 2026-12-05: Harden app sessions, file handling, and data access (#1080)
 
 ## Last release
 
-`release-2026-12-05-18`
+`release-2026-12-05-20`
 
 ## The React port
 
@@ -43,15 +43,15 @@ Figures for `main` at `7829c92e`, computed by `agent/quickview.py` on 2026-12-05
 
 ## Agent spend this month
 
-C$1,020.61 (US$718.08)
+C$1,026.14 (US$721.97)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$1,020.61 | US$718.08 |, from the agent ledger.
+| 2026-12 | C$1,026.14 | US$721.97 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v3 · decisions 2026-12-05 · deps 8c98cf3 · pack a61d2d8`
+`context: ideals v3 · decisions 2026-12-05 · deps 8c98cf3 · pack ececb51`
 
 Owner ideals: v3 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
