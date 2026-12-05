@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `cef6b06b`, computed by `agent/quickview.py` on 2026-12-05 17:06 UTC. No figure here is written by a model.
+Figures for `main` at `1780e46e`, computed by `agent/quickview.py` on 2026-12-05 18:20 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 2092 |
+| CSS | 0 | 2112 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 14258 |
-| JavaScript (JSX) | 0 | 20777 |
-| Python | 19474 | 114 |
+| JavaScript | 0 | 14691 |
+| JavaScript (JSX) | 0 | 21317 |
+| Python | 19933 | 114 |
 | SQL | 96 | 0 |
-| Shell | 0 | 120 |
-| **All** | 19570 | 37389 |
+| Shell | 0 | 122 |
+| **All** | 20029 | 38384 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 433
+- Back-end cases (`@case` in `app/tests`): 436
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `cef6b06b`, computed by `agent/quickview.py` on 2026-12-05
 
 ## Last five merges
 
-- `cef6b06b` 2026-12-05: Show saved versions in the centre and add Undo to restores (#1059)
-- `e4b0d34b` 2026-12-05: Unify copy and Sprout proposal review (#1058)
-- `ffd89321` 2026-12-05: Add Home to the Spaces tab (#1057)
-- `1b2e0945` 2026-12-05: Move map details and value uses into Info (#1053)
-- `8bc088c9` 2026-12-05: Add scoped questions and numbered sources to Sprout (#1052)
+- `1780e46e` 2026-12-05: Let a run that starts under the cap finish past it (#1068)
+- `750f2875` 2026-12-05: Simplify review navigation, Spaces, and the right panel (#1064)
+- `36321234` 2026-12-05: Give the app 2 GiB of memory, as live now has (#1063)
+- `59e050f3` 2026-12-05: Move analysis workflows into Python notebooks (#1062)
+- `d066a037` 2026-12-05: Fill the Map pane and label its links (#1060)
 
 ## Last release
 
-`release-2026-12-05-8`
+`release-2026-12-05-12`
 
 ## The React port
 
@@ -43,15 +43,15 @@ Figures for `main` at `cef6b06b`, computed by `agent/quickview.py` on 2026-12-05
 
 ## Agent spend this month
 
-C$945.37 (US$665.15)
+C$973.39 (US$684.86)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$945.37 | US$665.15 |, from the agent ledger.
+| 2026-12 | C$973.39 | US$684.86 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v3 · decisions 2026-12-04 · deps f718622 · pack b850f34`
+`context: ideals v3 · decisions 2026-12-05 · deps f718622 · pack b850f34`
 
 Owner ideals: v3 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
