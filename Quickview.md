@@ -1,19 +1,19 @@
 # Quickview
 
-Figures for `main` at `992affde`, computed by `agent/quickview.py` on 2026-12-05 03:38 UTC. No figure here is written by a model.
+Figures for `main` at `f1e6912a`, computed by `agent/quickview.py` on 2026-12-05 03:54 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 1426 |
+| CSS | 0 | 1702 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 12362 |
-| JavaScript (JSX) | 0 | 17654 |
+| JavaScript | 0 | 12980 |
+| JavaScript (JSX) | 0 | 17947 |
 | Python | 18908 | 114 |
 | SQL | 96 | 0 |
-| Shell | 0 | 122 |
-| **All** | 19004 | 31706 |
+| Shell | 0 | 120 |
+| **All** | 19004 | 32891 |
 
 ## Tests
 
@@ -27,11 +27,11 @@ Figures for `main` at `992affde`, computed by `agent/quickview.py` on 2026-12-05
 
 ## Last five merges
 
-- `992affde` 2026-12-04: Gate: merge on the review's approval alone while skip-ci is set (#1035)
-- `ccce57d5` 2026-12-04: Distinguish spaces by kind and owner (#1004)
-- `d4bddc85` 2026-12-04: Agent work (#994)
-- `42e1ee0c` 2026-12-04: Bot: fewer false failures, no review-fix loops, CI on its own runners (#1032)
-- `21d794d0` 2026-12-04: Add JupyterLab-style notebook editing and run controls (#1030)
+- `f1e6912a` 2026-12-04: Build the three-zone desktop frame (#1034)
+- `72ac0ee4` 2026-12-04: Let independent tickets build in a second lane (#1036)
+- `d4d53ebb` 2026-12-04: Unify kind and state styling across CRAFT (#1033)
+- `4de34fab` 2026-12-04: Make file lists easier to scan and soften the Dark theme (#1002)
+- `5e07cb3d` 2026-12-04: Restore the full seeded web test suite (#1031)
 
 ## Last release
 
@@ -43,11 +43,11 @@ Figures for `main` at `992affde`, computed by `agent/quickview.py` on 2026-12-05
 
 ## Agent spend this month
 
-C$850.70 (US$598.53)
+C$853.15 (US$600.26)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$850.70 | US$598.53 |, from the agent ledger.
+| 2026-12 | C$853.15 | US$600.26 |, from the agent ledger.
 
 ## The agent's context
 
