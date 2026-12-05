@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `0258b4f4`, computed by `agent/quickview.py` on 2026-12-04 22:35 UTC. No figure here is written by a model.
+Figures for `main` at `992affde`, computed by `agent/quickview.py` on 2026-12-05 03:38 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 1324 |
+| CSS | 0 | 1426 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 12207 |
-| JavaScript (JSX) | 0 | 17175 |
-| Python | 18738 | 114 |
+| JavaScript | 0 | 12362 |
+| JavaScript (JSX) | 0 | 17654 |
+| Python | 18908 | 114 |
 | SQL | 96 | 0 |
 | Shell | 0 | 122 |
-| **All** | 18834 | 30970 |
+| **All** | 19004 | 31706 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 412
+- Back-end cases (`@case` in `app/tests`): 417
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,11 +27,11 @@ Figures for `main` at `0258b4f4`, computed by `agent/quickview.py` on 2026-12-04
 
 ## Last five merges
 
-- `0258b4f4` 2026-12-04: UI design reference for the remake (#1018)
-- `07c5599b` 2026-12-04: Give the bot the UI design reference in .github/agent/ui/ (#1017)
-- `fc71884d` 2026-12-04: Put craft-dev's code in several configmaps so staging deploys again (#1015)
-- `82259057` 2026-12-04: Let a ticket's UI brief remake a view (#1013)
-- `df62a90f` 2026-12-04: Leave main's known failing end-to-end tests out of the web check (#1012)
+- `992affde` 2026-12-04: Gate: merge on the review's approval alone while skip-ci is set (#1035)
+- `ccce57d5` 2026-12-04: Distinguish spaces by kind and owner (#1004)
+- `d4bddc85` 2026-12-04: Agent work (#994)
+- `42e1ee0c` 2026-12-04: Bot: fewer false failures, no review-fix loops, CI on its own runners (#1032)
+- `21d794d0` 2026-12-04: Add JupyterLab-style notebook editing and run controls (#1030)
 
 ## Last release
 
@@ -43,15 +43,15 @@ Figures for `main` at `0258b4f4`, computed by `agent/quickview.py` on 2026-12-04
 
 ## Agent spend this month
 
-C$744.59 (US$523.88)
+C$850.70 (US$598.53)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$744.59 | US$523.88 |, from the agent ledger.
+| 2026-12 | C$850.70 | US$598.53 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v3 · decisions 2026-12-04 · deps f718622 · pack c056fb7`
+`context: ideals v3 · decisions 2026-12-04 · deps f718622 · pack 96fa516`
 
 Owner ideals: v3 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
