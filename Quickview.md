@@ -1,6 +1,6 @@
 # Quickview
 
-Figures for `main` at `5a7dda78`, computed by `agent/quickview.py` on 2026-12-06 03:32 UTC. No figure here is written by a model.
+Figures for `main` at `d23b7604`, computed by `agent/quickview.py` on 2026-12-06 04:18 UTC. No figure here is written by a model.
 
 ## Lines of code
 
@@ -10,14 +10,14 @@ Figures for `main` at `5a7dda78`, computed by `agent/quickview.py` on 2026-12-06
 | HTML | 0 | 28 |
 | JavaScript | 0 | 16599 |
 | JavaScript (JSX) | 0 | 22243 |
-| Python | 21826 | 114 |
+| Python | 21883 | 114 |
 | SQL | 99 | 0 |
 | Shell | 0 | 135 |
-| **All** | 21925 | 41402 |
+| **All** | 21982 | 41402 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 467
+- Back-end cases (`@case` in `app/tests`): 469
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `5a7dda78`, computed by `agent/quickview.py` on 2026-12-06
 
 ## Last five merges
 
-- `5a7dda78` 2026-12-05: Target the intended space in the sharing browser test (#1102)
-- `247e11ee` 2026-12-05: Restore the full seeded browser suite after the Inbox and download updates (#1101)
-- `68037841` 2026-12-05: Give icons distinct meanings and simplify object controls (#1100)
-- `d6f4dafe` 2026-12-05: Restore the full seeded browser suite (#1098)
-- `56b200a4` 2026-12-05: Show file sync status, focus Inbox, and add downloads (#1097)
+- `d23b7604` 2026-12-05: Mobbin is inspiration, not a template: every view as simple as possible (#1114)
+- `741a525c` 2026-12-05: Run the full browser suite in CI, with nothing skipped (#1099)
+- `fc6c5376` 2026-12-05: Decision: real SQL tables start now, behind a flag (#1110)
+- `d7ce36dd` 2026-12-05: Keep binned tables and workbook sheets out of SQL (#1108)
+- `320b0f06` 2026-12-05: Ticket writer: Mobbin research and detailed behaviour on every user-facing ticket (#1104)
 
 ## Last release
 
-`release-2026-12-06-6`
+`release-2026-12-06-9`
 
 ## The React port
 
@@ -43,23 +43,23 @@ Figures for `main` at `5a7dda78`, computed by `agent/quickview.py` on 2026-12-06
 
 ## Agent spend this month
 
-C$1,124.36 (US$791.08)
+C$1,125.70 (US$792.02)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$1,124.36 | US$791.08 |, from the agent ledger.
+| 2026-12 | C$1,125.70 | US$792.02 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v3 · decisions 2026-12-05 · deps 8c98cf3 · pack ececb51`
+`context: ideals v3 · decisions 2026-12-06 · deps 8c98cf3 · pack dd6be1f`
 
 Owner ideals: v3 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
-- 2026-12-04 [Process]: the bot never asks for work of its own. No scheduled triage, no tickets or follow-up pull requests it files itself, and no `/agent` commands on other items. Only the owner (and the orchestrator for the owner) writes tickets. The dispatcher only starts tickets that already exist, one pull request per ticket at a time: a ticket already named by an open pull request (`Closes #N` or `Part of #N`) is never started again. Rebase and gate-failure fixes stay, because they act on the same pull request.
 - 2026-12-04 [Appearance]: an object's shared icon and colour (`meta.icon`, `meta.colour`) are part of its meta. Only someone with the edit right sets them, and `_allow()` is the one place that checks it. Undo restores them like any other field. `app/design` (envelope.json and its README) describes them. (#933, #942)
 - 2026-12-04 [UI]: a ticket's UI reference brief (Mobbin screens and an exact view spec, posted by the owner's session) is that ticket's spec for the view. It may replace a view entirely: build the view the brief describes rather than adjusting the current layout, keep each feature it lists where it says, and drop only what it says to drop. Smallest change still means nothing beyond the brief. Desktop only (#895).
 - 2026-12-04 [UI]: the UI is being remade (owner: "scrap the tickets and make it do the ui remake"). `.github/agent/ui/` is the design reference: README.md is the design system, views/<view>.md the exact spec for each view, order.md the build order. A UI ticket's Spec line names its view file; that file wins over older UI tickets and over the current layout.
 - 2026-12-05 [Access]: a "comment" share level sits between read and edit (owner: "push review … the user that owns the document gets a notification"). Someone with it can push to a Word, Excel or PowerPoint file only with Reviewing on: the push must carry tracked changes or comments, and change no existing text outside them. `_allow()` checks it, like the other levels. It is offered in Share beside view and edit, and opens the editor in Reviewing, locked.
+- 2026-12-06 [Data]: per-object PostgreSQL tables start now (owner, Dec 6), behind the `REAL_TABLES` flag, off by default and never on the live site before Dec 18. The plan's section 5 decisions take its recommendations (#508).
 
 ## Dependencies and their docs
 
