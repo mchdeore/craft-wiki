@@ -6,7 +6,7 @@ The words used in CRAFT.
 
 | Word | Meaning | Icon |
 |---|---|---|
-| Space | A place that holds files and other spaces | `folder` |
+| Space | A place that holds files and other spaces | `space` |
 | My files | Your own space | `folder` |
 | Shared with me | Things other people shared with you | `share` |
 | Pinned | Kept at the top of your list | `pin` |
@@ -24,7 +24,7 @@ The words used in CRAFT.
 | Computed from | A Version joined to another Version, with one of two meanings | `link` |
 | Informed by | A Version joined to another Version, with one of two meanings | `link` |
 | Used by | A Version joined to another Version, with one of two meanings | `link` |
-| Out of date | A Computed-from source has a newer Version | `clock` |
+| Out of date | A Computed-from source has a newer Version | `clock-arrow` |
 | Graph | A space's picture of its objects and Links | `map` |
 | Show in Graph | A space's picture of its objects and Links | `map` |
 | Value | A named number or text kept in a document | `value` |
@@ -35,11 +35,11 @@ The words used in CRAFT.
 | Sprout | CRAFT's built-in helper | `agent` |
 | Report an issue… | Send a problem or an idea to the owner | `warn` |
 | Demo | Demo person or file. Only the owner sees it. | `flask` |
-| Changed | New or changed since you last opened it | `info` |
-| Needs you | A review or approval waits on you | `person` |
+| Changed | New or changed since you last opened it | `dot` |
+| Needs you | A review or approval waits on you | `person-check` |
 | In review | Waiting for an approver | `watch` |
 | Not in sync | The file copy differs from its source | `sync` |
-| Overdue | Due date passed | `clock` |
+| Overdue | Due date passed | `calendar` |
 | Document | Written text in CRAFT | `text` |
 | Word document | A document edited in the CRAFT editor | `doc` |
 | Spreadsheet | An Excel workbook edited in the CRAFT editor | `sheet` |
@@ -50,7 +50,7 @@ The words used in CRAFT.
 | Picture | An image file | `image` |
 | Schedule | Work and its dates | `clock` |
 | Conversation | Messages between people and Sprout | `chat` |
-| Checklist | Steps Sprout can follow | `bolt` |
+| Checklist | Steps Sprout can follow | `checklist` |
 | Folder | A place within a space that holds files | `folder` |
 
 [Glossary source](https://github.com/mchdeore/CRAFT/blob/main/web/src/ui/glossary.js)

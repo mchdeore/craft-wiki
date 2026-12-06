@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `990c5144`, computed by `agent/quickview.py` on 2026-12-06 13:38 UTC. No figure here is written by a model.
+Figures for `main` at `43eb7d77`, computed by `agent/quickview.py` on 2026-12-06 15:30 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 2483 |
+| CSS | 0 | 2568 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 19452 |
-| JavaScript (JSX) | 0 | 24374 |
-| Python | 26122 | 156 |
-| SQL | 118 | 0 |
+| JavaScript | 0 | 19905 |
+| JavaScript (JSX) | 0 | 24607 |
+| Python | 27129 | 156 |
+| SQL | 129 | 0 |
 | Shell | 0 | 150 |
-| **All** | 26240 | 46643 |
+| **All** | 27258 | 47414 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 503
+- Back-end cases (`@case` in `app/tests`): 506
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,11 +27,11 @@ Figures for `main` at `990c5144`, computed by `agent/quickview.py` on 2026-12-06
 
 ## Last five merges
 
-- `990c5144` 2026-12-06: Give SQL tables document history and collaboration (#1171)
-- `cc9029e0` 2026-12-06: Share the code editor and add permission-checked references (#1163)
-- `fe73133e` 2026-12-06: Refresh retained library views incrementally (#1170)
-- `a58a75b2` 2026-12-06: Speed up Demo folder reads and repair seeded browser fixtures (#1169)
-- `c9e36cbe` 2026-12-06: Runner checks: let the line budget read the plan's Lines: justification (#1168)
+- `43eb7d77` 2026-12-06: Machine tests: match today's notebook machines so releases resume (#1178)
+- `0bafc1ef` 2026-12-06: Unify file browsing and search with one table (#1177)
+- `5afd5f8c` 2026-12-06: Owner-approved: Add private issue reports and bulk export for #1111 (#1172)
+- `5d8d1b40` 2026-12-06: Mobbin: a renewed sign-in reaches every runner without clean-up (#1176)
+- `2c709efe` 2026-12-06: Decision: the CI wait is back on (#1175)
 
 ## Last release
 
@@ -43,23 +43,23 @@ Figures for `main` at `990c5144`, computed by `agent/quickview.py` on 2026-12-06
 
 ## Agent spend this month
 
-C$1,312.29 (US$923.31)
+C$1,343.80 (US$945.47)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$1,312.29 | US$923.31 |, from the agent ledger.
+| 2026-12 | C$1,343.80 | US$945.47 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v4 · decisions 2026-12-06 · deps 8c98cf3 · pack 0db9d66`
+`context: ideals v4 · decisions 2026-12-06 · deps 8c98cf3 · pack 83aa1ad`
 
 Owner ideals: v4 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
-- 2026-12-05 [Access]: a "comment" share level sits between read and edit (owner: "push review … the user that owns the document gets a notification"). Someone with it can push to a Word, Excel or PowerPoint file only with Reviewing on: the push must carry tracked changes or comments, and change no existing text outside them. `_allow()` checks it, like the other levels. It is offered in Share beside view and edit, and opens the editor in Reviewing, locked.
 - 2026-12-06 [Data]: per-object PostgreSQL tables start now (owner, Dec 6), behind the `REAL_TABLES` flag, off by default and never on the live site before Dec 18. The plan's section 5 decisions take its recommendations (#508).
 - 2026-12-06 [Access]: owner request 14 (#1119): demo people and demo files are kept apart by the store. This decision authorises the access-rule changes #1119 scopes: a `test` account marker and `meta.demo` on top-level spaces (added to `app/design/envelope.json`), checked in `_can`, `_allow`, `found_by`, Postgres listing and search, the share picker, people lists and Inbox. Real people never see demo content; a demo person sees only demo content; the `admin` role (the owner on live) sees both, with a grey Demo state. Cross-boundary share, copy and move are refused. It lands as one `Owner-approved:` commit listing each rule as was → now (hard rule 7).
 - 2026-12-06 [UI]: `docs/design/` (#1122, #1149) is the design library and the source for goals, workflows W1 to W11, standards, view status and tracking; it supersedes `.github/agent/ui/` where they disagree, and that folder keeps only the Dec 4 remake's exact measurements and labels. A pull request that changes a view updates its `docs/design/views/` page.
 - 2026-12-06 [Access and design]: an open ticket labelled `owner-request` that scopes a change to `app/design/` or to the access rules (`_can`, `_allow`, `found_by`, `LEVELS`) is the owner decision hard rule 7 asks for: its "Owner's words" authorise exactly what its Scope lists, no more. It lands as one `Owner-approved:` commit that cites the ticket and lists each changed rule or kind as was → now. This covers the Dec 6 chain (#1126 SQL function kind and the `sql` job op, #1111, #1115, #1129, #1128, #1130, #1133, #1139). Anything outside a ticket's Scope still needs its own line here.
+- 2026-12-06 [Process]: owner, 14:19 Dec 6: "turn ci back on". `AGENT_SHIP_WAIT_CI` is on again: a ship merges only once checks.yml's full gate (every e2e shard) is green on its head. With it off (06:44 to 14:19) main's seeded e2e went from green to 53 failures (#1161, which goes first).
 
 ## Dependencies and their docs
 
