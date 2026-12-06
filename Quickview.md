@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `d23b7604`, computed by `agent/quickview.py` on 2026-12-06 04:18 UTC. No figure here is written by a model.
+Figures for `main` at `683069cb`, computed by `agent/quickview.py` on 2026-12-06 05:27 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 2283 |
+| CSS | 0 | 2303 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 16599 |
-| JavaScript (JSX) | 0 | 22243 |
-| Python | 21883 | 114 |
+| JavaScript | 0 | 16773 |
+| JavaScript (JSX) | 0 | 22645 |
+| Python | 22672 | 114 |
 | SQL | 99 | 0 |
 | Shell | 0 | 135 |
-| **All** | 21982 | 41402 |
+| **All** | 22771 | 41998 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 469
+- Back-end cases (`@case` in `app/tests`): 478
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `d23b7604`, computed by `agent/quickview.py` on 2026-12-06
 
 ## Last five merges
 
-- `d23b7604` 2026-12-05: Mobbin is inspiration, not a template: every view as simple as possible (#1114)
-- `741a525c` 2026-12-05: Run the full browser suite in CI, with nothing skipped (#1099)
-- `fc6c5376` 2026-12-05: Decision: real SQL tables start now, behind a flag (#1110)
-- `d7ce36dd` 2026-12-05: Keep binned tables and workbook sheets out of SQL (#1108)
-- `320b0f06` 2026-12-05: Ticket writer: Mobbin research and detailed behaviour on every user-facing ticket (#1104)
+- `683069cb` 2026-12-06: Add dated version corrections to History (#1132)
+- `c8bb40ef` 2026-12-06: Ideal I10: languages by the book (#1131)
+- `6eb6f96e` 2026-12-06: One ticket, one run, one PR: a research-first agent workflow that ships on CI's full gate (#1117)
+- `770ed263` 2026-12-05: Recover stalled Spaces loads and Writer previews (#1118)
+- `539abded` 2026-12-05: Add flag-gated PostgreSQL table copies and a table designer (#1116)
 
 ## Last release
 
-`release-2026-12-06-9`
+`release-2026-12-06-12`
 
 ## The React port
 
@@ -43,15 +43,15 @@ Figures for `main` at `d23b7604`, computed by `agent/quickview.py` on 2026-12-06
 
 ## Agent spend this month
 
-C$1,125.70 (US$792.02)
+C$1,151.54 (US$810.20)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$1,125.70 | US$792.02 |, from the agent ledger.
+| 2026-12 | C$1,151.54 | US$810.20 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v3 · decisions 2026-12-06 · deps 8c98cf3 · pack dd6be1f`
+`context: ideals v3 · decisions 2026-12-06 · deps 8c98cf3 · pack f65f6dd`
 
 Owner ideals: v3 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
