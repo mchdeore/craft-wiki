@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `846d42fa`, computed by `agent/quickview.py` on 2026-12-06 00:59 UTC. No figure here is written by a model.
+Figures for `main` at `5a7dda78`, computed by `agent/quickview.py` on 2026-12-06 03:32 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 2270 |
+| CSS | 0 | 2283 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 16268 |
-| JavaScript (JSX) | 0 | 22145 |
-| Python | 21594 | 114 |
+| JavaScript | 0 | 16599 |
+| JavaScript (JSX) | 0 | 22243 |
+| Python | 21826 | 114 |
 | SQL | 99 | 0 |
 | Shell | 0 | 135 |
-| **All** | 21693 | 40960 |
+| **All** | 21925 | 41402 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 466
+- Back-end cases (`@case` in `app/tests`): 467
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `846d42fa`, computed by `agent/quickview.py` on 2026-12-06
 
 ## Last five merges
 
-- `846d42fa` 2026-12-05: Consolidate shared helpers and name operational limits (#1096)
-- `533ef32d` 2026-12-05: Fix seeded browser failures and document quarantine removal (#1095)
-- `61c88822` 2026-12-05: Link document values to saved source versions (#1094)
-- `77bfb772` 2026-12-05: Owner-approved: Add Word review access and consolidate History (#1093)
-- `af7de217` 2026-12-05: Decision: a comment share level that pushes reviews only (#1092)
+- `5a7dda78` 2026-12-05: Target the intended space in the sharing browser test (#1102)
+- `247e11ee` 2026-12-05: Restore the full seeded browser suite after the Inbox and download updates (#1101)
+- `68037841` 2026-12-05: Give icons distinct meanings and simplify object controls (#1100)
+- `d6f4dafe` 2026-12-05: Restore the full seeded browser suite (#1098)
+- `56b200a4` 2026-12-05: Show file sync status, focus Inbox, and add downloads (#1097)
 
 ## Last release
 
-`release-2026-12-06-2`
+`release-2026-12-06-6`
 
 ## The React port
 
@@ -43,11 +43,11 @@ Figures for `main` at `846d42fa`, computed by `agent/quickview.py` on 2026-12-06
 
 ## Agent spend this month
 
-C$1,105.76 (US$777.99)
+C$1,124.36 (US$791.08)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$1,105.76 | US$777.99 |, from the agent ledger.
+| 2026-12 | C$1,124.36 | US$791.08 |, from the agent ledger.
 
 ## The agent's context
 
