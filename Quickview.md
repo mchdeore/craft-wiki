@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `87333a5c`, computed by `agent/quickview.py` on 2026-12-06 11:59 UTC. No figure here is written by a model.
+Figures for `main` at `990c5144`, computed by `agent/quickview.py` on 2026-12-06 13:38 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 2461 |
+| CSS | 0 | 2483 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 18543 |
-| JavaScript (JSX) | 0 | 23963 |
-| Python | 25328 | 156 |
-| SQL | 115 | 0 |
+| JavaScript | 0 | 19452 |
+| JavaScript (JSX) | 0 | 24374 |
+| Python | 26122 | 156 |
+| SQL | 118 | 0 |
 | Shell | 0 | 150 |
-| **All** | 25443 | 45301 |
+| **All** | 26240 | 46643 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 494
+- Back-end cases (`@case` in `app/tests`): 503
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,11 +27,11 @@ Figures for `main` at `87333a5c`, computed by `agent/quickview.py` on 2026-12-06
 
 ## Last five merges
 
-- `87333a5c` 2026-12-06: Wiki refresh: regenerate Glossary from the code glossary (#1167)
-- `f9cdec14` 2026-12-06: Keep recent views open and bound client object reads (#1166)
-- `53f6f5c8` 2026-12-06: Owner-approved: Autosave shared edits privately and publish them as history (#1129) (#1165)
-- `9acb0589` 2026-12-06: Builder: write a Lines: justification when the line budget needs one (#1164)
-- `6d9b0e66` 2026-12-06: Apply #1159's walls: glossary rule, budgets, full history for the code budget (#1162)
+- `990c5144` 2026-12-06: Give SQL tables document history and collaboration (#1171)
+- `cc9029e0` 2026-12-06: Share the code editor and add permission-checked references (#1163)
+- `fe73133e` 2026-12-06: Refresh retained library views incrementally (#1170)
+- `a58a75b2` 2026-12-06: Speed up Demo folder reads and repair seeded browser fixtures (#1169)
+- `c9e36cbe` 2026-12-06: Runner checks: let the line budget read the plan's Lines: justification (#1168)
 
 ## Last release
 
@@ -43,11 +43,11 @@ Figures for `main` at `87333a5c`, computed by `agent/quickview.py` on 2026-12-06
 
 ## Agent spend this month
 
-C$1,279.03 (US$899.90)
+C$1,312.29 (US$923.31)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$1,279.03 | US$899.90 |, from the agent ledger.
+| 2026-12 | C$1,312.29 | US$923.31 |, from the agent ledger.
 
 ## The agent's context
 
