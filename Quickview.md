@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `bf389604`, computed by `agent/quickview.py` on 2026-12-05 23:30 UTC. No figure here is written by a model.
+Figures for `main` at `846d42fa`, computed by `agent/quickview.py` on 2026-12-06 00:59 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 2265 |
+| CSS | 0 | 2270 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 16090 |
-| JavaScript (JSX) | 0 | 22024 |
-| Python | 21226 | 114 |
+| JavaScript | 0 | 16268 |
+| JavaScript (JSX) | 0 | 22145 |
+| Python | 21594 | 114 |
 | SQL | 99 | 0 |
-| Shell | 0 | 132 |
-| **All** | 21325 | 40653 |
+| Shell | 0 | 135 |
+| **All** | 21693 | 40960 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 461
+- Back-end cases (`@case` in `app/tests`): 466
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `bf389604`, computed by `agent/quickview.py` on 2026-12-05
 
 ## Last five merges
 
-- `bf389604` 2026-12-05: Group edits under dated versions and record Word reviews (#1091)
-- `e2e9db9d` 2026-12-05: Known e2e: take out the 14 tests #1089 made pass (#1090)
-- `d14aa8db` 2026-12-05: Update seeded browser checks and restore notebook actions (#1089)
-- `e5909a4a` 2026-12-05: Remove vendor branding from the CRAFT editor (#1088)
-- `6d7e8a63` 2026-12-05: Make map links traceable and recover failed Spaces reads (#1087)
+- `846d42fa` 2026-12-05: Consolidate shared helpers and name operational limits (#1096)
+- `533ef32d` 2026-12-05: Fix seeded browser failures and document quarantine removal (#1095)
+- `61c88822` 2026-12-05: Link document values to saved source versions (#1094)
+- `77bfb772` 2026-12-05: Owner-approved: Add Word review access and consolidate History (#1093)
+- `af7de217` 2026-12-05: Decision: a comment share level that pushes reviews only (#1092)
 
 ## Last release
 
-`release-2026-12-05-23`
+`release-2026-12-06-2`
 
 ## The React port
 
@@ -43,11 +43,11 @@ Figures for `main` at `bf389604`, computed by `agent/quickview.py` on 2026-12-05
 
 ## Agent spend this month
 
-C$1,074.65 (US$756.10)
+C$1,105.76 (US$777.99)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$1,074.65 | US$756.10 |, from the agent ledger.
+| 2026-12 | C$1,105.76 | US$777.99 |, from the agent ledger.
 
 ## The agent's context
 
@@ -55,11 +55,11 @@ C$1,074.65 (US$756.10)
 
 Owner ideals: v3 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
-- 2026-12-04 [Process]: the bot fixes the walls it runs into and keeps going. A blocker in a file it may edit is fixed in the same change, smallest fix first, and named in the report. A blocker in its own rule or runner files (`agent/`, `.github/`, `.dx/`, `AGENTS.md`, `scripts/agent-setup`) is reported as one `WALL:` line with the proposed fix, and the orchestrator applies it by hand and gives the command again. The bot never edits those files itself, so it can't loosen its own cap or guards. Every run spends only what finishing the ticket needs.
 - 2026-12-04 [Process]: the bot never asks for work of its own. No scheduled triage, no tickets or follow-up pull requests it files itself, and no `/agent` commands on other items. Only the owner (and the orchestrator for the owner) writes tickets. The dispatcher only starts tickets that already exist, one pull request per ticket at a time: a ticket already named by an open pull request (`Closes #N` or `Part of #N`) is never started again. Rebase and gate-failure fixes stay, because they act on the same pull request.
 - 2026-12-04 [Appearance]: an object's shared icon and colour (`meta.icon`, `meta.colour`) are part of its meta. Only someone with the edit right sets them, and `_allow()` is the one place that checks it. Undo restores them like any other field. `app/design` (envelope.json and its README) describes them. (#933, #942)
 - 2026-12-04 [UI]: a ticket's UI reference brief (Mobbin screens and an exact view spec, posted by the owner's session) is that ticket's spec for the view. It may replace a view entirely: build the view the brief describes rather than adjusting the current layout, keep each feature it lists where it says, and drop only what it says to drop. Smallest change still means nothing beyond the brief. Desktop only (#895).
 - 2026-12-04 [UI]: the UI is being remade (owner: "scrap the tickets and make it do the ui remake"). `.github/agent/ui/` is the design reference: README.md is the design system, views/<view>.md the exact spec for each view, order.md the build order. A UI ticket's Spec line names its view file; that file wins over older UI tickets and over the current layout.
+- 2026-12-05 [Access]: a "comment" share level sits between read and edit (owner: "push review … the user that owns the document gets a notification"). Someone with it can push to a Word, Excel or PowerPoint file only with Reviewing on: the push must carry tracked changes or comments, and change no existing text outside them. `_allow()` checks it, like the other levels. It is offered in Share beside view and edit, and opens the editor in Reviewing, locked.
 
 ## Dependencies and their docs
 
