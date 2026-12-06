@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `683069cb`, computed by `agent/quickview.py` on 2026-12-06 05:27 UTC. No figure here is written by a model.
+Figures for `main` at `0efbcd6c`, computed by `agent/quickview.py` on 2026-12-06 06:52 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 2303 |
+| CSS | 0 | 2325 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 16773 |
-| JavaScript (JSX) | 0 | 22645 |
-| Python | 22672 | 114 |
-| SQL | 99 | 0 |
+| JavaScript | 0 | 16810 |
+| JavaScript (JSX) | 0 | 22686 |
+| Python | 23156 | 114 |
+| SQL | 110 | 0 |
 | Shell | 0 | 135 |
-| **All** | 22771 | 41998 |
+| **All** | 23266 | 42098 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 478
+- Back-end cases (`@case` in `app/tests`): 486
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `683069cb`, computed by `agent/quickview.py` on 2026-12-06
 
 ## Last five merges
 
-- `683069cb` 2026-12-06: Add dated version corrections to History (#1132)
-- `c8bb40ef` 2026-12-06: Ideal I10: languages by the book (#1131)
-- `6eb6f96e` 2026-12-06: One ticket, one run, one PR: a research-first agent workflow that ships on CI's full gate (#1117)
-- `770ed263` 2026-12-05: Recover stalled Spaces loads and Writer previews (#1118)
-- `539abded` 2026-12-05: Add flag-gated PostgreSQL table copies and a table designer (#1116)
+- `0efbcd6c` 2026-12-06: Owner-approved: Separate code reads → Resolve and log reads as the runner (#1136)
+- `b5c9f49a` 2026-12-06: Ideals v4: Dec 6 owner goals the review checks (#1145)
+- `1930738f` 2026-12-06: Store vision library for people and agents (#1138)
+- `ed093fd5` 2026-12-06: Product goal: engineers' data science on their numbers, finance tracking spend and signing (#1144)
+- `699cf42e` 2026-12-06: Workflows CRAFT solves (docs/design/workflows.md); research step writes a compact context brief (#1143)
 
 ## Last release
 
-`release-2026-12-06-12`
+`release-2026-12-06-13`
 
 ## The React port
 
@@ -43,17 +43,17 @@ Figures for `main` at `683069cb`, computed by `agent/quickview.py` on 2026-12-06
 
 ## Agent spend this month
 
-C$1,151.54 (US$810.20)
+C$1,161.70 (US$817.35)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$1,151.54 | US$810.20 |, from the agent ledger.
+| 2026-12 | C$1,161.70 | US$817.35 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v3 · decisions 2026-12-06 · deps 8c98cf3 · pack f65f6dd`
+`context: ideals v4 · decisions 2026-12-06 · deps 8c98cf3 · pack 97f358e`
 
-Owner ideals: v3 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
+Owner ideals: v4 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
 - 2026-12-04 [Appearance]: an object's shared icon and colour (`meta.icon`, `meta.colour`) are part of its meta. Only someone with the edit right sets them, and `_allow()` is the one place that checks it. Undo restores them like any other field. `app/design` (envelope.json and its README) describes them. (#933, #942)
 - 2026-12-04 [UI]: a ticket's UI reference brief (Mobbin screens and an exact view spec, posted by the owner's session) is that ticket's spec for the view. It may replace a view entirely: build the view the brief describes rather than adjusting the current layout, keep each feature it lists where it says, and drop only what it says to drop. Smallest change still means nothing beyond the brief. Desktop only (#895).
