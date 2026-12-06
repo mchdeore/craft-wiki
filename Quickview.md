@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `66beda69`, computed by `agent/quickview.py` on 2026-12-06 08:38 UTC. No figure here is written by a model.
+Figures for `main` at `24bc2509`, computed by `agent/quickview.py` on 2026-12-06 10:29 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 2325 |
+| CSS | 0 | 2454 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 16810 |
-| JavaScript (JSX) | 0 | 22733 |
-| Python | 23332 | 114 |
-| SQL | 110 | 0 |
-| Shell | 0 | 139 |
-| **All** | 23442 | 42149 |
+| JavaScript | 0 | 17794 |
+| JavaScript (JSX) | 0 | 23707 |
+| Python | 24909 | 156 |
+| SQL | 111 | 0 |
+| Shell | 0 | 150 |
+| **All** | 25020 | 44289 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 477
+- Back-end cases (`@case` in `app/tests`): 489
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,11 +27,11 @@ Figures for `main` at `66beda69`, computed by `agent/quickview.py` on 2026-12-06
 
 ## Last five merges
 
-- `66beda69` 2026-12-06: Decision: owner-request tickets authorise their scoped design and access changes (#1154)
-- `ef64813f` 2026-12-06: Seeded e2e: find seeds through scripts/seed's lookup (#1153)
-- `f88e47ad` 2026-12-06: Add typed SQL execution to notebook machines (#1152)
-- `d71e0ea4` 2026-12-06: Seed: fall back to the moved seed modules when ~/craft-seeds is missing (#1151)
-- `2abfe362` 2026-12-06: Point the agent at the design library (docs/design) (#1150)
+- `24bc2509` 2026-12-06: Owner-approved: Record saved edits in shared history (#1129) (#1160)
+- `c68af079` 2026-12-06: Owner-approved: Run versioned SQL functions in notebook machines for #1126 (#1157)
+- `50877b65` 2026-12-06: Add saved Grid, Tree, Graph, and Chart views for SQL results (#1158)
+- `4bd20736` 2026-12-06: Owner-approved: #1119 Keep Demo apart. Read/list/search/pick/Inbox rights → same
+- `76d61c3a` 2026-12-06: Read versioned tables as typed notebook DataFrames (#1155)
 
 ## Last release
 
@@ -43,11 +43,11 @@ Figures for `main` at `66beda69`, computed by `agent/quickview.py` on 2026-12-06
 
 ## Agent spend this month
 
-C$1,189.55 (US$836.94)
+C$1,242.36 (US$874.10)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$1,189.55 | US$836.94 |, from the agent ledger.
+| 2026-12 | C$1,242.36 | US$874.10 |, from the agent ledger.
 
 ## The agent's context
 
