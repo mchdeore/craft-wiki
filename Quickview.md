@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `24bc2509`, computed by `agent/quickview.py` on 2026-12-06 10:29 UTC. No figure here is written by a model.
+Figures for `main` at `87333a5c`, computed by `agent/quickview.py` on 2026-12-06 11:59 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 2454 |
+| CSS | 0 | 2461 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 17794 |
-| JavaScript (JSX) | 0 | 23707 |
-| Python | 24909 | 156 |
-| SQL | 111 | 0 |
+| JavaScript | 0 | 18543 |
+| JavaScript (JSX) | 0 | 23963 |
+| Python | 25328 | 156 |
+| SQL | 115 | 0 |
 | Shell | 0 | 150 |
-| **All** | 25020 | 44289 |
+| **All** | 25443 | 45301 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 489
+- Back-end cases (`@case` in `app/tests`): 494
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,11 +27,11 @@ Figures for `main` at `24bc2509`, computed by `agent/quickview.py` on 2026-12-06
 
 ## Last five merges
 
-- `24bc2509` 2026-12-06: Owner-approved: Record saved edits in shared history (#1129) (#1160)
-- `c68af079` 2026-12-06: Owner-approved: Run versioned SQL functions in notebook machines for #1126 (#1157)
-- `50877b65` 2026-12-06: Add saved Grid, Tree, Graph, and Chart views for SQL results (#1158)
-- `4bd20736` 2026-12-06: Owner-approved: #1119 Keep Demo apart. Read/list/search/pick/Inbox rights → same
-- `76d61c3a` 2026-12-06: Read versioned tables as typed notebook DataFrames (#1155)
+- `87333a5c` 2026-12-06: Wiki refresh: regenerate Glossary from the code glossary (#1167)
+- `f9cdec14` 2026-12-06: Keep recent views open and bound client object reads (#1166)
+- `53f6f5c8` 2026-12-06: Owner-approved: Autosave shared edits privately and publish them as history (#1129) (#1165)
+- `9acb0589` 2026-12-06: Builder: write a Lines: justification when the line budget needs one (#1164)
+- `6d9b0e66` 2026-12-06: Apply #1159's walls: glossary rule, budgets, full history for the code budget (#1162)
 
 ## Last release
 
@@ -43,15 +43,15 @@ Figures for `main` at `24bc2509`, computed by `agent/quickview.py` on 2026-12-06
 
 ## Agent spend this month
 
-C$1,242.36 (US$874.10)
+C$1,279.03 (US$899.90)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$1,242.36 | US$874.10 |, from the agent ledger.
+| 2026-12 | C$1,279.03 | US$899.90 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v4 · decisions 2026-12-06 · deps 8c98cf3 · pack 51feea0`
+`context: ideals v4 · decisions 2026-12-06 · deps 8c98cf3 · pack 0db9d66`
 
 Owner ideals: v4 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
