@@ -32,6 +32,14 @@ See [user features](user-features.md) for what you can do in CRAFT: documents, t
 
 See [screens](screens.md) for a visual tour of every part of the CRAFT screen, in the order a new user meets it.
 
+## Design principles and glossary
+
+- [Vision](vision.md): the long-term goals for CRAFT's store, objects and performance.
+- [Design principles](design-principles.md): the ideals that guide every UI decision.
+- [Design system](design-system.md): the shared colours, type scale, spacing and components.
+- [Glossary](glossary.md): what every CRAFT term means.
+- [Feature map](feature-map.md): every feature, who may use it, how to reach it, and its status.
+
 ## For developers
 
 These pages are for people who run or change CRAFT:

@@ -50,7 +50,7 @@ The same store runs over three places. Its rules do not change between them.
 | a folder | each call that changes something is written to a file, and run again in order at opening | one server, no database, no worker: jobs wait, and so do uploaded files |
 | PostgreSQL | one call is one transaction; changes go one at a time under a lock; reads take no lock; a server answers what is large, and searches through text, one at a time beside the rest | a site with workers, and libraries larger than memory |
 
-In PostgreSQL the tables are objects, changes, jobs and blobs (bytes, each kept once under its fingerprint), the text index, and a small table of counts, where the month's spending on models is. The text index is written with the change itself, so a search by words is never behind. Vectors are a column on the objects, using pgvector. See `app/pg.py`, `app/tables.py` and `app/library.sql`.
+In PostgreSQL the tables are objects, changes, jobs, real tables (behind the `REAL_TABLES` flag) and blobs (bytes, each kept once under its fingerprint), the text index, and a small table of counts, where the month's spending on models is. The text index is written with the change itself, so a search by words is never behind. Vectors are a column on the objects, using pgvector. See `app/pg.py`, `app/tables.py` and `app/library.sql`.
 
 The server's own configuration and the person store (names, password hashes, sessions) are not objects. They are read from environment variables or two files in the server's folder (`app/signin.py`).
 
@@ -81,6 +81,8 @@ The queue is the jobs table. A job is the request, the permission and the result
 | agent | Sprout answers a conversation | no |
 | index | makes an object's vector | no |
 | retype | adds a column or changes its type | no |
+
+With `REAL_TABLES=1`, there is also a `sync` job that rebuilds the PostgreSQL copy from a table's changes (`app/real_tables.py`).
 
 The worker is `app/worker.py`, which names the file of each step. Machines are on [their own page](machines.md).
 
@@ -122,3 +124,11 @@ The back end is on Python 3.12.13 with 16,668 lines of Python across `app/` (as 
 ## Person store location
 
 People, password hashes and sessions are not objects. They are two files in the server's folder (`app/signin.py`).
+
+## Further reading
+
+- [Vision](vision.md) — the store, tables and search direction
+- [Design system](design-system.md) — UI component registry and tokens
+- [Feature map](feature-map.md) — every feature, its access, path and status
+- [Glossary](glossary.md) — terms and naming conventions
+- [Design principles](design-principles.md) — the ideals that guide every change

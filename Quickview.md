@@ -1,6 +1,6 @@
 # Quickview
 
-Figures for `main` at `0efbcd6c`, computed by `agent/quickview.py` on 2026-12-06 06:52 UTC. No figure here is written by a model.
+Figures for `main` at `49eebdc5`, computed by `agent/quickview.py` on 2026-12-06 08:06 UTC. No figure here is written by a model.
 
 ## Lines of code
 
@@ -9,29 +9,46 @@ Figures for `main` at `0efbcd6c`, computed by `agent/quickview.py` on 2026-12-06
 | CSS | 0 | 2325 |
 | HTML | 0 | 28 |
 | JavaScript | 0 | 16810 |
-| JavaScript (JSX) | 0 | 22686 |
-| Python | 23156 | 114 |
+| JavaScript (JSX) | 0 | 22733 |
+| Python | 23210 | 114 |
 | SQL | 110 | 0 |
-| Shell | 0 | 135 |
-| **All** | 23266 | 42098 |
+| Shell | 0 | 139 |
+| **All** | 23320 | 42149 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 486
+- Back-end cases (`@case` in `app/tests`): 474
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
 
 | Label | Open | Closed |
 |---|---|---|
+| owner-request | 24 | 89 |
+| ui | 9 | 158 |
+| build-lane-2 | 6 | 10 |
+| store | 5 | 50 |
+| security | 3 | 34 |
+| sprout | 3 | 22 |
+| tracking | 2 | 15 |
+| needs-owner | 1 | 24 |
+| owner-approved | 1 | 29 |
+| values | 1 | 29 |
+| (no label) | 0 | 89 |
+| docs | 0 | 11 |
+| needs-detail | 0 | 12 |
+| office | 0 | 16 |
+| on-hold | 0 | 5 |
+| ops | 0 | 41 |
+| react-port | 0 | 12 |
 
 ## Last five merges
 
+- `49eebdc5` 2026-12-06: Build the design library and move demo seeds out of the repository (#1149)
+- `3a5763ab` 2026-12-06: Decision: demo separation access rules (#1119) (#1148)
+- `0ea96c17` 2026-12-06: Reduce startup work in Word, Sheet and Table (#1146)
+- `7e77c4f8` 2026-12-06: Rename the signed-in account chip to Demo (#1147)
 - `0efbcd6c` 2026-12-06: Owner-approved: Separate code reads → Resolve and log reads as the runner (#1136)
-- `b5c9f49a` 2026-12-06: Ideals v4: Dec 6 owner goals the review checks (#1145)
-- `1930738f` 2026-12-06: Store vision library for people and agents (#1138)
-- `ed093fd5` 2026-12-06: Product goal: engineers' data science on their numbers, finance tracking spend and signing (#1144)
-- `699cf42e` 2026-12-06: Workflows CRAFT solves (docs/design/workflows.md); research step writes a compact context brief (#1143)
 
 ## Last release
 
@@ -39,15 +56,15 @@ Figures for `main` at `0efbcd6c`, computed by `agent/quickview.py` on 2026-12-06
 
 ## The React port
 
-0 of 11 batch tickets (#851–#861) closed
+11 of 11 batch tickets (#851–#861) closed
 
 ## Agent spend this month
 
-C$1,161.70 (US$817.35)
+C$1,178.62 (US$829.25)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$1,161.70 | US$817.35 |, from the agent ledger.
+| 2026-12 | C$1,178.62 | US$829.25 |, from the agent ledger.
 
 ## The agent's context
 
@@ -55,11 +72,11 @@ C$1,161.70 (US$817.35)
 
 Owner ideals: v4 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
-- 2026-12-04 [Appearance]: an object's shared icon and colour (`meta.icon`, `meta.colour`) are part of its meta. Only someone with the edit right sets them, and `_allow()` is the one place that checks it. Undo restores them like any other field. `app/design` (envelope.json and its README) describes them. (#933, #942)
 - 2026-12-04 [UI]: a ticket's UI reference brief (Mobbin screens and an exact view spec, posted by the owner's session) is that ticket's spec for the view. It may replace a view entirely: build the view the brief describes rather than adjusting the current layout, keep each feature it lists where it says, and drop only what it says to drop. Smallest change still means nothing beyond the brief. Desktop only (#895).
 - 2026-12-04 [UI]: the UI is being remade (owner: "scrap the tickets and make it do the ui remake"). `.github/agent/ui/` is the design reference: README.md is the design system, views/<view>.md the exact spec for each view, order.md the build order. A UI ticket's Spec line names its view file; that file wins over older UI tickets and over the current layout.
 - 2026-12-05 [Access]: a "comment" share level sits between read and edit (owner: "push review … the user that owns the document gets a notification"). Someone with it can push to a Word, Excel or PowerPoint file only with Reviewing on: the push must carry tracked changes or comments, and change no existing text outside them. `_allow()` checks it, like the other levels. It is offered in Share beside view and edit, and opens the editor in Reviewing, locked.
 - 2026-12-06 [Data]: per-object PostgreSQL tables start now (owner, Dec 6), behind the `REAL_TABLES` flag, off by default and never on the live site before Dec 18. The plan's section 5 decisions take its recommendations (#508).
+- 2026-12-06 [Access]: owner request 14 (#1119): demo people and demo files are kept apart by the store. This decision authorises the access-rule changes #1119 scopes: a `test` account marker and `meta.demo` on top-level spaces (added to `app/design/envelope.json`), checked in `_can`, `_allow`, `found_by`, Postgres listing and search, the share picker, people lists and Inbox. Real people never see demo content; a demo person sees only demo content; the `admin` role (the owner on live) sees both, with a grey Demo state. Cross-boundary share, copy and move are refused. It lands as one `Owner-approved:` commit listing each rule as was → now (hard rule 7).
 
 ## Dependencies and their docs
 

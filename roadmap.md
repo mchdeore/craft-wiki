@@ -10,7 +10,7 @@ The Dec 18 demo runs on `main` with React 19 + Mantine 8. The items below are pl
 
 | What | Now | Planned | Tracking |
 |---|---|---|---|
-| Per-object PostgreSQL tables | all objects in one library | per-object tables for growth and isolation | #508, #507; waits until after Dec 18 (owner decision 2026-12-03) |
+| Per-object PostgreSQL tables | all objects in one library; the `REAL_TABLES` flag (off by default) enables typed table copies (`app/real_tables.py`) | per-object tables for growth and isolation – started behind a flag (owner decision 2026-12-06) | #508, #507 |
 | Staging environment | dev namespace on the cluster, made by `deploy/dev` | a full staging namespace, production CI | #676, #714 |
 | Thinning and deleting for good | objects are put in the bin; only the owner may remove for good | storage growth limits and permanent delete | #507 |
 

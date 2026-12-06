@@ -85,3 +85,14 @@ Optional: one model answers for Sprout and one makes vectors. They are named in 
 ## The agent system
 
 The agent bot runs on fnhub and fntophub with three Azure-hosted models (AGENT_MODEL, AGENT_REVIEW_MODEL, AGENT_WIKI_MODEL), pinned command-line agents (`agent/versions.env`) and a shared monthly spend cap of C$500 (AGENT_CAP=US$350.48 as of Dec 4, 2026; the React port's earlier runs of US$88.04 carried over (#904)). Before using a library API, read the pinned version's docs from `.github/agent/deps.md`; don't rely on memory. Each command runs its own role (`.github/agent/roles/`). The bot never deploys or ships, and never touches production, the gate database or the k8s craft namespaces.
+
+## New pages
+
+The following pages were added from the design library (`docs/design/`, `docs/vision/`, `.github/agent/ui/`):
+
+- [Vision](vision.md) – the store vision, product goals and architectural principles
+- [Design system](design-system.md) – tokens, components and layout rules
+- [Feature map](feature-map.md) – every feature in the code, who may use it and how to reach it
+- [Glossary](glossary.md) – one name per feature, the code's words
+- [Design principles](design-principles.md) – the ideals that guide every change
+- [Store vision](store-vision.md) – the object store's ideal shape and how changes flow through it

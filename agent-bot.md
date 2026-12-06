@@ -1,3 +1,4 @@
+---
 # Agent bot
 
 The CRAFT repository runs an automated agent (the "bot") on self-hosted runners at `fnhub` (two) and `fntophub` (one). It reviews pull requests, responds to the owner's commands, and keeps the wiki up to date — but never deploys or merges on its own.
@@ -33,7 +34,7 @@ The owner triggers these by commenting `/agent` on an issue or pull request:
 
 ### Wiki updates
 
-After every fifth merge to `main`, the wiki is rewritten in full. The Quickview page's figures are computed by `agent/quickview.py`; the other pages are written by the wiki model (`AGENT_WIKI_MODEL`) against the facts gathered from the code. All pages follow `EDITING.md`.
+After every fifth merge to `main`, the wiki is rewritten in full. The Quickview page's figures are computed by `agent/quickview.py`; the other pages are written by the wiki model (`AGENT_WIKI_MODEL`) against the facts gathered from the code. All pages follow `EDITING.md`. Pages published from `wiki/` by pull requests (e.g. #1149) are linked from the wiki Home.
 
 ### Background housekeeping
 
@@ -69,7 +70,7 @@ All of the bot's configuration is in the repository:
 | Path | Purpose |
 |---|---|
 | `AGENTS.md` | Shared rules for all coding agents |
-| `.github/agent/` | Ideals (`ideals.md`, IDs I1‑I9), decisions (`decisions.md`), deps (`deps.md`), roles (one per command), playbooks, output schemas |
+| `.github/agent/` | Ideals (`ideals.md`, IDs I1‑I15), decisions (`decisions.md`), deps (`deps.md`), roles (one per command), playbooks, output schemas |
 | `.github/workflows/agent.yml` | The agent's main workflow |
 | `agent/run.sh` | Wrapper: one entry per model, one result shape, one ledger |
 | `.github/workflows/agent-health.yml` | Daily health check |
@@ -118,8 +119,10 @@ The bot runs unattended:
 
 | Metric | Value |
 |---|---|
-| Agent spend this month | C$483.21 (US$338.71) |
-| Context stamp (this run) | `ideals v3 · decisions 2026-12-04 · deps 14243e6 · pack 6e5afbc` |
-| Last 5 merges | `5d5704e` (rail menus), `6ae728a` (conversation Markdown), `d75671b` (colour schemes), `af774b1` (Sprout buttons), `2d3d981` (I9 Layout craft) |
-| Last release | `release-2026-12-04-6` |
-| Open issues | None listed |
+| Agent spend this month | C$1,178.62 (US$829.25) |
+| Context stamp (this run) | `ideals v4 · decisions 2026-12-06 · deps 8c98cf3 · pack 97f358e` |
+| Last 5 merges | `49eebdc5` (Build design library), `3a5763ab` (Demo separation), `0ea96c17` (Reduce startup work), `7e77c4f8` (Rename Demo chip), `0efbcd6c` (Resolve log reads) |
+| Last release | `release-2026-12-06-13` |
+| Open issues | Owner-request: 24, ui: 9, build-lane-2: 6, store: 5, security: 3, sprout: 3, tracking: 2, needs-owner: 1, owner-approved: 1, values: 1 |
+| Back-end cases | 474 |
+| Lines of code | app/: 23,320; web/: 42,149 |

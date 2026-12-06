@@ -1,3 +1,7 @@
+---
+layout: default
+---
+
 # Development
 
 How CRAFT is worked on: where it runs, how a change ships, what it is held to, and how to make the usual changes.
@@ -45,6 +49,22 @@ CRAFT is not open source: the code may not be used or changed without its owner'
 `scripts/dev setup` fetches Python, what the checks need and the screens' packages, and says what is missing and where it is had. It installs nothing system-wide. [Running CRAFT](running.md#on-your-own-computer) says how to start it.
 
 The map of the repository is in its `README.md`, and the map of the screens in `web/README.md`. Start with [architecture](architecture.md), then `app/store.py` and `app/design`.
+
+The wiki has these pages (also linked from [README](README.md)):
+| Page | What it holds |
+|---|---|---|
+| [Vision](vision.md) | The store, object and interface vision for CRAFT |
+| [Design principles](design-principles.md) | The design system and principles |
+| [Feature map](feature-map.md) | Every feature, who may use it, how to reach it and where it stands |
+| [Glossary](glossary.md) | The glossary of terms used throughout |
+| [Architecture](architecture.md) | The parts and how a change flows through them |
+| [Decisions](decisions.md) | Design choices and owner decisions |
+| [Dependencies](dependencies.md) | The tech stack and every dependency with its version |
+| [Running](running.md) | How to run, seed and check |
+| [Development](development.md) | How a change reaches main |
+| [State](state.md) | What is done, in progress and blocked |
+| [Roadmap](roadmap.md) | What comes next |
+| [Agents](agents.md) | The agent system |
 
 ## Checks
 
@@ -125,3 +145,7 @@ Ask the owner first: a job's name is in the design files.
 | `agent-context` | when a change touches the agent's rules | re-checks the context pack |
 
 No workflow deploys, and this site needs none ([how it is published](EDITING.md#how-it-is-published)). The host that runs CRAFT fetches what was built, or builds it from the commit ([deploying](running.md#deploying)).
+
+## Pages from the design library
+
+The wiki now includes pages generated from the design library (see [Vision](vision.md), [Design principles](design-principles.md), [Feature map](feature-map.md), [Glossary](glossary.md) and others linked from [README](README.md)). These pages are updated automatically by the wiki workflow and cover the store vision, the design system, the full feature map, the project glossary and more.

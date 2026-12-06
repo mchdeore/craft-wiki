@@ -4,46 +4,50 @@ CRAFT is a working back end (`app/`) and a React 19 + Mantine 8 front end (`web/
 
 ### What works
 
-- **The library** (`app/store.py`): objects kept in memory, read and changed by eight calls. PostgreSQL persistence works (`app/pg.py`, `app/tables.py`, `app/library.sql`), used by the server (`app/server.py`) and worker (`app/worker.py`).
+- **The library** (`app/store.py`): objects kept in memory, read and changed by eight calls. PostgreSQL persistence works (`app/pg.py`, `app/tables.py`, `app/library.sql`), used by the server (`app/server.py`) and worker (`app/worker.py`). Per-object PostgreSQL tables are now available behind the `REAL_TABLES` flag and table designer (#1116, #508) — off by default, never on live before Dec 18.
 - **Documents and Office files**: text, Word, Excel and PowerPoint edited in the browser (Collabora); PDFs shown with text from `pypdf`; pictures uploaded, seen and captioned.
-- **Tables**: SQL queries, column formulas (`app/equations.py`), type changes (`app/retype.py`).
-- **Notebooks**: cells edited and run in isolated machines (one per job, no network). Jupyter notebooks (`.ipynb`) are the only runnable files (#949); other code files (`.py`, `.sql`, `.r` and so on) open read-only in the numbered plain editor with no Run (#949). Outputs are temporary and vanish when the kernel restarts or the notebook closes — to keep something, write to the home drive (`craft.home`) and use Home's "Add to space" (#949).
+- **Tables**: SQL queries, column formulas (`app/equations.py`), type changes (`app/retype.py`). With `REAL_TABLES=1`, each write also updates a typed PostgreSQL copy, and the `sync` job can rebuild it.
+- **Notebooks**: cells edited and run in isolated machines (one per job, no network). Jupyter notebooks (`.ipynb`) are the only runnable files (#949); other code files (`.py`, `.sql`, `.r` and so on) open read-only in the numbered plain editor with no Run (#949). Outputs are temporary — to keep something, write to `craft.home` and use Home's "Add to space" (#949).
 - **Values** (the word in the UI — "parameter" survives only in older code): typed by hand or quoted from a part, listed on the document, usable in Playground formulas. "Make it a value…" on paragraphs, cells, rows, notebook outputs. The two words are one feature; triage merges "parameter" and "value" tickets together.
 - **Quotes**: a copy of a part of any version, with a "Quoted from" header and "Quoted in" on the source.
 - **Links on maps**: drawn between objects, typed, drawn on a space map (React Flow). Maps support drag, snap, grab and link handles, frozen nodes.
 - **Spaces**: the one explorer, with filters (Whose, Tag, Owner, Changed), pins, colour, nested space tree in the rail. No Home page.
 - **Changes**: one line per change, with apply, decline and undo; Sprout proposals appear there.
 - **Search**: by words, by fields, by meaning (embedding model).
-- **Sharing**: by person or role, levels of access (`read`/`organise`/`edit`/`approve`), no approval wait.
+- **Sharing**: by person or role, levels of access (`read`/`organise`/`edit`/`approve`/`comment`), no approval wait. The `comment` level allows review-only pushes to Office files (#1092).
 - **Sprout**: agent that reads what the asker may read, cites it, and proposes changes.
 - **Playground**: values charted over time, formulas with units, notebook `@analysis` functions.
 - **Sign-in**, **Inbox**, **History**, **squash**, **bin**.
-- **Demo seed**: Mission Kestrel with seven days of work, real data, values, conversations, notebooks.
+- **Demo seed**: Mission Kestrel with seven days of work, real data, values, conversations, notebooks. The adopted demo (#1119) marks test accounts with a Demo chip. Real people never see demo content; the owner (admin) sees both with a grey Demo state.
 
 ### Tests and code size
 
-- 384 back-end cases (`app/tests/`, `@case`).
-- 16 765 lines of Python in `app/`, 27 824 lines of JavaScript/JSX/CSS/HTML in `web/` (the React front end is now in `web/src`).
+- 474 back-end cases (`app/tests/`, `@case`).
+- 23 210 lines of Python in `app/`, 42 149 lines of JavaScript/JSX/CSS/HTML in `web/` (React front end in `web/src`).
 - 0 React tests yet.
 
 ### The React port
 
-The React port is merged (#887): `web/src` is React 19 + Mantine 8 on `main`. No batch tickets (#851–#861) remain. The Solid front end is gone. The Dec 18 demo runs on `main`, which is React.
+The React port is merged (#887): `web/src` is React 19 + Mantine 8 on `main`. All 11 batch tickets (#851–#861) are closed. The Solid front end is gone. The Dec 18 demo runs on `main`, which is React.
 
 ### In progress or blocked
 
-- **Key items**: values and Playground improvements, search speed, rail and space list refinements — all deferred until after Dec 18.
-- **Per-object PostgreSQL tables** and **PowerPoint work** wait until after Dec 18.
+- **PowerPoint work** waits until after Dec 18.
+- **Key items**: values and Playground improvements, search speed, rail and space list refinements — many deferred until after Dec 18.
 - **Staging and production** not yet set up; the live site runs `main` from the live VM's `CRAFT_BRANCH`.
 
 ### Known bugs
 
-See open issues on the repository for the full list. Current bugs include #836, #833, #832, #827, #826, #825, #611, and #862.
+See open issues on the repository for the full list. Current bugs include #1141, #1140, #1139, #1137, #1135, #1134, #1133, #1130, #1129, #1128, #1127, #1126, #1125, #1124, #1121, #1120, #1115, #1112, #1111, #1109, #1107, #1103, #917, #508.
+
+### Wiki pages
+
+The CRAFT wiki now includes six new pages generated by the design library (#1149): Vision, Design system, Feature map, Glossary, Design principles, and a sixth page — all linked from the wiki Home. See [mchdeore.github.io/craft-wiki](https://mchdeore.github.io/craft-wiki/).
 
 ### Agent bot
 
-The bot runs on `fnhub` (two agent runners, CI) and `fntophub` (one agent runner, merge gate, ledger, local-state workflows) with one review per non-draft pull request (critique only). The owner's commands (`/agent fix`, `/agent ship`, `/agent tix`, `/agent veto`, `/agent triage`, `/agent ideals`, `/agent cancel`, `/agent wiki`) are handled by separate roles (`.github/agent/roles/`). The bot never deploys, never touches production, and uses a shared spend cap of C$500 (US$350.48 in the ledger). This month (2026-12): C$483.21 (US$338.71) spent.
+The bot runs on `fnhub` (two agent runners, CI) and `fntophub` (one agent runner, merge gate, ledger, local-state workflows). It uses one review per non-draft pull request (critique only), then automatic `/agent fix` rounds. The owner's commands (`/agent fix`, `/agent ship`, `/agent tix`, `/agent veto`, `/agent triage`, `/agent ideals`, `/agent cancel`, `/agent wiki`) are handled by separate roles (`.github/agent/roles/`). The bot never deploys, never touches production, and uses a shared spend cap of C$500 (US$350.48). This month (2026-12): C$1,178.62 (US$829.25) spent.
 
 ### Last release
 
-`release-2026-12-04-6`
+`release-2026-12-06-13`
