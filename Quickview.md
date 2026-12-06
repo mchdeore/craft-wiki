@@ -1,6 +1,6 @@
 # Quickview
 
-Figures for `main` at `49eebdc5`, computed by `agent/quickview.py` on 2026-12-06 08:06 UTC. No figure here is written by a model.
+Figures for `main` at `66beda69`, computed by `agent/quickview.py` on 2026-12-06 08:38 UTC. No figure here is written by a model.
 
 ## Lines of code
 
@@ -10,45 +10,28 @@ Figures for `main` at `49eebdc5`, computed by `agent/quickview.py` on 2026-12-06
 | HTML | 0 | 28 |
 | JavaScript | 0 | 16810 |
 | JavaScript (JSX) | 0 | 22733 |
-| Python | 23210 | 114 |
+| Python | 23332 | 114 |
 | SQL | 110 | 0 |
 | Shell | 0 | 139 |
-| **All** | 23320 | 42149 |
+| **All** | 23442 | 42149 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 474
+- Back-end cases (`@case` in `app/tests`): 477
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
 
 | Label | Open | Closed |
 |---|---|---|
-| owner-request | 24 | 89 |
-| ui | 9 | 158 |
-| build-lane-2 | 6 | 10 |
-| store | 5 | 50 |
-| security | 3 | 34 |
-| sprout | 3 | 22 |
-| tracking | 2 | 15 |
-| needs-owner | 1 | 24 |
-| owner-approved | 1 | 29 |
-| values | 1 | 29 |
-| (no label) | 0 | 89 |
-| docs | 0 | 11 |
-| needs-detail | 0 | 12 |
-| office | 0 | 16 |
-| on-hold | 0 | 5 |
-| ops | 0 | 41 |
-| react-port | 0 | 12 |
 
 ## Last five merges
 
-- `49eebdc5` 2026-12-06: Build the design library and move demo seeds out of the repository (#1149)
-- `3a5763ab` 2026-12-06: Decision: demo separation access rules (#1119) (#1148)
-- `0ea96c17` 2026-12-06: Reduce startup work in Word, Sheet and Table (#1146)
-- `7e77c4f8` 2026-12-06: Rename the signed-in account chip to Demo (#1147)
-- `0efbcd6c` 2026-12-06: Owner-approved: Separate code reads → Resolve and log reads as the runner (#1136)
+- `66beda69` 2026-12-06: Decision: owner-request tickets authorise their scoped design and access changes (#1154)
+- `ef64813f` 2026-12-06: Seeded e2e: find seeds through scripts/seed's lookup (#1153)
+- `f88e47ad` 2026-12-06: Add typed SQL execution to notebook machines (#1152)
+- `d71e0ea4` 2026-12-06: Seed: fall back to the moved seed modules when ~/craft-seeds is missing (#1151)
+- `2abfe362` 2026-12-06: Point the agent at the design library (docs/design) (#1150)
 
 ## Last release
 
@@ -56,27 +39,27 @@ Figures for `main` at `49eebdc5`, computed by `agent/quickview.py` on 2026-12-06
 
 ## The React port
 
-11 of 11 batch tickets (#851–#861) closed
+0 of 11 batch tickets (#851–#861) closed
 
 ## Agent spend this month
 
-C$1,178.62 (US$829.25)
+C$1,189.55 (US$836.94)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$1,178.62 | US$829.25 |, from the agent ledger.
+| 2026-12 | C$1,189.55 | US$836.94 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v4 · decisions 2026-12-06 · deps 8c98cf3 · pack 97f358e`
+`context: ideals v4 · decisions 2026-12-06 · deps 8c98cf3 · pack 51feea0`
 
 Owner ideals: v4 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
-- 2026-12-04 [UI]: a ticket's UI reference brief (Mobbin screens and an exact view spec, posted by the owner's session) is that ticket's spec for the view. It may replace a view entirely: build the view the brief describes rather than adjusting the current layout, keep each feature it lists where it says, and drop only what it says to drop. Smallest change still means nothing beyond the brief. Desktop only (#895).
-- 2026-12-04 [UI]: the UI is being remade (owner: "scrap the tickets and make it do the ui remake"). `.github/agent/ui/` is the design reference: README.md is the design system, views/<view>.md the exact spec for each view, order.md the build order. A UI ticket's Spec line names its view file; that file wins over older UI tickets and over the current layout.
 - 2026-12-05 [Access]: a "comment" share level sits between read and edit (owner: "push review … the user that owns the document gets a notification"). Someone with it can push to a Word, Excel or PowerPoint file only with Reviewing on: the push must carry tracked changes or comments, and change no existing text outside them. `_allow()` checks it, like the other levels. It is offered in Share beside view and edit, and opens the editor in Reviewing, locked.
 - 2026-12-06 [Data]: per-object PostgreSQL tables start now (owner, Dec 6), behind the `REAL_TABLES` flag, off by default and never on the live site before Dec 18. The plan's section 5 decisions take its recommendations (#508).
 - 2026-12-06 [Access]: owner request 14 (#1119): demo people and demo files are kept apart by the store. This decision authorises the access-rule changes #1119 scopes: a `test` account marker and `meta.demo` on top-level spaces (added to `app/design/envelope.json`), checked in `_can`, `_allow`, `found_by`, Postgres listing and search, the share picker, people lists and Inbox. Real people never see demo content; a demo person sees only demo content; the `admin` role (the owner on live) sees both, with a grey Demo state. Cross-boundary share, copy and move are refused. It lands as one `Owner-approved:` commit listing each rule as was → now (hard rule 7).
+- 2026-12-06 [UI]: `docs/design/` (#1122, #1149) is the design library and the source for goals, workflows W1 to W11, standards, view status and tracking; it supersedes `.github/agent/ui/` where they disagree, and that folder keeps only the Dec 4 remake's exact measurements and labels. A pull request that changes a view updates its `docs/design/views/` page.
+- 2026-12-06 [Access and design]: an open ticket labelled `owner-request` that scopes a change to `app/design/` or to the access rules (`_can`, `_allow`, `found_by`, `LEVELS`) is the owner decision hard rule 7 asks for: its "Owner's words" authorise exactly what its Scope lists, no more. It lands as one `Owner-approved:` commit that cites the ticket and lists each changed rule or kind as was → now. This covers the Dec 6 chain (#1126 SQL function kind and the `sql` job op, #1111, #1115, #1129, #1128, #1130, #1133, #1139). Anything outside a ticket's Scope still needs its own line here.
 
 ## Dependencies and their docs
 
