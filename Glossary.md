@@ -22,15 +22,24 @@ The words used in CRAFT.
 | Correction | Fix an error in an older Version; its date is kept and the fix is recorded | `pencil` |
 | Restore… | Make an older Version the newest, as a new Version | `undo` |
 | Note | What changed in this Version | `pencil` |
+| Posted | The date someone posted this Version | `history` |
+| Starts | The date this scheduled Version becomes true | `clock` |
 | What changes | A summary of the edits this Post shares | `compare` |
 | private edit | An edit only you can see | `lock` |
 | Private edits | Edits only you can see | `lock` |
+| Private drafts | Review files prepared for this folder before you Post them | `lock` |
 | Current | The Version that is true now | `ok` |
 | Viewing | The Version open on screen | `history` |
 | Compare | See two saved Versions side by side | `compare` |
 | Compare with current | See the differences between this Version and the current file | `compare` |
 | Back to document | Close the comparison and return to the open file | `left` |
 | Back to draft | Close the comparison and return to your draft | `left` |
+| Review conflicts | See where the Draft and the shared Version changed the same part | `warn` |
+| Ask Sprout to settle | Suggest which parts to keep before you apply choices to the Draft | `agent` |
+| Settle conflicts | Choose what to keep when both sides changed a part | `warn` |
+| Apply to draft | Bring the shared Version and your choices into your private Draft | `ok` |
+| Keep mine | Keep this part from your Draft | `left` |
+| Take theirs | Use this part from the shared Version | `right` |
 | Copy link to this version | Copy a link that opens this Version | `link` |
 | Use in SQL | Insert this Version as a data source in SQL | `table` |
 | Use in notebook | Insert Python that reads this Version | `notebook` |

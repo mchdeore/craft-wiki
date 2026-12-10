@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `9b2a84bf`, computed by `agent/quickview.py` on 2026-12-10 07:19 UTC. No figure here is written by a model.
+Figures for `main` at `70c7b094`, computed by `agent/quickview.py` on 2026-12-10 16:23 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 2601 |
+| CSS | 0 | 2625 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 21462 |
-| JavaScript (JSX) | 0 | 25639 |
-| Python | 30635 | 156 |
-| SQL | 131 | 0 |
+| JavaScript | 0 | 22507 |
+| JavaScript (JSX) | 0 | 25940 |
+| Python | 32014 | 156 |
+| SQL | 133 | 0 |
 | Shell | 0 | 164 |
-| **All** | 30766 | 50050 |
+| **All** | 32147 | 51420 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 555
+- Back-end cases (`@case` in `app/tests`): 574
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `9b2a84bf`, computed by `agent/quickview.py` on 2026-12-10
 
 ## Last five merges
 
-- `9b2a84bf` 2026-12-10: Owner-approved: Compare saved Versions and preserve their source links (#1224)
-- `dbdf3755` 2026-12-10: Owner-approved: Save one fixed Version per object Post (#1180) (#1222)
-- `85853b7e` 2026-12-10: Bot: a build that stops early with money left is sent back for the next items (#1223)
-- `4701f403` 2026-12-10: Queue: a merge starts its ticket's next build at once (#1214)
-- `b7d252a9` 2026-12-09: Tickets: the front end runs anywhere and is never blocked, proven by one check (#1221)
+- `70c7b094` 2026-12-10: Owner-approved: Move Version actions to object forms and fix desktop clipping (#1180) (#1228)
+- `1ed25635` 2026-12-10: Object first is built first, and no old path stays beside a new one (#1229)
+- `9f3068b4` 2026-12-10: Match the Pick all checkbox exactly in the Spaces browser test (#1227)
+- `fb8faed8` 2026-12-10: Owner-approved: Keep automated Drafts private and saved Versions fixed (#1180) (#1226)
+- `e8593439` 2026-12-10: Owner-approved: Settle Draft conflicts and recover private Excel edits (#1180) (#1225)
 
 ## Last release
 
-`release-2026-12-10-8`
+`release-2026-12-10-13`
 
 ## The React port
 
@@ -43,23 +43,23 @@ Figures for `main` at `9b2a84bf`, computed by `agent/quickview.py` on 2026-12-10
 
 ## Agent spend this month
 
-C$1,528.93 (US$1,070.08)
+C$1,721.62 (US$1,204.94)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$1,528.93 | US$1,070.08 |, from the agent ledger.
+| 2026-12 | C$1,721.62 | US$1,204.94 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v4 · decisions 2026-12-10 · deps 8c98cf3 · pack b9a13d2`
+`context: ideals v4 · decisions 2026-12-10 · deps 8c98cf3 · pack 0deb00b`
 
 Owner ideals: v4 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
-- 2026-12-10 [Words]: the Versions words are Post, Draft, Get latest, Restore and True from. Never Push, Commit, Rollback, "valid from" or "effective" in the UI, tickets or docs; `web/src/ui/glossary.js` gets them as #1180 lands them.
-- 2026-12-10 [Process]: owner: "Prioritize for biggest user experience impact". Within a ticket, the items people see and do every day are built first, each whole from its store to its screen. Across tickets the Lanes order of #1205 stands: Versions (#1180) first, and the others wait for it.
 - 2026-12-10 [Architecture]: owner: "everything should be rewritten object fist at some point and tickets after it should have object first". #1218 moves every remaining call; every ticket written from now carries the acceptance item "Object first: every call this ticket adds or changes is a decorated method on its object's class, reached by a form POST…" (`roles/ticket-writer.md`).
 - 2026-12-10 [Process]: owner: C$500 (US$350) more from 04:30 UTC Dec 10, so `AGENT_CAP` is 1397. "Don't ask me any more questions", "Only message me when full budget is spent and dont stop working": the orchestrator session decides within these lines, fixes and admin-merges what stops the bot, and reports once, when the cap is reached and everything built has merged (RUNBOOK, "The orchestrator session").
 - 2026-12-10 [Process]: owner, on items only a person at a Windows work laptop could tick: "it should just make sure font end is very easy to run and never blocked and stuff like that". No ticket asks for a test on a particular computer or browser brand. The front end must run anywhere and never be blocked: every request stays on CRAFT's own address, nothing to install, no extension, permission prompt, service worker or WebSocket needed, every view fits at 1280x720 and 1536x864, and one command starts it all. One e2e check proves it (`runs-anywhere.spec.js`, #1180); tickets cite it. This replaces the "Owner checks" list of the line above.
+- 2026-12-10 [Process]: owner: "add a ticket to remove old paths and like completely switch over the object first and then we'll continue building so we don't work against ourselves". #1218 is built first and completely; no other ticket starts until it is done. This replaces the order in the two lines above that put Versions (#1180) first and #1218 last. A new way and an old way never stand side by side: the build that adds the new one deletes the old one. Nothing already saved is rewritten; older history is read by one module where it is loaded.
+- 2026-12-10 [Architecture]: editing Word and Excel is the one exception to "no WebSocket needed": that editor runs on CRAFT's own address and needs one. With WebSockets blocked the file still opens to read and download, and the page says why it cannot be edited.
 
 ## Dependencies and their docs
 
