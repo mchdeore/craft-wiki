@@ -28,7 +28,10 @@ The words used in CRAFT.
 | Private edits | Edits only you can see | `lock` |
 | Current | The newest Version | `ok` |
 | Viewing | The Version open on screen | `history` |
+| Compare | See two saved Versions side by side | `compare` |
 | Compare with current | See the differences between this Version and the current file | `compare` |
+| Back to document | Close the comparison and return to the open file | `left` |
+| Back to draft | Close the comparison and return to your draft | `left` |
 | Copy link to this version | Copy a link that opens this Version | `link` |
 | Use in SQL | Insert this Version as a data source in SQL | `table` |
 | Use in notebook | Insert Python that reads this Version | `notebook` |

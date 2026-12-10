@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `e6b5ace7`, computed by `agent/quickview.py` on 2026-12-10 01:32 UTC. No figure here is written by a model.
+Figures for `main` at `93edc62a`, computed by `agent/quickview.py` on 2026-12-10 04:55 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 2582 |
+| CSS | 0 | 2598 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 21068 |
-| JavaScript (JSX) | 0 | 25466 |
-| Python | 29242 | 156 |
+| JavaScript | 0 | 21198 |
+| JavaScript (JSX) | 0 | 25571 |
+| Python | 29331 | 156 |
 | SQL | 129 | 0 |
 | Shell | 0 | 164 |
-| **All** | 29371 | 49464 |
+| **All** | 29460 | 49715 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 536
+- Back-end cases (`@case` in `app/tests`): 539
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `e6b5ace7`, computed by `agent/quickview.py` on 2026-12-10
 
 ## Last five merges
 
-- `e6b5ace7` 2026-12-09: Seeded e2e follows the Links remake and the tab minimum (#1210)
-- `e68f8900` 2026-12-09: The queue runs by hand; critiques before the pull request, answered by the builder in its own session; a merge closes its ticket (#1208)
-- `94dfd43c` 2026-12-09: Bot workflow v2: one word of status, the approved-ticket queue, three critiques, no rebases, clean-up (#1207)
-- `af141f0e` 2026-12-07: Release: night into main (Dec 7) (#1201)
-- `3a5a96fc` 2026-12-06: Owner-approved: Make document Values queryable and editable (#1130) (#1174)
+- `93edc62a` 2026-12-09: Docs: the Dec 10 owner decisions, the orchestrator session, staging in a browser, ticket rules (#1220)
+- `75d8fe9d` 2026-12-09: Object first: the call decorator grows access, effects and tool, and is mandatory (#1219)
+- `87d087b0` 2026-12-09: Builder: the items a person feels most are built first, each whole (#1217)
+- `311e44ba` 2026-12-09: Object first: one decorator declares a method, one pipeline runs every call (#1216)
+- `864acb16` 2026-12-09: Object first: every feature rides off the JSON objects (#1215)
 
 ## Last release
 
-`release-2026-12-09-1`
+`release-2026-12-10-4`
 
 ## The React port
 
@@ -43,23 +43,23 @@ Figures for `main` at `e6b5ace7`, computed by `agent/quickview.py` on 2026-12-10
 
 ## Agent spend this month
 
-C$1,445.23 (US$1,011.50)
+C$1,460.48 (US$1,022.17)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$1,445.23 | US$1,011.50 |, from the agent ledger.
+| 2026-12 | C$1,460.48 | US$1,022.17 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v4 · decisions 2026-12-06 · deps 8c98cf3 · pack c13f31d`
+`context: ideals v4 · decisions 2026-12-10 · deps 8c98cf3 · pack b4b8f3d`
 
 Owner ideals: v4 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
-- 2026-12-06 [Data]: per-object PostgreSQL tables start now (owner, Dec 6), behind the `REAL_TABLES` flag, off by default and never on the live site before Dec 18. The plan's section 5 decisions take its recommendations (#508).
-- 2026-12-06 [Access]: owner request 14 (#1119): demo people and demo files are kept apart by the store. This decision authorises the access-rule changes #1119 scopes: a `test` account marker and `meta.demo` on top-level spaces (added to `app/design/envelope.json`), checked in `_can`, `_allow`, `found_by`, Postgres listing and search, the share picker, people lists and Inbox. Real people never see demo content; a demo person sees only demo content; the `admin` role (the owner on live) sees both, with a grey Demo state. Cross-boundary share, copy and move are refused. It lands as one `Owner-approved:` commit listing each rule as was → now (hard rule 7).
-- 2026-12-06 [UI]: `docs/design/` (#1122, #1149) is the design library and the source for goals, workflows W1 to W11, standards, view status and tracking; it supersedes `.github/agent/ui/` where they disagree, and that folder keeps only the Dec 4 remake's exact measurements and labels. A pull request that changes a view updates its `docs/design/views/` page.
-- 2026-12-06 [Access and design]: an open ticket labelled `owner-request` that scopes a change to `app/design/` or to the access rules (`_can`, `_allow`, `found_by`, `LEVELS`) is the owner decision hard rule 7 asks for: its "Owner's words" authorise exactly what its Scope lists, no more. It lands as one `Owner-approved:` commit that cites the ticket and lists each changed rule or kind as was → now. This covers the Dec 6 chain (#1126 SQL function kind and the `sql` job op, #1111, #1115, #1129, #1128, #1130, #1133, #1139). Anything outside a ticket's Scope still needs its own line here.
-- 2026-12-06 [Process]: owner, 14:19 Dec 6: "turn ci back on". `AGENT_SHIP_WAIT_CI` is on again: a ship merges only once checks.yml's full gate (every e2e shard) is green on its head. With it off (06:44 to 14:19) main's seeded e2e went from green to 53 failures (#1161, which goes first).
+- 2026-12-10 [Versions]: owner: "there should be dif views for excel and docx and jupyter too and it should ride off the object's content tree" and "make difs and gets ride off that so they stay light". Compare is one comparison over the content tree, by part id, for Word, Excel, notebooks and every other kind, with no code per kind; Get latest, refreshes, Compare and conflict checks send only the parts that changed (#1180).
+- 2026-12-10 [Words]: the Versions words are Post, Draft, Get latest, Restore and True from. Never Push, Commit, Rollback, "valid from" or "effective" in the UI, tickets or docs; `web/src/ui/glossary.js` gets them as #1180 lands them.
+- 2026-12-10 [Process]: owner: "Prioritize for biggest user experience impact". Within a ticket, the items people see and do every day are built first, each whole from its store to its screen. Across tickets the Lanes order of #1205 stands: Versions (#1180) first, and the others wait for it.
+- 2026-12-10 [Architecture]: owner: "everything should be rewritten object fist at some point and tickets after it should have object first". #1218 moves every remaining call; every ticket written from now carries the acceptance item "Object first: every call this ticket adds or changes is a decorated method on its object's class, reached by a form POST…" (`roles/ticket-writer.md`).
+- 2026-12-10 [Process]: owner: C$500 (US$350) more from 04:30 UTC Dec 10, so `AGENT_CAP` is 1397. "Don't ask me any more questions", "Only message me when full budget is spent and dont stop working": the orchestrator session decides within these lines, fixes and admin-merges what stops the bot, and reports once, when the cap is reached and everything built has merged (RUNBOOK, "The orchestrator session").
 
 ## Dependencies and their docs
 
