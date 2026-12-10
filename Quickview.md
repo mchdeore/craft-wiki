@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `43eb7d77`, computed by `agent/quickview.py` on 2026-12-06 15:30 UTC. No figure here is written by a model.
+Figures for `main` at `e6b5ace7`, computed by `agent/quickview.py` on 2026-12-10 01:32 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 2568 |
+| CSS | 0 | 2582 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 19905 |
-| JavaScript (JSX) | 0 | 24607 |
-| Python | 27129 | 156 |
+| JavaScript | 0 | 21068 |
+| JavaScript (JSX) | 0 | 25466 |
+| Python | 29242 | 156 |
 | SQL | 129 | 0 |
-| Shell | 0 | 150 |
-| **All** | 27258 | 47414 |
+| Shell | 0 | 164 |
+| **All** | 29371 | 49464 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 506
+- Back-end cases (`@case` in `app/tests`): 536
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `43eb7d77`, computed by `agent/quickview.py` on 2026-12-06
 
 ## Last five merges
 
-- `43eb7d77` 2026-12-06: Machine tests: match today's notebook machines so releases resume (#1178)
-- `0bafc1ef` 2026-12-06: Unify file browsing and search with one table (#1177)
-- `5afd5f8c` 2026-12-06: Owner-approved: Add private issue reports and bulk export for #1111 (#1172)
-- `5d8d1b40` 2026-12-06: Mobbin: a renewed sign-in reaches every runner without clean-up (#1176)
-- `2c709efe` 2026-12-06: Decision: the CI wait is back on (#1175)
+- `e6b5ace7` 2026-12-09: Seeded e2e follows the Links remake and the tab minimum (#1210)
+- `e68f8900` 2026-12-09: The queue runs by hand; critiques before the pull request, answered by the builder in its own session; a merge closes its ticket (#1208)
+- `94dfd43c` 2026-12-09: Bot workflow v2: one word of status, the approved-ticket queue, three critiques, no rebases, clean-up (#1207)
+- `af141f0e` 2026-12-07: Release: night into main (Dec 7) (#1201)
+- `3a5a96fc` 2026-12-06: Owner-approved: Make document Values queryable and editable (#1130) (#1174)
 
 ## Last release
 
-`release-2026-12-06-13`
+`release-2026-12-09-1`
 
 ## The React port
 
@@ -43,15 +43,15 @@ Figures for `main` at `43eb7d77`, computed by `agent/quickview.py` on 2026-12-06
 
 ## Agent spend this month
 
-C$1,343.80 (US$945.47)
+C$1,445.23 (US$1,011.50)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$1,343.80 | US$945.47 |, from the agent ledger.
+| 2026-12 | C$1,445.23 | US$1,011.50 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v4 · decisions 2026-12-06 · deps 8c98cf3 · pack 83aa1ad`
+`context: ideals v4 · decisions 2026-12-06 · deps 8c98cf3 · pack c13f31d`
 
 Owner ideals: v4 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 

@@ -16,15 +16,35 @@ The words used in CRAFT.
 | Version | A dated snapshot of what was true from its date | `history` |
 | New version… | A dated snapshot of what was true from its date | `history` |
 | True from | The date a Version starts being true | `clock` |
+| Today | Use today's date for this Version | `clock` |
+| Start of this month | Use the first day of this month for this Version | `clock` |
 | Correct this version… | Fix an error in an older Version; its date is kept and the fix is recorded | `pencil` |
 | Correction | Fix an error in an older Version; its date is kept and the fix is recorded | `pencil` |
 | Restore… | Make an older Version the newest, as a new Version | `undo` |
+| Save new version | Save these edits as a dated Version | `ok` |
+| Note | What changed in this Version | `pencil` |
+| What changes | A summary of the edits this Version saves | `compare` |
+| private edit | An edit only you can see | `lock` |
+| Private edits | Edits only you can see | `lock` |
+| Current | The newest Version | `ok` |
+| Viewing | The Version open on screen | `history` |
+| Compare with current | See the differences between this Version and the current file | `compare` |
+| Copy link to this version | Copy a link that opens this Version | `link` |
+| Use in SQL | Insert this Version as a data source in SQL | `table` |
+| Use in notebook | Insert Python that reads this Version | `notebook` |
+| Open | Read the Version at this pin | `external-link` |
+| Update to latest | Move the pin to the latest Version | `refresh` |
+| Unpin | Follow the current file | `pin` |
+| Undo this change | Add a change that reverses this edit | `undo` |
+| Redo this change | Reverse the Undo | `undo` |
+| Read only | You can read this file | `lock` |
 | History | Every Version and change of one object | `history` |
 | Link | A Version joined to another Version, with one of two meanings | `link` |
 | Computed from | A Version joined to another Version, with one of two meanings | `link` |
 | Informed by | A Version joined to another Version, with one of two meanings | `link` |
 | Used by | A Version joined to another Version, with one of two meanings | `link` |
 | Out of date | A Computed-from source has a newer Version | `clock-arrow` |
+| Needs a link | This Value has no linked file | `link-off` |
 | Graph | A space's picture of its objects and Links | `map` |
 | Show in Graph | A space's picture of its objects and Links | `map` |
 | Value | A named number or text kept in a document | `value` |
