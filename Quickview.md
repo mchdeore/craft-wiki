@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `93edc62a`, computed by `agent/quickview.py` on 2026-12-10 04:55 UTC. No figure here is written by a model.
+Figures for `main` at `9b2a84bf`, computed by `agent/quickview.py` on 2026-12-10 07:19 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 2598 |
+| CSS | 0 | 2601 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 21198 |
-| JavaScript (JSX) | 0 | 25571 |
-| Python | 29331 | 156 |
-| SQL | 129 | 0 |
+| JavaScript | 0 | 21462 |
+| JavaScript (JSX) | 0 | 25639 |
+| Python | 30635 | 156 |
+| SQL | 131 | 0 |
 | Shell | 0 | 164 |
-| **All** | 29460 | 49715 |
+| **All** | 30766 | 50050 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 539
+- Back-end cases (`@case` in `app/tests`): 555
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `93edc62a`, computed by `agent/quickview.py` on 2026-12-10
 
 ## Last five merges
 
-- `93edc62a` 2026-12-09: Docs: the Dec 10 owner decisions, the orchestrator session, staging in a browser, ticket rules (#1220)
-- `75d8fe9d` 2026-12-09: Object first: the call decorator grows access, effects and tool, and is mandatory (#1219)
-- `87d087b0` 2026-12-09: Builder: the items a person feels most are built first, each whole (#1217)
-- `311e44ba` 2026-12-09: Object first: one decorator declares a method, one pipeline runs every call (#1216)
-- `864acb16` 2026-12-09: Object first: every feature rides off the JSON objects (#1215)
+- `9b2a84bf` 2026-12-10: Owner-approved: Compare saved Versions and preserve their source links (#1224)
+- `dbdf3755` 2026-12-10: Owner-approved: Save one fixed Version per object Post (#1180) (#1222)
+- `85853b7e` 2026-12-10: Bot: a build that stops early with money left is sent back for the next items (#1223)
+- `4701f403` 2026-12-10: Queue: a merge starts its ticket's next build at once (#1214)
+- `b7d252a9` 2026-12-09: Tickets: the front end runs anywhere and is never blocked, proven by one check (#1221)
 
 ## Last release
 
-`release-2026-12-10-4`
+`release-2026-12-10-8`
 
 ## The React port
 
@@ -43,23 +43,23 @@ Figures for `main` at `93edc62a`, computed by `agent/quickview.py` on 2026-12-10
 
 ## Agent spend this month
 
-C$1,460.48 (US$1,022.17)
+C$1,528.93 (US$1,070.08)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$1,460.48 | US$1,022.17 |, from the agent ledger.
+| 2026-12 | C$1,528.93 | US$1,070.08 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v4 · decisions 2026-12-10 · deps 8c98cf3 · pack b4b8f3d`
+`context: ideals v4 · decisions 2026-12-10 · deps 8c98cf3 · pack b9a13d2`
 
 Owner ideals: v4 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
-- 2026-12-10 [Versions]: owner: "there should be dif views for excel and docx and jupyter too and it should ride off the object's content tree" and "make difs and gets ride off that so they stay light". Compare is one comparison over the content tree, by part id, for Word, Excel, notebooks and every other kind, with no code per kind; Get latest, refreshes, Compare and conflict checks send only the parts that changed (#1180).
 - 2026-12-10 [Words]: the Versions words are Post, Draft, Get latest, Restore and True from. Never Push, Commit, Rollback, "valid from" or "effective" in the UI, tickets or docs; `web/src/ui/glossary.js` gets them as #1180 lands them.
 - 2026-12-10 [Process]: owner: "Prioritize for biggest user experience impact". Within a ticket, the items people see and do every day are built first, each whole from its store to its screen. Across tickets the Lanes order of #1205 stands: Versions (#1180) first, and the others wait for it.
 - 2026-12-10 [Architecture]: owner: "everything should be rewritten object fist at some point and tickets after it should have object first". #1218 moves every remaining call; every ticket written from now carries the acceptance item "Object first: every call this ticket adds or changes is a decorated method on its object's class, reached by a form POST…" (`roles/ticket-writer.md`).
 - 2026-12-10 [Process]: owner: C$500 (US$350) more from 04:30 UTC Dec 10, so `AGENT_CAP` is 1397. "Don't ask me any more questions", "Only message me when full budget is spent and dont stop working": the orchestrator session decides within these lines, fixes and admin-merges what stops the bot, and reports once, when the cap is reached and everything built has merged (RUNBOOK, "The orchestrator session").
+- 2026-12-10 [Process]: owner, on items only a person at a Windows work laptop could tick: "it should just make sure font end is very easy to run and never blocked and stuff like that". No ticket asks for a test on a particular computer or browser brand. The front end must run anywhere and never be blocked: every request stays on CRAFT's own address, nothing to install, no extension, permission prompt, service worker or WebSocket needed, every view fits at 1280x720 and 1536x864, and one command starts it all. One e2e check proves it (`runs-anywhere.spec.js`, #1180); tickets cite it. This replaces the "Owner checks" list of the line above.
 
 ## Dependencies and their docs
 

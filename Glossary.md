@@ -14,19 +14,18 @@ The words used in CRAFT.
 | Move to the bin | Hidden from lists, never deleted | `bin` |
 | Take out of the bin | Put an item back in its space | `undo` |
 | Version | A dated snapshot of what was true from its date | `history` |
-| New version… | A dated snapshot of what was true from its date | `history` |
+| Post | Share your draft as a dated Version | `post` |
 | True from | The date a Version starts being true | `clock` |
 | Today | Use today's date for this Version | `clock` |
 | Start of this month | Use the first day of this month for this Version | `clock` |
 | Correct this version… | Fix an error in an older Version; its date is kept and the fix is recorded | `pencil` |
 | Correction | Fix an error in an older Version; its date is kept and the fix is recorded | `pencil` |
 | Restore… | Make an older Version the newest, as a new Version | `undo` |
-| Save new version | Save these edits as a dated Version | `ok` |
 | Note | What changed in this Version | `pencil` |
-| What changes | A summary of the edits this Version saves | `compare` |
+| What changes | A summary of the edits this Post shares | `compare` |
 | private edit | An edit only you can see | `lock` |
 | Private edits | Edits only you can see | `lock` |
-| Current | The newest Version | `ok` |
+| Current | The Version that is true now | `ok` |
 | Viewing | The Version open on screen | `history` |
 | Compare | See two saved Versions side by side | `compare` |
 | Compare with current | See the differences between this Version and the current file | `compare` |
