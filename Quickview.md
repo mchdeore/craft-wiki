@@ -1,6 +1,6 @@
 # Quickview
 
-Figures for `main` at `70c7b094`, computed by `agent/quickview.py` on 2026-12-10 16:23 UTC. No figure here is written by a model.
+Figures for `main` at `23bda589`, computed by `agent/quickview.py` on 2026-12-11 01:15 UTC. No figure here is written by a model.
 
 ## Lines of code
 
@@ -8,16 +8,16 @@ Figures for `main` at `70c7b094`, computed by `agent/quickview.py` on 2026-12-10
 |---|---|---|
 | CSS | 0 | 2625 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 22507 |
-| JavaScript (JSX) | 0 | 25940 |
-| Python | 32014 | 156 |
+| JavaScript | 0 | 22997 |
+| JavaScript (JSX) | 0 | 26097 |
+| Python | 34221 | 156 |
 | SQL | 133 | 0 |
 | Shell | 0 | 164 |
-| **All** | 32147 | 51420 |
+| **All** | 34354 | 52067 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 574
+- Back-end cases (`@case` in `app/tests`): 598
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `70c7b094`, computed by `agent/quickview.py` on 2026-12-10
 
 ## Last five merges
 
-- `70c7b094` 2026-12-10: Owner-approved: Move Version actions to object forms and fix desktop clipping (#1180) (#1228)
-- `1ed25635` 2026-12-10: Object first is built first, and no old path stays beside a new one (#1229)
-- `9f3068b4` 2026-12-10: Match the Pick all checkbox exactly in the Spaces browser test (#1227)
-- `fb8faed8` 2026-12-10: Owner-approved: Keep automated Drafts private and saved Versions fixed (#1180) (#1226)
-- `e8593439` 2026-12-10: Owner-approved: Settle Draft conflicts and recover private Excel edits (#1180) (#1225)
+- `23bda589` 2026-12-10: Read changed parts from saved patches (#1234)
+- `20796e78` 2026-12-10: Owner-approved: Move CRAFT calls to declared object forms (#1218) (#1233)
+- `763901ba` 2026-12-10: Build a ticket in its own order of work, one item finished before the next (#1232)
+- `b3ad4183` 2026-12-10: Owner-approved: Move Restore, History and Office Drafts to object forms (#1218) (#1231)
+- `a15e8fc7` 2026-12-10: Owner-approved: Move Post, History, and file reads to object forms (#1218) (#1230)
 
 ## Last release
 
-`release-2026-12-10-13`
+`release-2026-12-11-1`
 
 ## The React port
 
@@ -43,15 +43,15 @@ Figures for `main` at `70c7b094`, computed by `agent/quickview.py` on 2026-12-10
 
 ## Agent spend this month
 
-C$1,721.62 (US$1,204.94)
+C$1,962.61 (US$1,365.01)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$1,721.62 | US$1,204.94 |, from the agent ledger.
+| 2026-12 | C$1,962.61 | US$1,365.01 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v4 · decisions 2026-12-10 · deps 8c98cf3 · pack 0deb00b`
+`context: ideals v4 · decisions 2026-12-10 · deps 8c98cf3 · pack bbb1e44`
 
 Owner ideals: v4 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
