@@ -11,7 +11,7 @@ Decided by the owner on Dec 12 and 13 for the Dec 18 demo. Each topic page says 
 | What | Now | Planned | Tracking |
 |---|---|---|---|
 | Values reached by name through one address | code reads values by name at a Version; links open a file | one address that is both the link and the code path; autocomplete with readings; Copy reference | #1202 |
-| A new upload re-reads quoted values | a new Version carries the old reading forward | same, changed (Accept or Keep) or broken, never silent | #TBD-reread |
+| A new upload re-reads quoted values | a new Version carries the old reading forward | same, changed (Accept or Keep) or broken, never silent | #1243 |
 | A value card from a link | a link opens the file at its Version | a card with the reading, unit, Version and owner | #1242 |
 | Graph lines and tags | lines can cross cards; tags in the demo build only | lines face their target, never cross a card, labels never cover; tags on every card | #1137 |
 | SQL tables labelled as a type | shown as "Table" | "SQL table · rows×columns" everywhere | #1137 |

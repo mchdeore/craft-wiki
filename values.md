@@ -29,7 +29,7 @@ A value is one number or word with its unit, such as an engine's tested performa
 |---|---|---|
 | Values list on every file, Copy reference, paste into notebooks and documents | Being built for Dec 18 | #1202 |
 | Autocomplete with readings; every pick pinned | Being built for Dec 18 | #1202 |
-| A new upload re-reads each quoted value: same, changed (Accept or Keep) or broken | Being built for Dec 18 | #TBD-reread |
+| A new upload re-reads each quoted value: same, changed (Accept or Keep) or broken | Being built for Dec 18 | #1243 |
 | Amber only on a changed reading; the record of what a run read | Being built for Dec 18 | #1115 |
 | Link in a Word or Excel file that opens the file at its Version | Being built for Dec 18 | #1242 |
 | A value card that opens from a link | Next | #1242 |
