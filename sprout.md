@@ -69,6 +69,8 @@ A skill is a checklist for Sprout: what it does, its instructions, its steps in 
 - A skill gives Sprout no more than you may do. It still reads as you, and only proposes changes. In a message that uses a skill, it proposes no change to who may read or own something.
 - Those who read the conversation but not the skill are named before you send. They read Sprout's answer, but not the skill.
 
+Planned changes to skills are on [Sprout: skills that do the tedious steps, you approve](sprout-skills.md).
+
 ## Limits
 
 | Limit | Value |

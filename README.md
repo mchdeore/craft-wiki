@@ -20,6 +20,14 @@ You use it in a browser. Someone who looks after CRAFT makes your account; there
 
 To see it first, watch [the videos](videos.md).
 
+## The Dec 18 demo
+
+- [App gallery](gallery.md): stills from the demo in story order, each labelled Built, Demo lane or Next.
+- [Values: one address for every number](values.md)
+- [Graph: see, change and track your work](graph.md)
+- [Sprout: skills that do the tedious steps, you approve](sprout-skills.md)
+- [What was decided on Dec 12 and 13](decisions.md#demo-v4), and what is still open.
+
 ## Getting started
 
 See [getting started](getting-started.md) for how to sign in, find your way around, and make your first document, table or notebook.
@@ -61,4 +69,4 @@ CRAFT is not open source. Its code may not be run or used without its owner's wr
 
 ## On GitHub
 
-Every pull request is reviewed by the agent bot: it critiques, labels `agent-approved` or `needs-owner`, and starts automatic fixes. The merge gate on fntophub merges `agent-approved` pull requests once every check passes. The owner runs `/agent fix`, `/agent ship`, `/agent tix`, `/agent veto`, `/agent ideals`, `/agent triage` and `/agent cancel`. The bot never deploys. The wiki is rewritten after every fifth merge. See [agent bot](agent-bot.md) for the full command reference.
+Every pull request is reviewed by the agent bot: it critiques, labels `agent-approved` or `needs-owner`, and starts automatic fixes. The merge gate merges `agent-approved` pull requests once every check passes. The owner runs `/agent fix`, `/agent ship`, `/agent tix`, `/agent veto`, `/agent ideals`, `/agent triage` and `/agent cancel`. The bot never deploys. The wiki is rewritten after every fifth merge. See [agent bot](agent-bot.md) for the full command reference.
