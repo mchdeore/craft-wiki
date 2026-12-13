@@ -20,7 +20,8 @@ Decided on Dec 12 and 13, so the Dec 18 demo and the work after it follow one pl
 - **Graph.** Tags on cards without a click; lines that face their target, never cross a card, and never hide behind labels. The Graph is a full second way to work. See [Graph](graph.md).
 - **SQL tables** carry their own type label, like every other kind.
 - **Values.** One address and one route that are both the link and the code path; references pinned to a Version, so documents never change on their own; autocomplete; copy as a reference or as a number with its source. See [values](values.md).
-- **Sprout** is a convenience. Every edit it makes is a previewed Draft a person accepts. See [Sprout skills](sprout-skills.md).
+- **Sprout** is a convenience. Every edit it makes is a previewed Draft a person accepts. In the demo, Sprout turns an engineer's maths into code he checks, and runs a vendor check for the planner that asks him when unsure and ends in tracked changes he reviews. See [Sprout skills](sprout-skills.md).
+- **Seal** (Dec 12). A seal pins one Version as a stage's record; new work goes on as the next Version. Only the owner of that Version unseals, with a reason.
 - **Video.** The action fills the frame; captions name the benefit, never cover the action, and never call a staged feature shipped. Every view is kept as a still for the [app gallery](gallery.md).
 - **Accountability and working together are the point.** Everything is pinned, logged and reversible.
 
@@ -32,9 +33,9 @@ Each has a default that holds until the owner decides.
 |---|---|
 | How Seal and Approve fit: fold Seal into Approve as "Approve and lock as baseline", rename it Baseline, or keep both | Keep both: Approve is one person's sign-off; Seal records what a review saw |
 | One chip for both: "v2 · Approved by Grace · Sealed for PDR" | Yes |
-| Who may unseal: only the sealer or an approver, with a reason | Today's demo rule, until decided |
+| Who may unseal: only the sealer or an approver, with a reason | The Dec 12 rule: only the owner of that Version, with a reason |
 | When Seal is offered | Only after a Version is posted and approved |
-| A sealed file: frozen whole, or only the sealed Version, with new work as a new Draft | Only the Version, if decided by Dec 14 |
+| Whether the Version-only seal is built for Dec 18 | Only if the Seal choices above settle by Dec 14 |
 | Polish and re-record all three scenes by Dec 17, or the most visible fixes only | Most visible fixes first, on fixed dates |
 | Which cut is sent: with captions, or action only | Both from one timeline; send the captioned cut |
 | What a new reference pins to | The Version picked, normally the newest posted |

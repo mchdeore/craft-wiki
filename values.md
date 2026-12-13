@@ -22,7 +22,6 @@ A value is one number or word with its unit, such as an engine's tested performa
 | Autocomplete | Type a file's name and see its Versions, then its values with their readings and units, before you use them |
 | Two ways to copy | Copy reference (the default) keeps the link. Copy number gives "343 [HotFire v7]", the number with its source |
 | SQL tables say what they are | "SQL table · 48,000×6", like every other kind |
-| Every run remembers what it read | "Why 224.3?" lists each input with its Version and owner |
 
 ## Status
 

@@ -17,7 +17,6 @@ The Graph draws a space's files as cards and the links between them as lines. It
 | Lines face their target | A line leaves the side of a card that faces the other card, and data flows left to right |
 | Never through a card | Lines go around cards, notes and folder headers, and sit under the cards |
 | Labels never cover anything | One label per line, on a solid pill near its target, pushed clear of cards and other labels |
-| Follow the chain | Select a card and everything upstream and downstream lights; the rest fades |
 | A full workspace | Filter by status (including Out of date), owner or kind; rename, move with Reverse, link, and post from a card |
 
 ## Status
