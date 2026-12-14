@@ -18,11 +18,7 @@
             "end": null
           }
         ],
-        "poster_at": 0.95,
-        "still": {
-          "scene": "s1",
-          "beat": "T1"
-        }
+        "poster_at": 0.95
       }
     },
     {
@@ -58,11 +54,7 @@
             "end": 7.0
           }
         ],
-        "poster_at": 0.45,
-        "still": {
-          "scene": "s1",
-          "beat": "T3"
-        }
+        "poster_at": 0.45
       }
     },
     {
@@ -71,22 +63,39 @@
       "title": "Follow any number back to its source",
       "pitch": "Pick a budget figure and trace it, step by step, back to the test that produced it, with every owner named.",
       "status": "Demo",
-      "clip": null,
+      "clip": "clips/trace-upstream.mp4",
       "poster": "clips/trace-upstream.jpg",
       "docs": "graph.md#what-works-now",
-      "source": "polished still s3 R2.upstream; clip pending",
+      "source": "polished beat clips: R2.upstream 1.0-6.5 s at 1.25x, R2.upstream 12.0-17.0 s at 1.5x, R2.owners 8.0-12.0 s at 1.5x, R2.owners 19.0-25.5 s at 1.5x",
       "cut": {
         "beats": [
           {
             "beat": "R2.upstream",
-            "start": null,
-            "end": null
+            "start": 1.0,
+            "end": 6.5,
+            "speed": 1.25
+          },
+          {
+            "beat": "R2.upstream",
+            "start": 12.0,
+            "end": 17.0,
+            "speed": 1.5
+          },
+          {
+            "beat": "R2.owners",
+            "start": 8.0,
+            "end": 12.0,
+            "speed": 1.5
+          },
+          {
+            "beat": "R2.owners",
+            "start": 19.0,
+            "end": 25.5,
+            "speed": 1.5
           }
         ],
-        "still": {
-          "scene": "s3",
-          "beat": "R2.upstream"
-        }
+        "poster_at": 0.97,
+        "max_s": 15
       }
     },
     {
@@ -95,27 +104,24 @@
       "title": "Step back in time",
       "pitch": "See the whole program exactly as it stood on an earlier date, and compare it with today.",
       "status": "Demo",
-      "clip": null,
+      "clip": "clips/as-of.mp4",
       "poster": "clips/as-of.jpg",
       "docs": "graph.md#status",
-      "source": "polished still s3 R3; clip pending",
+      "source": "polished beat clips: R3 1.0-6.4 s, R3.compare 0.0-4.0 s",
       "cut": {
         "beats": [
           {
             "beat": "R3",
-            "start": null,
-            "end": null
+            "start": 1.0,
+            "end": 6.4
           },
           {
             "beat": "R3.compare",
-            "start": null,
-            "end": null
+            "start": 0.0,
+            "end": 4.0
           }
         ],
-        "still": {
-          "scene": "s3",
-          "beat": "R3"
-        }
+        "poster_at": 0.5
       }
     },
     {
@@ -127,26 +133,16 @@
       "clip": "clips/reverse.mp4",
       "poster": "clips/reverse.jpg",
       "docs": "graph.md#what-was-decided",
-      "source": "older demo v4 cut: 437.6-442.6 s",
+      "source": "polished beat clips: O4.move 5.0-11.3 s",
       "cut": {
         "beats": [
           {
             "beat": "O4.move",
-            "start": null,
+            "start": 5.0,
             "end": null
           }
         ],
-        "v4": [
-          [
-            437.6,
-            442.6
-          ]
-        ],
-        "still": {
-          "scene": "s2",
-          "beat": "O4.move"
-        },
-        "poster_at": 0.3
+        "poster_at": 0.85
       }
     },
     {
@@ -158,25 +154,22 @@
       "clip": "clips/run-all.mp4",
       "poster": "clips/run-all.jpg",
       "docs": "notebooks.md#running",
-      "source": "polished beat clips: T4 0.0-5.9 s, T4.figure 0.0-7.0 s",
+      "source": "polished beat clips: T4 0.3-5.9 s at 1.5x, T4.figure 0.0-9.8 s",
       "cut": {
         "beats": [
           {
             "beat": "T4",
-            "start": null,
-            "end": null
+            "start": 0.3,
+            "end": null,
+            "speed": 1.5
           },
           {
             "beat": "T4.figure",
-            "start": 0,
-            "end": 7.0
+            "start": 0.0,
+            "end": 9.8
           }
         ],
-        "poster_at": 0.75,
-        "still": {
-          "scene": "s1",
-          "beat": "T4.figure"
-        }
+        "poster_at": 0.6
       }
     },
     {
@@ -188,20 +181,26 @@
       "clip": "clips/safe-upload.mp4",
       "poster": "clips/safe-upload.jpg",
       "docs": "documents.md#what-can-be-uploaded",
-      "source": "polished beat clips: T2 0.0-5.9 s",
+      "source": "polished beat clips: T2 0.0-2.6 s, T2 3.4-4.9 s, T2.ask 0.0-1.1 s",
       "cut": {
         "beats": [
           {
             "beat": "T2",
-            "start": null,
-            "end": null
+            "start": 0.0,
+            "end": 2.6
+          },
+          {
+            "beat": "T2",
+            "start": 3.4,
+            "end": 4.9
+          },
+          {
+            "beat": "T2.ask",
+            "start": 0.0,
+            "end": 1.1
           }
         ],
-        "poster_at": 1.2,
-        "still": {
-          "scene": "s1",
-          "beat": "T2.reading"
-        }
+        "poster_at": 0.95
       }
     },
     {
@@ -213,21 +212,35 @@
       "clip": "clips/inputs-by-name.mp4",
       "poster": "clips/inputs-by-name.jpg",
       "docs": "notebooks.md#inputs",
-      "source": "polished beat clips: T3.inputs 0.0-33.1 s at 2.5x",
+      "source": "polished beat clips: T3.inputs 0.0-2.3 s at 2.4x, T3.inputs 2.8-11.8 s at 2.4x, T3.inputs 12.3-21.0 s at 2.4x, T3.inputs 25.3-33.1 s at 2.4x",
       "cut": {
         "beats": [
           {
             "beat": "T3.inputs",
-            "start": 0,
+            "start": 0.0,
+            "end": 2.3,
+            "speed": 2.4
+          },
+          {
+            "beat": "T3.inputs",
+            "start": 2.75,
+            "end": 11.8,
+            "speed": 2.4
+          },
+          {
+            "beat": "T3.inputs",
+            "start": 12.3,
+            "end": 21.0,
+            "speed": 2.4
+          },
+          {
+            "beat": "T3.inputs",
+            "start": 25.3,
             "end": null,
-            "speed": 2.5
+            "speed": 2.4
           }
         ],
-        "poster_at": 0.98,
-        "still": {
-          "scene": "s1",
-          "beat": "T3.inputs"
-        }
+        "poster_at": 0.98
       }
     },
     {
@@ -253,11 +266,7 @@
             "end": null
           }
         ],
-        "poster_at": 0.78,
-        "still": {
-          "scene": "s1",
-          "beat": "T3.autocomplete"
-        }
+        "poster_at": 0.78
       }
     },
     {
@@ -269,36 +278,58 @@
       "clip": "clips/out-of-date.mp4",
       "poster": "clips/out-of-date.jpg",
       "docs": "values.md#what-was-decided",
-      "source": "older demo v4 cut: 140.3-152.5 s",
+      "source": "polished beat clips: T6.stale 0.0-7.0 s, T6.update 0.5-5.8 s, T6.update 7.2-9.4 s",
       "cut": {
         "beats": [
           {
-            "beat": "T6",
-            "start": null,
-            "end": null
-          },
-          {
             "beat": "T6.stale",
-            "start": null,
-            "end": null
+            "start": 0.0,
+            "end": 7.0
           },
           {
             "beat": "T6.update",
-            "start": null,
+            "start": 0.5,
+            "end": 5.8
+          },
+          {
+            "beat": "T6.update",
+            "start": 7.2,
             "end": null
           }
         ],
-        "v4": [
-          [
-            140.3,
-            152.5
-          ]
+        "poster_at": 0.4
+      }
+    },
+    {
+      "id": "figure-source",
+      "group": "Know where every number came from",
+      "title": "Insert evidence, not screenshots",
+      "pitch": "Insert a chart straight from the analysis, see exactly what it was computed from, and update it in Draft when a newer test lands.",
+      "status": "Next",
+      "clip": "clips/figure-source.mp4",
+      "poster": "clips/figure-source.jpg",
+      "docs": "sprout-skills.md#what-was-decided",
+      "source": "polished beat clips: T5.insert 1.4-8.3 s, T5.source 1.5-4.5 s, T6.memo 3.2-8.8 s (sped up 1.03x to fit 15 s)",
+      "cut": {
+        "beats": [
+          {
+            "beat": "T5.insert",
+            "start": 1.4,
+            "end": 8.3
+          },
+          {
+            "beat": "T5.source",
+            "start": 1.5,
+            "end": 4.5
+          },
+          {
+            "beat": "T6.memo",
+            "start": 3.2,
+            "end": null
+          }
         ],
         "poster_at": 0.55,
-        "still": {
-          "scene": "s1",
-          "beat": "T6.stale"
-        }
+        "max_s": 15
       }
     },
     {
@@ -310,25 +341,26 @@
       "clip": "clips/ask-cited.mp4",
       "poster": "clips/ask-cited.jpg",
       "docs": "sprout.md#citations",
-      "source": "polished beat clips: T2.ask 6.0-9.7 s, T2.reply 0.0-5.4 s",
+      "source": "polished beat clips: T2.ask 6.0-8.4 s, T2.ask 9.0-9.7 s, T2.reply 0.0-3.0 s",
       "cut": {
         "beats": [
           {
             "beat": "T2.ask",
             "start": 6.0,
+            "end": 8.4
+          },
+          {
+            "beat": "T2.ask",
+            "start": 9.0,
             "end": null
           },
           {
             "beat": "T2.reply",
-            "start": null,
-            "end": null
+            "start": 0.0,
+            "end": 3.0
           }
         ],
-        "poster_at": 0.9,
-        "still": {
-          "scene": "s1",
-          "beat": "T2.reply"
-        }
+        "poster_at": 0.95
       }
     },
     {
@@ -340,7 +372,7 @@
       "clip": "clips/math-to-code.mp4",
       "poster": "clips/math-to-code.jpg",
       "docs": "sprout-skills.md#what-was-decided",
-      "source": "polished beat clips: T3.ask 14.5-18.3 s, T3.preview 0.0-5.4 s, T3.accept 0.0-5.4 s",
+      "source": "polished beat clips: T3.ask 14.5-18.3 s, T3.preview 0.0-5.4 s, T3.accept 0.0-2.4 s",
       "cut": {
         "beats": [
           {
@@ -355,15 +387,11 @@
           },
           {
             "beat": "T3.accept",
-            "start": null,
-            "end": null
+            "start": 0.0,
+            "end": 2.4
           }
         ],
-        "poster_at": 0.55,
-        "still": {
-          "scene": "s1",
-          "beat": "T3.preview"
-        }
+        "poster_at": 0.55
       }
     },
     {
@@ -372,32 +400,73 @@
       "title": "Your team's checklist, run as a skill",
       "pitch": "Write a checklist down once and Sprout runs it for you, asking before it acts and showing the source for every step.",
       "status": "Next",
-      "clip": null,
+      "clip": "clips/skills.mp4",
       "poster": "clips/skills.jpg",
       "docs": "sprout-skills.md#in-the-demo",
-      "source": "polished still s2 O4.checklist; clip pending",
+      "source": "polished beat clips: O4.skill 2.8-6.9 s, O4.questions 0.5-5.0 s, O4.checklist 2.8-5.9 s, O4.human 1.0-4.0 s",
       "cut": {
         "beats": [
           {
             "beat": "O4.skill",
-            "start": null,
-            "end": null
+            "start": 2.8,
+            "end": 6.9
           },
           {
             "beat": "O4.questions",
-            "start": null,
-            "end": null
+            "start": 0.5,
+            "end": 5.0
           },
           {
             "beat": "O4.checklist",
-            "start": null,
+            "start": 2.8,
+            "end": 5.9
+          },
+          {
+            "beat": "O4.human",
+            "start": 1.0,
+            "end": 4.0
+          }
+        ],
+        "poster_at": 0.75,
+        "max_s": 15
+      }
+    },
+    {
+      "id": "skill-review",
+      "group": "Sprout does the tedious part",
+      "title": "Keep, fix or reject every line",
+      "pitch": "Sprout's draft arrives as tracked changes you accept, edit or reject one by one, and the Post records who drafted it and who reviewed it.",
+      "status": "Next",
+      "clip": "clips/skill-review.mp4",
+      "poster": "clips/skill-review.jpg",
+      "docs": "sprout-skills.md#what-was-decided",
+      "source": "polished beat clips: O4.draft 0.0-2.4 s, O4.review 3.0-12.0 s at 1.3x, O4.post 4.0-5.0 s, O4.post 8.0-14.5 s (sped up 1.12x to fit 15 s)",
+      "cut": {
+        "beats": [
+          {
+            "beat": "O4.draft",
+            "start": 0.0,
+            "end": 2.4
+          },
+          {
+            "beat": "O4.review",
+            "start": 3.0,
+            "end": 12.0,
+            "speed": 1.3
+          },
+          {
+            "beat": "O4.post",
+            "start": 4.0,
+            "end": 5.0
+          },
+          {
+            "beat": "O4.post",
+            "start": 8.0,
             "end": null
           }
         ],
-        "still": {
-          "scene": "s2",
-          "beat": "O4.checklist"
-        }
+        "poster_at": 0.6,
+        "max_s": 15
       }
     },
     {
@@ -409,7 +478,7 @@
       "clip": "clips/check-and-post.mp4",
       "poster": "clips/check-and-post.jpg",
       "docs": "spaces.md#versions-and-restore",
-      "source": "polished beat clips: T2.units 0.0-5.4 s, T2.post 0.0-6.6 s",
+      "source": "polished beat clips: T2.units 0.0-5.4 s, T2.post 0.6-6.6 s",
       "cut": {
         "beats": [
           {
@@ -419,46 +488,38 @@
           },
           {
             "beat": "T2.post",
-            "start": null,
+            "start": 0.6,
             "end": null
           }
         ],
-        "poster_at": 0.97,
-        "still": {
-          "scene": "s1",
-          "beat": "T2.post"
-        }
+        "poster_at": 0.97
       }
     },
     {
       "id": "office-in-place",
       "group": "Work together without losing track",
       "title": "Word and Excel files, right in CRAFT",
-      "pitch": "Open and edit Word and Excel files in place, and they stay ordinary files the whole time.",
+      "pitch": "Open and edit Word and Excel files in place, formulas and charts included, and they stay ordinary files the whole time.",
       "status": "Built",
       "clip": "clips/office-in-place.mp4",
       "poster": "clips/office-in-place.jpg",
       "docs": "documents.md#the-craft-editor",
-      "source": "older demo v4 cut: 200.7-213.7 s",
+      "source": "polished beat clips: T5.word 0.0-4.5 s, O3.margin 1.5-13.5 s at 2x",
       "cut": {
         "beats": [
           {
             "beat": "T5.word",
-            "start": null,
-            "end": null
+            "start": 0.0,
+            "end": 4.5
+          },
+          {
+            "beat": "O3.margin",
+            "start": 1.5,
+            "end": 13.5,
+            "speed": 2
           }
         ],
-        "v4": [
-          [
-            200.7,
-            213.7
-          ]
-        ],
-        "poster_at": 0.15,
-        "still": {
-          "scene": "s1",
-          "beat": "T5.word"
-        }
+        "poster_at": 0.7
       }
     },
     {
@@ -470,30 +531,21 @@
       "clip": "clips/insert-from-craft.mp4",
       "poster": "clips/insert-from-craft.jpg",
       "docs": "gallery.md#omar-the-planner",
-      "source": "older demo v4 cut: 323.4-325.9 s, 327.6-331.9 s",
+      "source": "polished beat clips: O2 3.0-8.3 s, O2.status 0.0-6.3 s",
       "cut": {
         "beats": [
           {
             "beat": "O2",
-            "start": null,
-            "end": null
+            "start": 3.0,
+            "end": 8.3
+          },
+          {
+            "beat": "O2.status",
+            "start": 0.0,
+            "end": 6.3
           }
         ],
-        "v4": [
-          [
-            323.4,
-            325.9
-          ],
-          [
-            327.6,
-            331.9
-          ]
-        ],
-        "poster_at": 0.75,
-        "still": {
-          "scene": "s2",
-          "beat": "O2.status"
-        }
+        "poster_at": 0.9
       }
     },
     {
@@ -505,26 +557,42 @@
       "clip": "clips/notes-mentions.mp4",
       "poster": "clips/notes-mentions.jpg",
       "docs": "graph.md#status",
-      "source": "older demo v4 cut: 442.2-456.0 s",
+      "source": "polished beat clips: T8.note 0.6-9.7 s",
       "cut": {
         "beats": [
           {
-            "beat": "O4.note",
-            "start": null,
+            "beat": "T8.note",
+            "start": 0.6,
             "end": null
           }
         ],
-        "v4": [
-          [
-            442.2,
-            456.0
-          ]
+        "poster_at": 0.97
+      }
+    },
+    {
+      "id": "comment-tracked",
+      "group": "Work together without losing track",
+      "title": "Comment, don't rewrite",
+      "pitch": "Reviewers ask for a change as a comment on the approval, and the author's answer lands in the document as a tracked change.",
+      "status": "Demo",
+      "clip": "clips/comment-tracked.mp4",
+      "poster": "clips/comment-tracked.jpg",
+      "docs": "gallery.md#dana-and-robert-cost-and-approval",
+      "source": "polished beat clips: R4 0.5-6.1 s, R4.tracked 0.5-3.5 s",
+      "cut": {
+        "beats": [
+          {
+            "beat": "R4",
+            "start": 0.5,
+            "end": 6.1
+          },
+          {
+            "beat": "R4.tracked",
+            "start": 0.5,
+            "end": 3.5
+          }
         ],
-        "poster_at": 0.97,
-        "still": {
-          "scene": "s2",
-          "beat": "O4.note"
-        }
+        "poster_at": 0.6
       }
     },
     {
@@ -535,45 +603,53 @@
       "status": "Demo",
       "clip": "clips/sign-off-seal.mp4",
       "poster": "clips/sign-off-seal.jpg",
-      "docs": "gallery.md#tomas-the-engineer",
-      "source": "older demo v4 cut: 260.5-263.4 s, 284.5-290.5 s, 301.7-306.3 s",
+      "docs": "gallery.md#dana-and-robert-cost-and-approval",
+      "source": "polished beat clips: R5 0.5-4.0 s, R5.seal 0.6-6.4 s, R5.sealed 1.0-5.0 s",
       "cut": {
         "beats": [
           {
-            "beat": "T9.approve",
-            "start": null,
+            "beat": "R5",
+            "start": 0.5,
+            "end": 4.0
+          },
+          {
+            "beat": "R5.seal",
+            "start": 0.6,
             "end": null
           },
           {
-            "beat": "T9.seal",
-            "start": null,
-            "end": null
+            "beat": "R5.sealed",
+            "start": 1.0,
+            "end": 5.0
+          }
+        ],
+        "poster_at": 0.97
+      }
+    },
+    {
+      "id": "decision-record",
+      "group": "Work together without losing track",
+      "title": "Every decision, on the record",
+      "pitch": "Open History to see who asked, approved, sealed and changed what, newest first. Recorded actions can't be edited or removed.",
+      "status": "Demo",
+      "clip": "clips/decision-record.mp4",
+      "poster": "clips/decision-record.jpg",
+      "docs": "decisions.md#demo-v4",
+      "source": "polished beat clips: R5.activity 2.6-3.2 s, R5.activity 3.6-8.4 s",
+      "cut": {
+        "beats": [
+          {
+            "beat": "R5.activity",
+            "start": 2.6,
+            "end": 3.2
           },
           {
-            "beat": "T9.activity",
-            "start": null,
+            "beat": "R5.activity",
+            "start": 3.6,
             "end": null
           }
         ],
-        "v4": [
-          [
-            260.5,
-            263.4
-          ],
-          [
-            284.5,
-            290.5
-          ],
-          [
-            301.7,
-            306.3
-          ]
-        ],
-        "poster_at": 7.9,
-        "still": {
-          "scene": "s3",
-          "beat": "R5.sealed"
-        }
+        "poster_at": 0.8
       }
     }
   ]
