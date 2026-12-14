@@ -153,7 +153,7 @@ def pill(status):
     return '<span class="pill pill-%s" title="%s">%s</span>' % (cls, esc(STATUS.get(status, STATUS["Next"])[2]), label)
 
 
-def media(f, lead=False):
+def media(f):
     clip = f.get("clip")
     poster = f.get("poster")
     title = f.get("title", "")
@@ -174,34 +174,29 @@ def media(f, lead=False):
     return '<div class="media media-empty"><span>%s</span></div>' % label
 
 
-def feature_card(f, lead=False):
+def feature_row(f, flip=False):
+    """One feature as a full-width row: the clip large on one side, the text on the other."""
     fid = esc(f.get("id") or slug(f.get("title", "")))
-    cls = "feat feat-lead" if lead else "feat"
     return (
-        '<article class="%s" id="f-%s">%s'
-        '<div class="feat-body">%s<h3>%s</h3><p>%s</p>'
+        '<article class="row%s" id="f-%s">%s'
+        '<div class="row-text">%s<h3>%s</h3><p>%s</p>'
         '<a class="more" href="%s">Read more <span aria-hidden="true">&rarr;</span></a></div></article>'
-        % (cls, fid, media(f, lead), pill(f.get("status")), esc(f.get("title")), esc(f.get("pitch")), esc(docs_href(f.get("docs"))))
+        % (" row-flip" if flip else "", fid, media(f), pill(f.get("status")), esc(f.get("title")),
+           esc(f.get("pitch")), esc(docs_href(f.get("docs"))))
     )
 
 
 def group_section(i, name, tagline, members):
     gid = "g-" + slug(name)
-    counts = {}
-    for f in members:
-        counts[f.get("status")] = counts.get(f.get("status"), 0) + 1
-    lead, rest = members[0], members[1:]
     alt = " alt" if i % 2 else ""
-    parts = [
+    return "".join([
         '<section class="group%s" id="%s"><div class="wrap">' % (alt, gid),
         '<div class="group-head"><p class="eyebrow">Part %d</p><h2>%s</h2>%s</div>'
         % (i + 1, esc(name), '<p class="lede">%s</p>' % esc(tagline) if tagline else ""),
-        feature_card(lead, lead=True),
-    ]
-    if rest:
-        parts.append('<div class="grid">%s</div>' % "".join(feature_card(f) for f in rest))
-    parts.append("</div></section>")
-    return "".join(parts)
+        # Rows alternate the clip's side: left, right, left...
+        '<div class="rows">%s</div>' % "".join(feature_row(f, flip=bool(j % 2)) for j, f in enumerate(members)),
+        "</div></section>",
+    ])
 
 
 def demo_block(data):
@@ -258,9 +253,7 @@ layout: null
 <meta name="description" content="CRAFT is one shared library for engineering, planning and finance teams, where every file is versioned and every result is linked to the inputs it came from.">
 <meta property="og:title" content="CRAFT: every number knows where it came from">
 <meta property="og:image" content="https://mchdeore.github.io/craft-wiki/assets/film-poster.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>

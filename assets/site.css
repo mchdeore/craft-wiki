@@ -1,5 +1,15 @@
 /* CRAFT landing page. Palette taken from the app: white canvas, cool greys,
    one blue accent (the app's primary button), navy for the dark band. */
+/* Hanken Grotesk (SIL Open Font License 1.1, see fonts/OFL.txt), self-hosted:
+   one variable file, Latin subset, every weight from 100 to 900. */
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/hanken-grotesk-latin-wght.woff2") format("woff2");
+}
+
 :root {
   --ink: #0f1728;
   --ink-2: #2a3345;
@@ -199,42 +209,54 @@ p { margin: 0; }
 .pill-next::before { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
 
 /* Feature groups */
-.group { padding: 88px 0 96px; background: var(--soft); }
+.group { padding: 112px 0 128px; background: var(--soft); }
 .group.alt { background: #fff; }
 .group + .group { border-top: 1px solid var(--line); }
-.group-head { max-width: 800px; margin-bottom: 44px; }
+.group-head { max-width: 800px; margin-bottom: 72px; }
 .group-head h2 { font-size: clamp(30px, 3.6vw, 46px); }
 .group-head .lede { margin-top: 14px; }
 
-.feat { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
-.group.alt .feat { background: #fff; }
-.media { position: relative; aspect-ratio: 16 / 10; background: var(--canvas); border-bottom: 1px solid var(--line); overflow: hidden; }
+/* Each feature is a full-width row: the clip large on one side (about 65 % of
+   the 1200 px content width, so the app's text in it stays readable), the text
+   on the other, vertically centred. Rows alternate sides: left, right, left... */
+.rows { display: flex; flex-direction: column; gap: 112px; }
+.row {
+  display: grid;
+  --text-col: clamp(280px, 30%, 360px);
+  grid-template-columns: minmax(0, 1fr) var(--text-col);
+  grid-template-areas: "media text";
+  align-items: center;
+  column-gap: 60px;
+}
+.row-flip { grid-template-columns: var(--text-col) minmax(0, 1fr); grid-template-areas: "text media"; }
+.row .media { grid-area: media; }
+.row-text { grid-area: text; display: flex; flex-direction: column; align-items: flex-start; }
+.row h3 { margin-top: 18px; font-size: clamp(24px, 2.3vw, 31px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+.row p { margin-top: 14px; color: var(--muted); font-size: 18px; line-height: 1.6; }
+.more { margin-top: 22px; font-weight: 600; font-size: 16px; }
+.more span { display: inline-block; transition: transform .15s; }
+.more:hover span { transform: translateX(3px); }
+
+/* The clip frame: rounded, hairline edge, soft shadow. Clips are 1280x800. */
+.media {
+  position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+  background: var(--canvas);
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 40, .08),
+    0 2px 4px rgba(15, 23, 40, .04),
+    0 28px 56px -24px rgba(15, 30, 70, .28);
+  isolation: isolate;
+}
 .media video, .media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 .media .poster { position: absolute; inset: 0; z-index: 1; transition: opacity .25s; }
 .media.started .poster { opacity: 0; pointer-events: none; }
 .media .still {
-  position: absolute; left: 14px; bottom: 14px; padding: 5px 10px; border-radius: 999px;
-  background: rgba(15, 23, 40, .72); color: #fff; font-size: 12.5px; font-weight: 600; letter-spacing: .01em;
+  position: absolute; left: 14px; bottom: 14px; z-index: 2; padding: 6px 12px; border-radius: 999px;
+  background: rgba(15, 23, 40, .74); color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .01em;
 }
 .media-empty { display: grid; place-items: center; background: repeating-linear-gradient(135deg, #f1f3f7 0 12px, #eceff4 12px 24px); }
 .media-empty span { font-weight: 600; color: #8a93a6; font-size: 15px; }
-.feat-body { padding: 22px 24px 24px; display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
-.feat h3 { margin-top: 14px; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; }
-.feat p { margin-top: 8px; color: var(--muted); font-size: 16px; flex: 1; }
-.more { margin-top: 16px; font-weight: 600; font-size: 15px; }
-.more span { display: inline-block; transition: transform .15s; }
-.more:hover span { transform: translateX(3px); }
-
-.feat-lead { display: grid; grid-template-columns: 1.55fr 1fr; align-items: stretch; margin-bottom: 24px; }
-.feat-lead .media { border-bottom: 0; border-right: 1px solid var(--line); }
-.feat-lead .feat-body { padding: 40px 40px; justify-content: center; }
-.feat-lead h3 { font-size: clamp(24px, 2.4vw, 32px); font-weight: 800; letter-spacing: -0.03em; }
-.feat-lead p { font-size: 18px; flex: 0; margin-top: 14px; }
-.feat-lead .more { margin-top: 24px; }
-.group.alt .feat-lead { grid-template-columns: 1fr 1.55fr; }
-.group.alt .feat-lead .media { order: 2; border-right: 0; border-left: 1px solid var(--line); }
-
-.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 
 /* Play affordance (shown when autoplay is off: reduced motion, or a paused clip) */
 .clip-play {
@@ -270,9 +292,12 @@ p { margin: 0; }
 @media (max-width: 980px) {
   .how-list { grid-template-columns: repeat(2, 1fr); }
   .how-list li::after { display: none; }
-  .feat-lead, .group.alt .feat-lead { grid-template-columns: 1fr; }
-  .feat-lead .media, .group.alt .feat-lead .media { order: 0; border: 0; border-bottom: 1px solid var(--line); }
-  .feat-lead .feat-body { padding: 26px; }
+}
+/* Below about 900 px, stack each row: clip on top, text under it. */
+@media (max-width: 900px) {
+  .rows { gap: 72px; }
+  .row, .row-flip { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "text"; row-gap: 28px; }
+  .row-text { max-width: 640px; }
 }
 @media (max-width: 720px) {
   body { font-size: 16px; }
@@ -283,7 +308,7 @@ p { margin: 0; }
   .hero h1 br { display: none; }
   .film-play { padding: 6px 16px 6px 6px; font-size: 15px; gap: 10px; }
   .film-play .tri { width: 36px; height: 36px; }
-  .grid, .how-list { grid-template-columns: 1fr; }
+  .how-list { grid-template-columns: 1fr; }
   .group, .how, .features-intro, .closing { padding-top: 64px; padding-bottom: 64px; }
   .footer nav { margin-left: 0; }
 }
