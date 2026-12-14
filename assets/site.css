@@ -51,8 +51,9 @@ a:hover { color: var(--accent-ink); }
 h1, h2, h3 { margin: 0; letter-spacing: -0.025em; line-height: 1.1; text-wrap: balance; }
 p { margin: 0; }
 
-.wrap { width: min(1200px, 100% - 48px); margin: 0 auto; }
-.wrap.wide { width: min(1240px, 100% - 48px); }
+/* 1320 px content width: wide enough that a feature clip beside its text
+   still shows the app's own text at a readable size. */
+.wrap { width: min(1320px, 100% - 80px); margin: 0 auto; }
 .wrap.narrow { width: min(820px, 100% - 48px); }
 
 .skip { position: absolute; left: -9999px; }
@@ -145,6 +146,13 @@ p { margin: 0; }
 .film-play .lbl { white-space: nowrap; }
 .film-play em { font-style: normal; color: var(--muted); font-weight: 500; margin-left: 6px; }
 .film.started .film-play { display: none; }
+/* On desktop the play button sits beside the poster's title card (which spans
+   about 4-42 % across and 7-44 % down), so it stays above the fold on a
+   1280x800 or 1366x768 screen instead of at the film's centre. */
+@media (min-width: 1200px) {
+  .film-play { left: calc(42% + 32px); top: 25.5%; transform: translateY(-50%); }
+  .film-play:hover { transform: translateY(-50%) scale(1.04); }
+}
 .film-note { margin: 18px auto 0; max-width: 760px; font-size: 14.5px; color: var(--muted); text-align: center; }
 .film-note strong { color: var(--ink-2); font-weight: 600; }
 
@@ -158,7 +166,7 @@ p { margin: 0; }
 .section-head { max-width: 760px; }
 .eyebrow { font-size: 13.5px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .12em; }
 .section-head h2, .group-head h2, .demo h2 { margin-top: 12px; font-size: clamp(30px, 3.6vw, 46px); font-weight: 800; }
-.lede { margin-top: 18px; font-size: 18.5px; color: var(--muted); }
+.lede { margin-top: 18px; font-size: 18.5px; color: var(--muted); text-wrap: pretty; }
 
 /* Product demo (only rendered when the manifest has one) */
 .demo { padding: 96px 0 24px; text-align: center; }
@@ -216,17 +224,18 @@ p { margin: 0; }
 .group-head h2 { font-size: clamp(30px, 3.6vw, 46px); }
 .group-head .lede { margin-top: 14px; }
 
-/* Each feature is a full-width row: the clip large on one side (about 65 % of
-   the 1200 px content width, so the app's text in it stays readable), the text
-   on the other, vertically centred. Rows alternate sides: left, right, left... */
+/* Each feature is a full-width row: the clip large on one side (924 of the
+   1320 px content width, about 72 % of the clip's own 1280 px, so the app's
+   text in it stays readable), the text on the other, vertically centred.
+   Rows alternate sides: left, right, left... */
 .rows { display: flex; flex-direction: column; gap: 112px; }
 .row {
   display: grid;
-  --text-col: clamp(280px, 30%, 360px);
+  --text-col: clamp(280px, 26%, 340px);
   grid-template-columns: minmax(0, 1fr) var(--text-col);
   grid-template-areas: "media text";
   align-items: center;
-  column-gap: 60px;
+  column-gap: 56px;
 }
 .row-flip { grid-template-columns: var(--text-col) minmax(0, 1fr); grid-template-areas: "text media"; }
 .row .media { grid-area: media; }
@@ -293,14 +302,16 @@ p { margin: 0; }
   .how-list { grid-template-columns: repeat(2, 1fr); }
   .how-list li::after { display: none; }
 }
-/* Below about 900 px, stack each row: clip on top, text under it. */
-@media (max-width: 900px) {
+/* Below 1080 px a clip beside its text would shrink under 670 px and its text
+   would stop being readable, so stack each row: clip on top, text under it. */
+@media (max-width: 1080px) {
   .rows { gap: 72px; }
   .row, .row-flip { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "text"; row-gap: 28px; }
   .row-text { max-width: 640px; }
 }
 @media (max-width: 720px) {
   body { font-size: 16px; }
+  .wrap { width: calc(100% - 40px); }
   .links { display: none; }
   .topbar-in { justify-content: space-between; }
   .hero { padding-top: 64px; }
