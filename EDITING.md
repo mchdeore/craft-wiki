@@ -27,7 +27,7 @@ Set once, in the repository's **Settings**, **Pages**: **Source** says **Deploy 
 ## Home page and naming
 
 - The home page is `index.html`, made from `_data/features.json` by `tools/build_site.py`. Change the manifest and run the script; do not edit `index.html` by hand.
-- `README.md` is the contents page of the official documentation. Its first heading stays `# CRAFT official documentation`.
+- `README.md` is the contents page of the official documentation. It keeps its three-line front matter block (`title: Official documentation` between two `---` lines) and its first heading stays `# CRAFT official documentation`. Without the front matter, the site generator skips a README once `index.html` exists, and every "official documentation" link on the site breaks.
 - Call these pages "the official documentation", not "the wiki". The repository name `craft-wiki` and its addresses stay as they are.
 - Every page gets the top bar and the footer from `_layouts/default.html` and `_includes/`. The footer names the owner, Marc Etienne Chedore (mchdeore), who holds the copyright under [LICENSE](https://github.com/mchdeore/craft-wiki/blob/main/LICENSE).
 

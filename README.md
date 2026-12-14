@@ -1,3 +1,6 @@
+---
+title: Official documentation
+---
 # CRAFT official documentation
 
 CRAFT is a place for a small group to keep what it knows and work on it together: documents, tables, notebooks, files and conversations, each an object in one library. Every change is a version, and the library itself decides who may see what.
