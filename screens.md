@@ -26,3 +26,5 @@ Every save is a version. Opening one says what changed in it and offers to compa
 Share starts by asking what to share. Only what you own can be shared; the rest is greyed. Who has it already is listed in the dock.
 
 ![Choosing what to share](images/screens/share.jpg)
+
+Stills from the Dec 18 demo are in the [app gallery](gallery.md).
