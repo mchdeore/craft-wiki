@@ -11,9 +11,12 @@
     var v = box.querySelector("video");
     var b = box.querySelector(".film-play");
     if (!v || !b) return;
-    v.addEventListener("play", function () { box.classList.add("started"); });
+    // One play affordance: hide the native controls until the film starts.
+    v.removeAttribute("controls");
+    function started() { box.classList.add("started"); v.setAttribute("controls", ""); }
+    v.addEventListener("play", started);
     b.addEventListener("click", function () {
-      box.classList.add("started");
+      started();
       var p = v.play();
       if (p && p.catch) p.catch(function () {});
     });
@@ -41,6 +44,8 @@
   }
 
   clips.forEach(function (v) {
+    // Reveal the video under its poster image once it has a frame to show.
+    v.addEventListener("playing", function () { v.parentNode.classList.add("started"); });
     var btn = v.parentNode.querySelector(".clip-play");
     if (btn) btn.addEventListener("click", function () { v.paused ? play(v) : pause(v); });
   });

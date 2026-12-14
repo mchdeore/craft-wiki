@@ -39,7 +39,7 @@ YEAR = "2026"
 STATUS = {
     "Built": ("built", "Built", "Works in CRAFT today."),
     "Demo": ("demo", "Demo", "Staged for the demo; being built."),
-    "Next": ("next", "Next", "On the roadmap; not built yet."),
+    "Next": ("next", "Next", "Prototype shown in the demo; not in the product yet."),
 }
 
 # Taglines used when the manifest gives none for a group.
@@ -160,12 +160,16 @@ def media(f, lead=False):
     has_poster = exists(poster)
     if clip and exists(clip):
         return (
-            '<div class="media"><video class="clip" muted loop playsinline preload="none"%s data-src="%s" aria-label="%s"></video>'
-            '<button class="clip-play" type="button" aria-label="Play %s"><span></span></button></div>'
-            % (' poster="%s"' % esc(poster) if has_poster else "", esc(clip), esc(title), esc(title))
+            # The poster is a lazy <img> over the video, not a poster attribute, so the
+            # browser only fetches posters near the screen; it hides once the clip plays.
+            '<div class="media"><video class="clip" muted loop playsinline preload="none" data-src="%s" aria-label="%s"></video>'
+            '%s<button class="clip-play" type="button" aria-label="Play %s"><span></span></button></div>'
+            % (esc(clip), esc(title),
+               '<img class="poster" src="%s" alt="" loading="lazy" decoding="async">' % esc(poster) if has_poster else "",
+               esc(title))
         )
     if has_poster:
-        return '<div class="media"><img src="%s" alt="%s" loading="lazy"></div>' % (esc(poster), esc(title))
+        return '<div class="media"><img src="%s" alt="%s" loading="lazy" decoding="async"><span class="still">Still image; clip coming</span></div>' % (esc(poster), esc(title))
     label = "Coming next" if f.get("status") == "Next" else "Clip coming soon"
     return '<div class="media media-empty"><span>%s</span></div>' % label
 
@@ -253,7 +257,7 @@ layout: null
 <title>CRAFT: every number knows where it came from</title>
 <meta name="description" content="CRAFT is one shared library for engineering, planning and finance teams, where every file is versioned and every result is linked to the inputs it came from.">
 <meta property="og:title" content="CRAFT: every number knows where it came from">
-<meta property="og:image" content="poster.jpg">
+<meta property="og:image" content="https://mchdeore.github.io/craft-wiki/assets/film-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
@@ -274,8 +278,8 @@ layout: null
 <main id="main">
 <section class="hero" id="top"><div class="wrap">
   <p class="kicker">For engineering, planning and finance teams</p>
-  <h1>Every number knows<br>where it came from.</h1>
-  <p class="sub">CRAFT is one shared library for the files your program runs on. Every change is a Version, every result links back to its inputs, and when a source moves, everyone downstream finds out.</p>
+  <h1>Every number knows <br>where it came from.</h1>
+  <p class="sub">CRAFT is one shared library for your program's files. Every change is a Version, every result links back to its inputs, and when a source moves, everyone downstream knows.</p>
   <div class="cta-row">
     <a class="btn" href="#features">See the features</a>
     <a class="btn btn-ghost" href="__DOCS__">Read the official documentation</a>
@@ -285,7 +289,7 @@ layout: null
 <div class="wrap wide" id="watch">
   <div class="film has-play">
     <button class="film-play" type="button" aria-label="Play Torvek's Big Day"><span class="tri" aria-hidden="true"></span><span class="lbl">Watch the film <em>5 min</em></span></button>
-    <video controls playsinline preload="none" poster="poster.jpg" aria-label="Torvek's Big Day">
+    <video controls playsinline preload="none" poster="assets/film-poster.jpg" aria-label="Torvek's Big Day">
       <source src="torveks-big-day-2k.mp4" type="video/mp4">
       <a href="torveks-big-day-2k.mp4">Torvek's Big Day, as a file</a>
     </video>
@@ -307,7 +311,7 @@ __DEMO_SECTION__
 
 <section class="features-intro" id="features"><div class="wrap">
   <div class="section-head"><p class="eyebrow">Features</p><h2>From a hot-fire test to a board decision, in one place.</h2>
-  <p class="lede">Every clip below is recorded in CRAFT, following one fictional program from an engineer's first result to the director's sign-off. Assistant replies in the clips are scripted, and each feature says honestly where it stands: __COUNTS__.</p></div>
+  <p class="lede">Every clip below is a screen recording of CRAFT's demo build, following one fictional program from an engineer's first result to the director's sign-off. Assistant replies in the clips are scripted, and each feature says where it really stands: __COUNTS__.</p></div>
   <ul class="legend">__LEGEND__</ul>
   <nav class="group-nav" aria-label="Feature groups">__NAV_GROUPS__</nav>
 </div></section>
@@ -326,7 +330,7 @@ __SECTIONS__
 
 <footer class="footer"><div class="wrap footer-in">
   <div class="brand small"><span class="mark" aria-hidden="true"></span>CRAFT</div>
-  <p class="legal">&copy; __YEAR__ __OWNER__. All rights reserved.</p>
+  <p class="legal">Copyright &copy; __YEAR__ __OWNER__. All rights reserved.</p>
   <nav aria-label="Footer"><a href="__DOCS__">Official documentation</a><a href="__REPO__">GitHub</a><a href="__LICENSE__">License</a></nav>
 </div></footer>
 <script src="assets/site.js" defer></script>

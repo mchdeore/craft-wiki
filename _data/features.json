@@ -150,6 +150,36 @@
       }
     },
     {
+      "id": "run-all",
+      "group": "Know where every number came from",
+      "title": "One click runs it all",
+      "pitch": "Run the whole analysis on a managed machine with your own access, and read the answer straight off the chart.",
+      "status": "Built",
+      "clip": "clips/run-all.mp4",
+      "poster": "clips/run-all.jpg",
+      "docs": "notebooks.md#running",
+      "source": "polished beat clips: T4 0.0-5.9 s, T4.figure 0.0-7.0 s",
+      "cut": {
+        "beats": [
+          {
+            "beat": "T4",
+            "start": null,
+            "end": null
+          },
+          {
+            "beat": "T4.figure",
+            "start": 0,
+            "end": 7.0
+          }
+        ],
+        "poster_at": 0.75,
+        "still": {
+          "scene": "s1",
+          "beat": "T4.figure"
+        }
+      }
+    },
+    {
       "id": "safe-upload",
       "group": "Know where every number came from",
       "title": "Drop in data, opened safely",
@@ -227,36 +257,6 @@
         "still": {
           "scene": "s1",
           "beat": "T3.autocomplete"
-        }
-      }
-    },
-    {
-      "id": "run-all",
-      "group": "Know where every number came from",
-      "title": "One click runs it all",
-      "pitch": "Run the whole analysis on a managed machine with your own access, and read the answer straight off the chart.",
-      "status": "Built",
-      "clip": "clips/run-all.mp4",
-      "poster": "clips/run-all.jpg",
-      "docs": "notebooks.md#running",
-      "source": "polished beat clips: T4 0.0-5.9 s, T4.figure 0.0-7.0 s",
-      "cut": {
-        "beats": [
-          {
-            "beat": "T4",
-            "start": null,
-            "end": null
-          },
-          {
-            "beat": "T4.figure",
-            "start": 0,
-            "end": 7.0
-          }
-        ],
-        "poster_at": 0.75,
-        "still": {
-          "scene": "s1",
-          "beat": "T4.figure"
         }
       }
     },
