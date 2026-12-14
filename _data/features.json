@@ -1,0 +1,580 @@
+{
+  "features": [
+    {
+      "id": "graph-map",
+      "group": "See your whole program",
+      "title": "Every file wears its status",
+      "pitch": "Open the map and see every file's status, Version and owner at a glance, without a single click.",
+      "status": "Demo",
+      "clip": "clips/graph-map.mp4",
+      "poster": "clips/graph-map.jpg",
+      "docs": "graph.md#what-was-decided",
+      "source": "polished beat clips: T1 3.0-10.8 s",
+      "cut": {
+        "beats": [
+          {
+            "beat": "T1",
+            "start": 3.0,
+            "end": null
+          }
+        ],
+        "poster_at": 0.95,
+        "still": {
+          "scene": "s1",
+          "beat": "T1"
+        }
+      }
+    },
+    {
+      "id": "request-to-work",
+      "group": "See your whole program",
+      "title": "The request becomes the work",
+      "pitch": "A request waits as a placeholder right where the work belongs, and turns into your notebook in one click.",
+      "status": "Demo",
+      "clip": "clips/request-to-work.mp4",
+      "poster": "clips/request-to-work.jpg",
+      "docs": "gallery.md#tomas-the-engineer",
+      "source": "polished beat clips: T1.placeholder 1.0-5.0 s, T3 0.0-5.4 s, T3.math 4.3-5.2 s, T3.math 5.6-7.0 s",
+      "cut": {
+        "beats": [
+          {
+            "beat": "T1.placeholder",
+            "start": 1.0,
+            "end": 5.0
+          },
+          {
+            "beat": "T3",
+            "start": null,
+            "end": null
+          },
+          {
+            "beat": "T3.math",
+            "start": 4.3,
+            "end": 5.25
+          },
+          {
+            "beat": "T3.math",
+            "start": 5.6,
+            "end": 7.0
+          }
+        ],
+        "poster_at": 0.45,
+        "still": {
+          "scene": "s1",
+          "beat": "T3"
+        }
+      }
+    },
+    {
+      "id": "trace-upstream",
+      "group": "See your whole program",
+      "title": "Follow any number back to its source",
+      "pitch": "Pick a budget figure and trace it, step by step, back to the test that produced it, with every owner named.",
+      "status": "Demo",
+      "clip": null,
+      "poster": "clips/trace-upstream.jpg",
+      "docs": "graph.md#what-works-now",
+      "source": "polished still s3 R2.upstream; clip pending",
+      "cut": {
+        "beats": [
+          {
+            "beat": "R2.upstream",
+            "start": null,
+            "end": null
+          }
+        ],
+        "still": {
+          "scene": "s3",
+          "beat": "R2.upstream"
+        }
+      }
+    },
+    {
+      "id": "as-of",
+      "group": "See your whole program",
+      "title": "Step back in time",
+      "pitch": "See the whole program exactly as it stood on an earlier date, and compare it with today.",
+      "status": "Demo",
+      "clip": null,
+      "poster": "clips/as-of.jpg",
+      "docs": "graph.md#status",
+      "source": "polished still s3 R3; clip pending",
+      "cut": {
+        "beats": [
+          {
+            "beat": "R3",
+            "start": null,
+            "end": null
+          },
+          {
+            "beat": "R3.compare",
+            "start": null,
+            "end": null
+          }
+        ],
+        "still": {
+          "scene": "s3",
+          "beat": "R3"
+        }
+      }
+    },
+    {
+      "id": "reverse",
+      "group": "See your whole program",
+      "title": "Mistakes undo in one click",
+      "pitch": "Drop a file in the wrong folder and put it back with one click, with every link intact.",
+      "status": "Demo",
+      "clip": "clips/reverse.mp4",
+      "poster": "clips/reverse.jpg",
+      "docs": "graph.md#what-was-decided",
+      "source": "older demo v4 cut: 437.6-442.6 s",
+      "cut": {
+        "beats": [
+          {
+            "beat": "O4.move",
+            "start": null,
+            "end": null
+          }
+        ],
+        "v4": [
+          [
+            437.6,
+            442.6
+          ]
+        ],
+        "still": {
+          "scene": "s2",
+          "beat": "O4.move"
+        },
+        "poster_at": 0.3
+      }
+    },
+    {
+      "id": "safe-upload",
+      "group": "Know where every number came from",
+      "title": "Drop in data, opened safely",
+      "pitch": "Drag a spreadsheet in and CRAFT opens it in a sealed-off machine with no network, so a bad file can't touch anything.",
+      "status": "Built",
+      "clip": "clips/safe-upload.mp4",
+      "poster": "clips/safe-upload.jpg",
+      "docs": "documents.md#what-can-be-uploaded",
+      "source": "polished beat clips: T2 0.0-5.9 s",
+      "cut": {
+        "beats": [
+          {
+            "beat": "T2",
+            "start": null,
+            "end": null
+          }
+        ],
+        "poster_at": 1.2,
+        "still": {
+          "scene": "s1",
+          "beat": "T2.reading"
+        }
+      }
+    },
+    {
+      "id": "inputs-by-name",
+      "group": "Know where every number came from",
+      "title": "Use other teams' numbers by name",
+      "pitch": "Pull in another team's numbers by name, each one showing who owns it and which Version you used.",
+      "status": "Built",
+      "clip": "clips/inputs-by-name.mp4",
+      "poster": "clips/inputs-by-name.jpg",
+      "docs": "notebooks.md#inputs",
+      "source": "polished beat clips: T3.inputs 0.0-33.1 s at 2.5x",
+      "cut": {
+        "beats": [
+          {
+            "beat": "T3.inputs",
+            "start": 0,
+            "end": null,
+            "speed": 2.5
+          }
+        ],
+        "poster_at": 0.98,
+        "still": {
+          "scene": "s1",
+          "beat": "T3.inputs"
+        }
+      }
+    },
+    {
+      "id": "autocomplete",
+      "group": "Know where every number came from",
+      "title": "See a number before you use it",
+      "pitch": "Start typing and CRAFT shows each value with its reading, Version and owner before it goes into your code.",
+      "status": "Demo",
+      "clip": "clips/autocomplete.mp4",
+      "poster": "clips/autocomplete.jpg",
+      "docs": "values.md#what-was-decided",
+      "source": "polished beat clips: T3.autocomplete 0.5-6.0 s, T3.autocomplete 14.0-19.5 s",
+      "cut": {
+        "beats": [
+          {
+            "beat": "T3.autocomplete",
+            "start": 0.5,
+            "end": 6.0
+          },
+          {
+            "beat": "T3.autocomplete",
+            "start": 14.0,
+            "end": null
+          }
+        ],
+        "poster_at": 0.78,
+        "still": {
+          "scene": "s1",
+          "beat": "T3.autocomplete"
+        }
+      }
+    },
+    {
+      "id": "run-all",
+      "group": "Know where every number came from",
+      "title": "One click runs it all",
+      "pitch": "Run the whole analysis on a managed machine with your own access, and read the answer straight off the chart.",
+      "status": "Built",
+      "clip": "clips/run-all.mp4",
+      "poster": "clips/run-all.jpg",
+      "docs": "notebooks.md#running",
+      "source": "polished beat clips: T4 0.0-5.9 s, T4.figure 0.0-7.0 s",
+      "cut": {
+        "beats": [
+          {
+            "beat": "T4",
+            "start": null,
+            "end": null
+          },
+          {
+            "beat": "T4.figure",
+            "start": 0,
+            "end": 7.0
+          }
+        ],
+        "poster_at": 0.75,
+        "still": {
+          "scene": "s1",
+          "beat": "T4.figure"
+        }
+      }
+    },
+    {
+      "id": "out-of-date",
+      "group": "Know where every number came from",
+      "title": "See what's out of date",
+      "pitch": "When a new test result lands, every file that used the old one turns amber, and one click brings it up to date.",
+      "status": "Demo",
+      "clip": "clips/out-of-date.mp4",
+      "poster": "clips/out-of-date.jpg",
+      "docs": "values.md#what-was-decided",
+      "source": "older demo v4 cut: 140.3-152.5 s",
+      "cut": {
+        "beats": [
+          {
+            "beat": "T6",
+            "start": null,
+            "end": null
+          },
+          {
+            "beat": "T6.stale",
+            "start": null,
+            "end": null
+          },
+          {
+            "beat": "T6.update",
+            "start": null,
+            "end": null
+          }
+        ],
+        "v4": [
+          [
+            140.3,
+            152.5
+          ]
+        ],
+        "poster_at": 0.55,
+        "still": {
+          "scene": "s1",
+          "beat": "T6.stale"
+        }
+      }
+    },
+    {
+      "id": "ask-cited",
+      "group": "Sprout does the tedious part",
+      "title": "Ask in plain words, check every source",
+      "pitch": "Ask Sprout for what you need in plain words, and check every claim against the exact cells behind it.",
+      "status": "Demo",
+      "clip": "clips/ask-cited.mp4",
+      "poster": "clips/ask-cited.jpg",
+      "docs": "sprout.md#citations",
+      "source": "polished beat clips: T2.ask 6.0-9.7 s, T2.reply 0.0-5.4 s",
+      "cut": {
+        "beats": [
+          {
+            "beat": "T2.ask",
+            "start": 6.0,
+            "end": null
+          },
+          {
+            "beat": "T2.reply",
+            "start": null,
+            "end": null
+          }
+        ],
+        "poster_at": 0.9,
+        "still": {
+          "scene": "s1",
+          "beat": "T2.reply"
+        }
+      }
+    },
+    {
+      "id": "math-to-code",
+      "group": "Sprout does the tedious part",
+      "title": "Turn the math into code",
+      "pitch": "Write the physics as equations and Sprout drafts the code, each line tied to the term it computes, waiting for you to accept.",
+      "status": "Next",
+      "clip": "clips/math-to-code.mp4",
+      "poster": "clips/math-to-code.jpg",
+      "docs": "sprout-skills.md#what-was-decided",
+      "source": "polished beat clips: T3.ask 14.5-18.3 s, T3.preview 0.0-5.4 s, T3.accept 0.0-5.4 s",
+      "cut": {
+        "beats": [
+          {
+            "beat": "T3.ask",
+            "start": 14.5,
+            "end": null
+          },
+          {
+            "beat": "T3.preview",
+            "start": null,
+            "end": null
+          },
+          {
+            "beat": "T3.accept",
+            "start": null,
+            "end": null
+          }
+        ],
+        "poster_at": 0.55,
+        "still": {
+          "scene": "s1",
+          "beat": "T3.preview"
+        }
+      }
+    },
+    {
+      "id": "skills",
+      "group": "Sprout does the tedious part",
+      "title": "Your team's checklist, run as a skill",
+      "pitch": "Write a checklist down once and Sprout runs it for you, asking before it acts and showing the source for every step.",
+      "status": "Next",
+      "clip": null,
+      "poster": "clips/skills.jpg",
+      "docs": "sprout-skills.md#in-the-demo",
+      "source": "polished still s2 O4.checklist; clip pending",
+      "cut": {
+        "beats": [
+          {
+            "beat": "O4.skill",
+            "start": null,
+            "end": null
+          },
+          {
+            "beat": "O4.questions",
+            "start": null,
+            "end": null
+          },
+          {
+            "beat": "O4.checklist",
+            "start": null,
+            "end": null
+          }
+        ],
+        "still": {
+          "scene": "s2",
+          "beat": "O4.checklist"
+        }
+      }
+    },
+    {
+      "id": "check-and-post",
+      "group": "Work together without losing track",
+      "title": "You check it, then you share it",
+      "pitch": "Nothing reaches the team until you Post, and every Post becomes a Version you can go back to.",
+      "status": "Built",
+      "clip": "clips/check-and-post.mp4",
+      "poster": "clips/check-and-post.jpg",
+      "docs": "spaces.md#versions-and-restore",
+      "source": "polished beat clips: T2.units 0.0-5.4 s, T2.post 0.0-6.6 s",
+      "cut": {
+        "beats": [
+          {
+            "beat": "T2.units",
+            "start": null,
+            "end": null
+          },
+          {
+            "beat": "T2.post",
+            "start": null,
+            "end": null
+          }
+        ],
+        "poster_at": 0.97,
+        "still": {
+          "scene": "s1",
+          "beat": "T2.post"
+        }
+      }
+    },
+    {
+      "id": "office-in-place",
+      "group": "Work together without losing track",
+      "title": "Word and Excel files, right in CRAFT",
+      "pitch": "Open and edit Word and Excel files in place, and they stay ordinary files the whole time.",
+      "status": "Built",
+      "clip": "clips/office-in-place.mp4",
+      "poster": "clips/office-in-place.jpg",
+      "docs": "documents.md#the-craft-editor",
+      "source": "older demo v4 cut: 200.7-213.7 s",
+      "cut": {
+        "beats": [
+          {
+            "beat": "T5.word",
+            "start": null,
+            "end": null
+          }
+        ],
+        "v4": [
+          [
+            200.7,
+            213.7
+          ]
+        ],
+        "poster_at": 0.15,
+        "still": {
+          "scene": "s1",
+          "beat": "T5.word"
+        }
+      }
+    },
+    {
+      "id": "insert-from-craft",
+      "group": "Work together without losing track",
+      "title": "Status comes from the work",
+      "pitch": "Drop the approved memo straight into the schedule as a live link, so \"done\" always points to its proof.",
+      "status": "Demo",
+      "clip": "clips/insert-from-craft.mp4",
+      "poster": "clips/insert-from-craft.jpg",
+      "docs": "gallery.md#omar-the-planner",
+      "source": "older demo v4 cut: 323.4-325.9 s, 327.6-331.9 s",
+      "cut": {
+        "beats": [
+          {
+            "beat": "O2",
+            "start": null,
+            "end": null
+          }
+        ],
+        "v4": [
+          [
+            323.4,
+            325.9
+          ],
+          [
+            327.6,
+            331.9
+          ]
+        ],
+        "poster_at": 0.75,
+        "still": {
+          "scene": "s2",
+          "beat": "O2.status"
+        }
+      }
+    },
+    {
+      "id": "notes-mentions",
+      "group": "Work together without losing track",
+      "title": "Talk on the work, not in email",
+      "pitch": "Leave a note right on the map and mention a colleague, and it lands in their Inbox with the work attached.",
+      "status": "Demo",
+      "clip": "clips/notes-mentions.mp4",
+      "poster": "clips/notes-mentions.jpg",
+      "docs": "graph.md#status",
+      "source": "older demo v4 cut: 442.2-456.0 s",
+      "cut": {
+        "beats": [
+          {
+            "beat": "O4.note",
+            "start": null,
+            "end": null
+          }
+        ],
+        "v4": [
+          [
+            442.2,
+            456.0
+          ]
+        ],
+        "poster_at": 0.97,
+        "still": {
+          "scene": "s2",
+          "beat": "O4.note"
+        }
+      }
+    },
+    {
+      "id": "sign-off-seal",
+      "group": "Work together without losing track",
+      "title": "Sign off, then seal the record",
+      "pitch": "Approve in one click, then seal the memo and every Version behind it, so the board sees exactly what was signed.",
+      "status": "Demo",
+      "clip": "clips/sign-off-seal.mp4",
+      "poster": "clips/sign-off-seal.jpg",
+      "docs": "gallery.md#tomas-the-engineer",
+      "source": "older demo v4 cut: 260.5-263.4 s, 284.5-290.5 s, 301.7-306.3 s",
+      "cut": {
+        "beats": [
+          {
+            "beat": "T9.approve",
+            "start": null,
+            "end": null
+          },
+          {
+            "beat": "T9.seal",
+            "start": null,
+            "end": null
+          },
+          {
+            "beat": "T9.activity",
+            "start": null,
+            "end": null
+          }
+        ],
+        "v4": [
+          [
+            260.5,
+            263.4
+          ],
+          [
+            284.5,
+            290.5
+          ],
+          [
+            301.7,
+            306.3
+          ]
+        ],
+        "poster_at": 7.9,
+        "still": {
+          "scene": "s3",
+          "beat": "R5.sealed"
+        }
+      }
+    }
+  ]
+}
