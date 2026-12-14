@@ -1,7 +1,7 @@
 ---
 # Agent bot
 
-The CRAFT repository runs an automated agent (the "bot") on self-hosted runners at `fnhub` (two) and `fntophub` (one). It reviews pull requests, responds to the owner's commands, and keeps the official documentation up to date — but never deploys or merges on its own.
+The CRAFT repository runs an automated agent (the "bot") on self-hosted runners on two machines: the CI machine (two) and the main machine (one). It reviews pull requests, responds to the owner's commands, and keeps the official documentation up to date — but never deploys or merges on its own.
 
 ## What the bot does
 
@@ -12,7 +12,7 @@ The bot processes every non-draft pull request automatically and reacts to comma
 Every non-draft pull request, on each push:
 
 1. The reviewer role (`gpt-5.4`, set as `AGENT_REVIEW_MODEL`) critiques the change against the owner ideals, decisions and the context pack. It posts one review comment per finding and a summary comment.
-2. If only minor or nit findings remain, the bot labels the pull request `agent-approved`. The merge gate on fntophub (`.dx/gate`) merges it once all checks pass and all threads are resolved.
+2. If only minor or nit findings remain, the bot labels the pull request `agent-approved`. The merge gate on the main machine (`.dx/gate`) merges it once all checks pass and all threads are resolved.
 3. Otherwise, it starts an automatic `/agent fix` (at most AGENT_AUTOFIX_ROUNDS, default 2), then `agent-stuck` for the orchestrator. Every choice or assumption is recorded in a "Decisions I made" table or a "Decision recorded" comment. The bot never waits on the owner.
 
 Every action leaves a short comment in the item's history: a "🔍 Reviewing…" at the start and the result at the end ("✅ Review: nothing found, merging.", the findings, or the failure). There is no Discord.
@@ -53,14 +53,14 @@ After every fifth merge to `main`, the wiki is rewritten in full. The Quickview 
 
 | Aspect | Detail |
 |---|---|
-| Runners | fnhub (two, CI labelled `ci`/`big` also runs agent jobs), fntophub (one, also merge gate and ledger) |
-| Models | `AGENT_MODEL`, `AGENT_REVIEW_MODEL`, `AGENT_WIKI_MODEL` (owner's Azure); no GitHub Models |
+| Runners | The CI machine (two, CI labelled `ci`/`big` also runs agent jobs), the main machine (one, also merge gate and ledger) |
+| Models | `AGENT_MODEL`, `AGENT_REVIEW_MODEL`, `AGENT_WIKI_MODEL` (hosted for the owner); no GitHub Models |
 | Command-line agents | Pinned in `agent/versions.env` |
 | Spend cap | C$500 in all (US$350.48 at Dec 4 rate), shared with the React port (`AGENT_CAP`). Each run reserves its limit in the shared ledger before its model call. |
 | Warnings | 80% spent = alert; 100% = commands refused |
 | Tokens | `OWNER_TOKEN` (for GitHub writes), `AGENT_API_KEY` (for model calls) |
 | Context | Copied from `main` at job start; falls back to `~/agent-work/context-lkg` if broken; re-review focuses on commits after the last finished review and sees open threads |
-| Ledger | On fntophub; fnhub runners read and write to it over ssh (`agent/ledger.py`). An unreadable ledger holds the run. |
+| Ledger | On the main machine; the CI machine's runners read and write to it over ssh (`agent/ledger.py`). An unreadable ledger holds the run. |
 | Concurrency | One item's runs behind each other per workflow; different items run at the same time on different runners |
 
 ## Where the bot's rules live
@@ -113,7 +113,7 @@ The bot runs unattended:
 - `/agent cancel` stops a job.
 - Daily health check (`agent-health.yml`) verifies everything.
 - Runner hooks wait for free memory and disk and clean up after each job (`scripts/runner/`).
-- If fnhub is down, fntophub's runner takes the `ci` label back until fnhub returns.
+- If the CI machine is down, the main machine's runner takes the `ci` label back until the CI machine returns.
 
 ## Quickview (agent-bot facts)
 
