@@ -50,7 +50,7 @@ CRAFT is not open source: the code may not be used or changed without its owner'
 
 The map of the repository is in its `README.md`, and the map of the screens in `web/README.md`. Start with [architecture](architecture.md), then `app/store.py` and `app/design`.
 
-The wiki has these pages (also linked from [README](README.md)):
+The official documentation has these pages (also linked from [its contents page](README.md)):
 | Page | What it holds |
 |---|---|---|
 | [Vision](vision.md) | The store, object and interface vision for CRAFT |
@@ -148,4 +148,4 @@ No workflow deploys, and this site needs none ([how it is published](EDITING.md#
 
 ## Pages from the design library
 
-The wiki now includes pages generated from the design library (see [Vision](vision.md), [Design principles](design-principles.md), [Feature map](feature-map.md), [Glossary](glossary.md) and others linked from [README](README.md)). These pages are updated automatically by the wiki workflow and cover the store vision, the design system, the full feature map, the project glossary and more.
+The official documentation now includes pages generated from the design library (see [Vision](vision.md), [Design principles](design-principles.md), [Feature map](feature-map.md), [Glossary](glossary.md) and others linked from [README](README.md)). These pages are updated automatically by the wiki workflow and cover the store vision, the design system, the full feature map, the project glossary and more.

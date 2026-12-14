@@ -1,7 +1,7 @@
 ---
 # Agent bot
 
-The CRAFT repository runs an automated agent (the "bot") on self-hosted runners at `fnhub` (two) and `fntophub` (one). It reviews pull requests, responds to the owner's commands, and keeps the wiki up to date — but never deploys or merges on its own.
+The CRAFT repository runs an automated agent (the "bot") on self-hosted runners at `fnhub` (two) and `fntophub` (one). It reviews pull requests, responds to the owner's commands, and keeps the official documentation up to date — but never deploys or merges on its own.
 
 ## What the bot does
 

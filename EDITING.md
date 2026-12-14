@@ -1,10 +1,10 @@
 # Editing the site
 
-The site is the Markdown, the images and the videos in this repository, on `main`. It holds the wiki of CRAFT and its demo videos, and nothing else: the code is in a private repository. GitHub Pages publishes `main` within a few minutes of each change, with no workflow. The site is open to everyone on the internet, and so is the repository with all its history. Pages are updated by hand, when asked.
+The site is the Markdown, the images and the videos in this repository, on `main`. It holds the official documentation of CRAFT, its home page and its demo videos, and nothing else: the code is in a private repository. GitHub Pages publishes `main` within a few minutes of each change, with no workflow. The site is open to everyone on the internet, and so is the repository with all its history. Pages are updated by hand, when asked.
 
 ## How to update
 
-1. Change the page in a branch. Keep one topic per page. Add a new page only for a new topic, and list it on the [home page](README.md).
+1. Change the page in a branch. Keep one topic per page. Add a new page only for a new topic, and list it on the [official documentation's contents page](README.md).
 2. Open the code or the design file behind each thing you state. Never write from memory or from an older page.
 3. Write what CRAFT does now. Future work goes in the [roadmap](roadmap.md) under Deferred or Vision, not on topic pages.
 4. If a decision explains current behaviour, add at most one sentence saying why, on the page it affects.
@@ -23,6 +23,13 @@ Set once, in the repository's **Settings**, **Pages**: **Source** says **Deploy 
 3. Put it beside the pages with its poster, a JPEG of one picture of it. Name both in lower case with hyphens.
 4. Add a section to [videos](videos.md): its title, what it is, and the video tag as the first section has it, with other names. Keep `preload="none"`, so that nobody fetches a video they do not play.
 5. Look through the whole video, its poster and what is said in it for [what never goes in](#what-never-goes-in).
+
+## Home page and naming
+
+- The home page is `index.html`, made from `_data/features.json` by `tools/build_site.py`. Change the manifest and run the script; do not edit `index.html` by hand.
+- `README.md` is the contents page of the official documentation. Its first heading stays `# CRAFT official documentation`.
+- Call these pages "the official documentation", not "the wiki". The repository name `craft-wiki` and its addresses stay as they are.
+- Every page gets the top bar and the footer from `_layouts/default.html` and `_includes/`. The footer names the owner, Marc Etienne Chedore (mchdeore), who holds the copyright under [LICENSE](https://github.com/mchdeore/craft-wiki/blob/main/LICENSE).
 
 ## Formatting
 

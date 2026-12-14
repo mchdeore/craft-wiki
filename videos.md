@@ -1,6 +1,6 @@
 # Videos
 
-Short films about CRAFT, to watch here. What CRAFT does now is on [the other pages](README.md#pages).
+Short films about CRAFT, to watch here. What CRAFT does now is on [the official documentation](README.md).
 
 ## Torvek's Big Day
 
