@@ -9,20 +9,20 @@ How CRAFT is worked on: where it runs, how a change ships, what it is held to, a
 ## Where it runs
 
 - The live site runs on a cloud VM, with k3s.
-- CI runs on fnhub (runners labelled `ci` and `big`).
-- fntophub keeps the merge gate, the spend ledger, the local-state workflows and one agent runner.
-- Two more agent runners are on fnhub. If fnhub is down, CI waits and fntophub takes the `ci` label back until it returns.
+- CI runs on the CI machine (runners labelled `ci` and `big`).
+- The main machine keeps the merge gate, the spend ledger, the local-state workflows and one agent runner.
+- Two more agent runners are on the CI machine. If the CI machine is down, CI waits and the main machine takes the `ci` label back until it returns.
 - Nothing is built, checked or run on the owner's own computer. It is where the owner's sessions plan and look on.
 
 ## How a change ships
 
 1. A pull request, for one change.
 2. The agent's automated review (critique only): it reads every changed line for bugs and for simpler code, and leaves each finding as a thread. Only nits or nothing prompts the merge gate; otherwise an automatic `/agent fix` runs (at most 2 rounds). If that still leaves findings, the pull request is marked `agent-stuck` for the orchestrator.
-3. The merge gate on fntophub: when all checks pass, the review has finished and every thread is resolved, it squash-merges the pull request onto the newest main.
+3. The merge gate on the main machine: when all checks pass, the review has finished and every thread is resolved, it squash-merges the pull request onto the newest main.
 4. The image: a merge to main runs the checks again and builds the image, kept under its commit.
 5. The live VM: an auto-release timer runs `deploy/pull` every 3 minutes. It deploys the newest main once its image is built, and puts the one before back if it does not come up ([deploying](running.md#deploying)).
 
-Only the gate merges. The owner may use `/agent ship` to fast-track a pull request: no review, only the checks on fntophub; when they pass, the bot squash-merges as the owner, closes the linked issue and deletes the branch. The auto-release timer still ships main — the bot never deploys. Who does what is on [agents and automation](agents.md).
+Only the gate merges. The owner may use `/agent ship` to fast-track a pull request: no review, only the checks on the main machine; when they pass, the bot squash-merges as the owner, closes the linked issue and deletes the branch. The auto-release timer still ships main — the bot never deploys. Who does what is on [agents and automation](agents.md).
 
 ## Ideals
 
@@ -50,7 +50,7 @@ CRAFT is not open source: the code may not be used or changed without its owner'
 
 The map of the repository is in its `README.md`, and the map of the screens in `web/README.md`. Start with [architecture](architecture.md), then `app/store.py` and `app/design`.
 
-The wiki has these pages (also linked from [README](README.md)):
+The official documentation has these pages (also linked from [its contents page](README.md)):
 | Page | What it holds |
 |---|---|---|
 | [Vision](vision.md) | The store, object and interface vision for CRAFT |
@@ -148,4 +148,4 @@ No workflow deploys, and this site needs none ([how it is published](EDITING.md#
 
 ## Pages from the design library
 
-The wiki now includes pages generated from the design library (see [Vision](vision.md), [Design principles](design-principles.md), [Feature map](feature-map.md), [Glossary](glossary.md) and others linked from [README](README.md)). These pages are updated automatically by the wiki workflow and cover the store vision, the design system, the full feature map, the project glossary and more.
+The official documentation now includes pages generated from the design library (see [Vision](vision.md), [Design principles](design-principles.md), [Feature map](feature-map.md), [Glossary](glossary.md) and others linked from [README](README.md)). These pages are updated automatically by the wiki workflow and cover the store vision, the design system, the full feature map, the project glossary and more.

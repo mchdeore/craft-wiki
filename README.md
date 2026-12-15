@@ -1,4 +1,7 @@
-# CRAFT
+---
+title: Official documentation
+---
+# CRAFT official documentation
 
 CRAFT is a place for a small group to keep what it knows and work on it together: documents, tables, notebooks, files and conversations, each an object in one library. Every change is a version, and the library itself decides who may see what.
 
@@ -18,7 +21,7 @@ You use it in a browser. Someone who looks after CRAFT makes your account; there
 | Can it run code? | Yes: Python in notebooks and in table formulas, in a small machine used once, with no network. Other code files (`.py`, `.sql`, `.r`) open read-only. See [notebooks](notebooks.md) and [machines](machines.md). |
 | Is there an assistant? | Sprout. It reads what you may read and proposes changes that you make or decline. See [Sprout](sprout.md). |
 
-To see it first, watch [the videos](videos.md).
+To see it first, watch [the videos](videos.md), or start at the [CRAFT home page](index.html).
 
 ## The Dec 18 demo
 
@@ -65,8 +68,8 @@ These pages are for people who run or change CRAFT:
 
 Some pages name files of the code. The code is in a private repository, and the pages make sense without it.
 
-CRAFT is not open source. Its code may not be run or used without its owner's written permission.
+CRAFT is not open source. Its code may not be run or used without its owner's written permission. Copyright (c) 2026 Marc Etienne Chedore (mchdeore); see the [license](https://github.com/mchdeore/craft-wiki/blob/main/LICENSE).
 
 ## On GitHub
 
-Every pull request is reviewed by the agent bot: it critiques, labels `agent-approved` or `needs-owner`, and starts automatic fixes. The merge gate merges `agent-approved` pull requests once every check passes. The owner runs `/agent fix`, `/agent ship`, `/agent tix`, `/agent veto`, `/agent ideals`, `/agent triage` and `/agent cancel`. The bot never deploys. The wiki is rewritten after every fifth merge. See [agent bot](agent-bot.md) for the full command reference.
+Every pull request is reviewed by the agent bot: it critiques, labels `agent-approved` or `needs-owner`, and starts automatic fixes. The merge gate merges `agent-approved` pull requests once every check passes. The owner runs `/agent fix`, `/agent ship`, `/agent tix`, `/agent veto`, `/agent ideals`, `/agent triage` and `/agent cancel`. The bot never deploys. The official documentation is rewritten after every fifth merge. See [agent bot](agent-bot.md) for the full command reference.
