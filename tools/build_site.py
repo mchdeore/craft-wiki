@@ -18,7 +18,8 @@ Manifest shape (owned by the clips lane):
      "docs": "<page>.md#anchor", "source": "..."}
   ],
   "groups": [{"name", "tagline"}],          # optional: order and taglines
-  "demo": {"src", "poster", "title", "note"} # optional: the product demo film
+  "demo": {"src", "poster", "title", "length", "note",   # optional: the product demo film
+           "chapters": [{"t": seconds, "label"}]}
 }
 """
 import html
@@ -199,23 +200,39 @@ def group_section(i, name, tagline, members):
     ])
 
 
+def clock(t):
+    t = int(round(float(t)))
+    return "%d:%02d" % (t // 60, t % 60)
+
+
 def demo_block(data):
+    """The product demo film: a large player with chapter links that seek it."""
     d = data.get("demo") or {}
     src = d.get("src")
     if not (src and exists(src)):
         return "", ""
     poster = d.get("poster")
+    title = d.get("title") or "See CRAFT at work"
+    length = d.get("length")
+    chapters = "".join(
+        '<li><a class="chap" href="#demo" data-seek="%s"><span class="t">%s</span>%s</a></li>'
+        % (esc("%g" % float(c["t"])), esc(clock(c["t"])), esc(c["label"]))
+        for c in d.get("chapters") or []
+    )
     section = (
-        '<section class="demo" id="demo"><div class="wrap narrow">'
-        '<p class="eyebrow">Product demo</p><h2>%s</h2>'
-        '<div class="film"><video controls playsinline preload="none"%s aria-label="%s"><source src="%s" type="video/mp4"></video></div>'
-        '<p class="film-note">%s</p></div></section>'
+        '<section class="demo" id="demo"><div class="wrap wide">'
+        '<div class="section-head"><p class="eyebrow">Product demo</p><h2>%s%s</h2></div>'
+        '<div class="film film-demo"><video id="demo-video" controls playsinline preload="none"%s aria-label="%s">'
+        '<source src="%s" type="video/mp4"><a href="%s">%s, as a file</a></video></div>'
+        '%s<p class="film-note">%s</p></div></section>'
         % (
-            esc(d.get("title") or "Watch the product demo"),
+            esc(title),
+            ' <span class="len">&middot; %s</span>' % esc(length) if length else "",
             ' poster="%s"' % esc(poster) if exists(poster) else "",
-            esc(d.get("title") or "CRAFT product demo"),
-            esc(src),
-            esc(d.get("note") or "Recorded in CRAFT. Features marked Demo are staged for the recording; assistant replies are scripted."),
+            esc("CRAFT product demo: " + title),
+            esc(src), esc(src), esc(title),
+            '<ol class="chapters" aria-label="Chapters">%s</ol>' % chapters if chapters else "",
+            esc(d.get("note") or "Screen recording of CRAFT's demo build; items marked Preview are staged."),
         )
     )
     button = '<a class="btn btn-ghost" href="#demo">Watch the product demo</a>'
@@ -262,7 +279,7 @@ layout: null
   <a class="brand" href="./" aria-label="CRAFT home"><span class="mark" aria-hidden="true"></span>CRAFT</a>
   <nav class="links" aria-label="Main">
     <a href="#features">Features</a>
-    <a href="#watch">Watch</a>
+    <a href="__WATCH__">Watch</a>
     <a href="__DOCS__">Official documentation</a>
   </nav>
   <a class="btn btn-small" href="__DOCS__">Read the docs</a>
@@ -290,12 +307,12 @@ layout: null
   <p class="film-note"><strong>Torvek's Big Day</strong> &middot; a five-minute story film about the idea of CRAFT. Its screens are drawn for the story, not recorded from the product.</p>
 </div></section>
 
+__DEMO_SECTION__
+
 <section class="works"><div class="wrap">
   <p>Works with the files your team already uses</p>
   <ul>__WORKS__</ul>
 </div></section>
-
-__DEMO_SECTION__
 
 <section class="how" id="how"><div class="wrap">
   <div class="section-head"><p class="eyebrow">How it works</p><h2>Four ideas, one library.</h2></div>
@@ -342,6 +359,7 @@ __SECTIONS__
         "__OWNER__": esc(OWNER),
         "__DEMO_BUTTON__": demo_button,
         "__DEMO_SECTION__": demo_section,
+        "__WATCH__": "#demo" if demo_section else "#watch",
         "__WORKS__": works,
         "__HOW__": how,
         "__COUNTS__": esc(counts),

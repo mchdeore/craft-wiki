@@ -22,6 +22,29 @@
     });
   });
 
+  // Product demo chapters: seek the demo film to a scene and play it.
+  var demo = document.getElementById("demo-video");
+  if (demo) {
+    Array.prototype.forEach.call(document.querySelectorAll(".chap[data-seek]"), function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var t = parseFloat(a.getAttribute("data-seek")) || 0;
+        function go() {
+          try { demo.currentTime = t; } catch (err) {}
+          var p = demo.play();
+          if (p && p.catch) p.catch(function () {});
+        }
+        if (demo.readyState >= 1) go();
+        else {
+          demo.addEventListener("loadedmetadata", go, { once: true });
+          demo.preload = "metadata";
+          demo.load();
+        }
+        demo.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+  }
+
   var clips = Array.prototype.slice.call(document.querySelectorAll("video.clip"));
   if (!clips.length) return;
 

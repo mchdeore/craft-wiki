@@ -169,8 +169,23 @@ p { margin: 0; }
 .lede { margin-top: 18px; font-size: 18.5px; color: var(--muted); text-wrap: pretty; }
 
 /* Product demo (only rendered when the manifest has one) */
-.demo { padding: 96px 0 24px; text-align: center; }
+.demo { padding: 88px 0 72px; text-align: center; }
+.demo .section-head { margin: 0 auto; }
+.demo h2 .len { color: var(--muted); font-weight: 600; }
 .demo .film { margin-top: 32px; }
+/* The demo is a 16:10 screen recording: show the whole frame, never crop it. */
+.film-demo { aspect-ratio: 16 / 10; background: #f4f5f7; margin-left: auto; margin-right: auto;
+  /* As large as the page allows while the whole player fits in the window below the top bar. */
+  max-width: max(560px, calc((100vh - 150px) * 1.6)); }
+.film-demo video { object-fit: contain; }
+.chapters { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.chap {
+  display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px; border-radius: 999px;
+  border: 1px solid var(--line); background: #fff; color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none;
+  box-shadow: 0 1px 2px rgba(15, 23, 40, .05);
+}
+.chap:hover { background: var(--soft); color: var(--ink); }
+.chap .t { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; }
 
 /* How it works */
 .how { padding: 112px 0 104px; }

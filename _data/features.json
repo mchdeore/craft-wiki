@@ -652,5 +652,26 @@
         "poster_at": 0.8
       }
     }
-  ]
+  ],
+  "demo": {
+    "src": "demo/craft-demo.mp4",
+    "poster": "demo/craft-demo-poster.jpg",
+    "title": "See CRAFT at work",
+    "length": "15 min",
+    "note": "Screen recording of CRAFT's demo build; items marked Preview are staged and assistant replies are scripted.",
+    "chapters": [
+      {
+        "t": 0,
+        "label": "Tomas · engineer"
+      },
+      {
+        "t": 392.5,
+        "label": "Omar · planner"
+      },
+      {
+        "t": 632.1,
+        "label": "Dana and Robert · cost and approval"
+      }
+    ]
+  }
 }
