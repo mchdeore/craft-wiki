@@ -1,23 +1,23 @@
 # Quickview
 
-Figures for `main` at `23bda589`, computed by `agent/quickview.py` on 2026-12-11 01:15 UTC. No figure here is written by a model.
+Figures for `main` at `a7d508ef`, computed by `agent/quickview.py` on 2026-12-15 00:30 UTC. No figure here is written by a model.
 
 ## Lines of code
 
 | Language | app/ | web/ (Solid) |
 |---|---|---|
-| CSS | 0 | 2625 |
+| CSS | 0 | 2624 |
 | HTML | 0 | 28 |
-| JavaScript | 0 | 22997 |
-| JavaScript (JSX) | 0 | 26097 |
-| Python | 34221 | 156 |
+| JavaScript | 0 | 23072 |
+| JavaScript (JSX) | 0 | 26110 |
+| Python | 34408 | 156 |
 | SQL | 133 | 0 |
 | Shell | 0 | 164 |
-| **All** | 34354 | 52067 |
+| **All** | 34541 | 52154 |
 
 ## Tests
 
-- Back-end cases (`@case` in `app/tests`): 598
+- Back-end cases (`@case` in `app/tests`): 608
 - React tests (`test(` and `it(` in `web/react`): 0
 
 ## Issues by label
@@ -27,15 +27,15 @@ Figures for `main` at `23bda589`, computed by `agent/quickview.py` on 2026-12-11
 
 ## Last five merges
 
-- `23bda589` 2026-12-10: Read changed parts from saved patches (#1234)
-- `20796e78` 2026-12-10: Owner-approved: Move CRAFT calls to declared object forms (#1218) (#1233)
-- `763901ba` 2026-12-10: Build a ticket in its own order of work, one item finished before the next (#1232)
-- `b3ad4183` 2026-12-10: Owner-approved: Move Restore, History and Office Drafts to object forms (#1218) (#1231)
-- `a15e8fc7` 2026-12-10: Owner-approved: Move Post, History, and file reads to object forms (#1218) (#1230)
+- `a7d508ef` 2026-12-14: License: holder is Marc Etienne Chedore (mchdeore) (#1246)
+- `8ba9dde6` 2026-12-11: Owner-approved: Queue jobs by decorator, create objects from their class, and drop the old call forms (#1238)
+- `037614e9` 2026-12-11: Owner-approved: Run the editor's calls through declared methods, and PowerPoint through the same Draft (#1218) (#1237)
+- `b1afd41e` 2026-12-10: Finish object first: one Word path, Version references, and files that open without the editor (#1236)
+- `8b6e2e4d` 2026-12-10: Declare methods on their file kinds (#1235)
 
 ## Last release
 
-`release-2026-12-11-1`
+`release-2026-12-11-4`
 
 ## The React port
 
@@ -43,23 +43,23 @@ Figures for `main` at `23bda589`, computed by `agent/quickview.py` on 2026-12-11
 
 ## Agent spend this month
 
-C$1,962.61 (US$1,365.01)
+C$2,018.55 (US$1,399.05)
 
 | Month | C$ | US$ |
 |---|---|---|
-| 2026-12 | C$1,962.61 | US$1,365.01 |, from the agent ledger.
+| 2026-12 | C$2,018.55 | US$1,399.05 |, from the agent ledger.
 
 ## The agent's context
 
-`context: ideals v4 · decisions 2026-12-10 · deps 8c98cf3 · pack bbb1e44`
+`context: ideals v4 · decisions 2026-12-11 · deps 8c98cf3 · pack 3885036`
 
 Owner ideals: v4 (`.github/agent/ideals.md`). The last five owner decisions (`.github/agent/decisions.md`):
 
-- 2026-12-10 [Architecture]: owner: "everything should be rewritten object fist at some point and tickets after it should have object first". #1218 moves every remaining call; every ticket written from now carries the acceptance item "Object first: every call this ticket adds or changes is a decorated method on its object's class, reached by a form POST…" (`roles/ticket-writer.md`).
-- 2026-12-10 [Process]: owner: C$500 (US$350) more from 04:30 UTC Dec 10, so `AGENT_CAP` is 1397. "Don't ask me any more questions", "Only message me when full budget is spent and dont stop working": the orchestrator session decides within these lines, fixes and admin-merges what stops the bot, and reports once, when the cap is reached and everything built has merged (RUNBOOK, "The orchestrator session").
-- 2026-12-10 [Process]: owner, on items only a person at a Windows work laptop could tick: "it should just make sure font end is very easy to run and never blocked and stuff like that". No ticket asks for a test on a particular computer or browser brand. The front end must run anywhere and never be blocked: every request stays on CRAFT's own address, nothing to install, no extension, permission prompt, service worker or WebSocket needed, every view fits at 1280x720 and 1536x864, and one command starts it all. One e2e check proves it (`runs-anywhere.spec.js`, #1180); tickets cite it. This replaces the "Owner checks" list of the line above.
 - 2026-12-10 [Process]: owner: "add a ticket to remove old paths and like completely switch over the object first and then we'll continue building so we don't work against ourselves". #1218 is built first and completely; no other ticket starts until it is done. This replaces the order in the two lines above that put Versions (#1180) first and #1218 last. A new way and an old way never stand side by side: the build that adds the new one deletes the old one. Nothing already saved is rewritten; older history is read by one module where it is loaded.
 - 2026-12-10 [Architecture]: editing Word and Excel is the one exception to "no WebSocket needed": that editor runs on CRAFT's own address and needs one. With WebSockets blocked the file still opens to read and download, and the page says why it cannot be edited.
+- 2026-12-11 [Architecture]: owner: "complete objects first and completely remove old refereces, make collabora port call our routes as well." The editor's calls keep the addresses and verbs its protocol fixes, and each one runs a declared method of the file (`editor_info`, `editor_file`, `save_office_draft`). `app/wopi.py` reads no object and keeps no change itself; a test holds it to that. PowerPoint leaves its in-memory path for the Draft, lease and Post that Word and Excel use, one writer at a time. That removal is the one exception to "PowerPoint work waits until after Dec 18".
+- 2026-12-11 [Architecture]: owner: "use handling decorators everywhere too"; "decorators can also used to add jobs to queue and since it hits an interface we have all the information we need either directly or by user reference"; "mandate all of these things in documentation, instructions and tests, including object first where information is stored in an object tree structure or set of structures and interaction with them is though methods and creation is from the class". `@call` names the jobs a method may queue, the method returns a `Job`, and the pipeline queues it as the caller. `@step` declares a worker's step and `@handled` an HTTP request. Every kind has a class, and only its `create` makes a new object. AGENTS.md states the rules and `app/tests/test_object_versions.py` fails a change that breaks one.
+- 2026-12-11 [Architecture]: owner: "complete objects first and completely remove old refereces". The app no longer runs calls kept in a form from before every call was an object method: a folder that holds them is refused unopened, and a library in a database is not affected. The four switches that replayed them are gone from the store. The short call forms the cases and the archived seed stories use are in `app/tests/calls.py`. Versions, links and corrections already saved in the earlier form stay readable until the owner approves converting them.
 
 ## Dependencies and their docs
 
