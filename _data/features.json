@@ -30,7 +30,7 @@
       "clip": "clips/request-to-work.mp4",
       "poster": "clips/request-to-work.jpg",
       "docs": "gallery.md#tomas-the-engineer",
-      "source": "polished beat clips: T1.placeholder 1.0-5.0 s, T3 0.0-5.4 s, T3.math 4.3-5.2 s, T3.math 5.6-7.0 s",
+      "source": "polished beat clips: T1.placeholder 1.0-5.0 s, T3 0.0-5.4 s, T3.math 5.2-7.6 s",
       "cut": {
         "beats": [
           {
@@ -45,13 +45,8 @@
           },
           {
             "beat": "T3.math",
-            "start": 4.3,
-            "end": 5.25
-          },
-          {
-            "beat": "T3.math",
-            "start": 5.6,
-            "end": 7.0
+            "start": 5.2,
+            "end": 7.6
           }
         ],
         "poster_at": 0.45
@@ -154,7 +149,7 @@
       "clip": "clips/run-all.mp4",
       "poster": "clips/run-all.jpg",
       "docs": "notebooks.md#running",
-      "source": "polished beat clips: T4 0.3-5.9 s at 1.5x, T4.figure 0.0-9.8 s",
+      "source": "polished beat clips: T4 0.3-5.9 s at 1.5x, T4.figure 0.0-9.7 s",
       "cut": {
         "beats": [
           {
@@ -212,30 +207,12 @@
       "clip": "clips/inputs-by-name.mp4",
       "poster": "clips/inputs-by-name.jpg",
       "docs": "notebooks.md#inputs",
-      "source": "polished beat clips: T3.inputs 0.0-2.3 s at 2.4x, T3.inputs 2.8-11.8 s at 2.4x, T3.inputs 12.3-21.0 s at 2.4x, T3.inputs 25.3-33.1 s at 2.4x",
+      "source": "polished beat clips: T3.inputs 0.0-38.4 s at 2.4x (sped up 1.07x to fit 15 s)",
       "cut": {
         "beats": [
           {
             "beat": "T3.inputs",
             "start": 0.0,
-            "end": 2.3,
-            "speed": 2.4
-          },
-          {
-            "beat": "T3.inputs",
-            "start": 2.75,
-            "end": 11.8,
-            "speed": 2.4
-          },
-          {
-            "beat": "T3.inputs",
-            "start": 12.3,
-            "end": 21.0,
-            "speed": 2.4
-          },
-          {
-            "beat": "T3.inputs",
-            "start": 25.3,
             "end": null,
             "speed": 2.4
           }
@@ -252,7 +229,7 @@
       "clip": "clips/autocomplete.mp4",
       "poster": "clips/autocomplete.jpg",
       "docs": "values.md#what-was-decided",
-      "source": "polished beat clips: T3.autocomplete 0.5-6.0 s, T3.autocomplete 14.0-19.5 s",
+      "source": "polished beat clips: T3.autocomplete 0.5-6.0 s, T3.autocomplete 14.0-17.5 s",
       "cut": {
         "beats": [
           {
@@ -366,18 +343,24 @@
     {
       "id": "math-to-code",
       "group": "Sprout does the tedious part",
-      "title": "Turn the math into code",
-      "pitch": "Write the physics as equations and Sprout drafts the code, each line tied to the term it computes, waiting for you to accept.",
+      "title": "From plain words to code",
+      "pitch": "Ask Sprout for the physics and it writes each equation with a line anyone can follow. Then it writes the code step by step, each line tied to the term it computes, waiting for you to accept.",
       "status": "Next",
       "clip": "clips/math-to-code.mp4",
       "poster": "clips/math-to-code.jpg",
       "docs": "sprout-skills.md#what-was-decided",
-      "source": "polished beat clips: T3.ask 14.5-18.3 s, T3.preview 0.0-5.4 s, T3.accept 0.0-2.4 s",
+      "source": "polished beat clips: T3.math 1.0-8.0 s at 1.5x, T3.ask 5.0-10.0 s, T3.preview 0.0-5.5 s, T3.accept 0.0-2.4 s (sped up 1.17x to fit 15 s)",
       "cut": {
         "beats": [
           {
+            "beat": "T3.math",
+            "start": 1.0,
+            "end": 8.0,
+            "speed": 1.5
+          },
+          {
             "beat": "T3.ask",
-            "start": 14.5,
+            "start": 5.0,
             "end": null
           },
           {
@@ -665,11 +648,11 @@
         "label": "Tomas · engineer"
       },
       {
-        "t": 392.5,
+        "t": 392.7,
         "label": "Omar · planner"
       },
       {
-        "t": 632.1,
+        "t": 632.3,
         "label": "Dana and Robert · cost and approval"
       }
     ]

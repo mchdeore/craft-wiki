@@ -29,5 +29,5 @@ Screen recording of CRAFT's demo build; items marked Preview are staged and assi
 Scenes:
 
 - [0:00 Tomas · engineer](demo/craft-demo.mp4#t=0)
-- [6:32 Omar · planner](demo/craft-demo.mp4#t=392.5)
-- [10:32 Dana and Robert · cost and approval](demo/craft-demo.mp4#t=632.1)
+- [6:32 Omar · planner](demo/craft-demo.mp4#t=392.7)
+- [10:32 Dana and Robert · cost and approval](demo/craft-demo.mp4#t=632.3)
