@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>This page has moved · CRAFT</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ page.to | relative_url }}">
+<script>(function (to) { location.replace(location.hash ? to.split("#")[0] + location.hash : to); })("{{ page.to | relative_url }}");</script>
+<meta http-equiv="refresh" content="0; url={{ page.to | relative_url }}">
+</head>
+<body><p>This page has moved to <a href="{{ page.to | relative_url }}">the documentation</a>.</p></body>
+</html>

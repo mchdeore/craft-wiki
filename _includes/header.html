@@ -1,0 +1,8 @@
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="brand" href="{{ "/" | relative_url }}" aria-label="CRAFT home"><span class="mark" aria-hidden="true"></span>CRAFT</a>
+  <nav class="links" aria-label="Main">
+    <a href="{{ "/" | relative_url }}"{% if page.section == "home" %} aria-current="page"{% endif %}>Home</a>
+    <a href="{{ "/docs/" | relative_url }}"{% if page.section == "docs" %} aria-current="page"{% endif %}>Documentation</a>
+    <a href="{{ "/videos.html" | relative_url }}"{% if page.section == "videos" %} aria-current="page"{% endif %}>Videos</a>
+  </nav>
+</div></header>

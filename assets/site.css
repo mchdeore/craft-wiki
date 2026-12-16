@@ -1,4 +1,4 @@
-/* CRAFT landing page. Palette taken from the app: white canvas, cool greys,
+/* The CRAFT site: home page, documentation and videos. Palette taken from the app: white canvas, cool greys,
    one blue accent (the app's primary button), navy for the dark band. */
 /* Hanken Grotesk (SIL Open Font License 1.1, see fonts/OFL.txt), self-hosted:
    one variable file, Latin subset, every weight from 100 to 900. */
@@ -104,6 +104,7 @@ p { margin: 0; }
 .links { display: flex; gap: 28px; margin-left: auto; }
 .links a { color: var(--ink-2); font-weight: 500; font-size: 15.5px; }
 .links a:hover { color: var(--accent); }
+.links a[aria-current] { color: var(--accent); font-weight: 650; }
 
 /* Hero */
 .hero {
@@ -302,6 +303,54 @@ p { margin: 0; }
 .closing p { margin-top: 16px; font-size: 19px; color: #b9c3d8; }
 .cta-row.center { justify-content: center; }
 
+/* Page head (videos) */
+.page-head { padding: 64px 0 0; text-align: center; }
+.page-head h1 { font-size: clamp(36px, 4.4vw, 54px); font-weight: 800; letter-spacing: -0.035em; }
+.demo-first { padding-top: 56px; }
+.demo.alt { background: var(--soft); border-top: 1px solid var(--line); }
+
+/* Documentation: the side list, the page, and what is on it */
+.docs {
+  display: grid; grid-template-columns: 216px minmax(0, 780px) 200px; justify-content: space-between;
+  column-gap: 56px; align-items: start; padding: 48px 0 112px;
+}
+.docs-nav, .docs-toc { position: sticky; top: 64px; max-height: calc(100vh - 64px); overflow-y: auto; padding: 8px 0 32px; font-size: 15px; }
+.docs-nav h2, .docs-toc h2 { margin: 24px 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 0; color: var(--muted); }
+.docs-nav h2 { padding-left: 12px; }
+.docs-nav h2:first-child, .docs-toc h2 { margin-top: 0; }
+.docs-nav ul, .docs-toc ul { list-style: none; margin: 0; padding: 0; }
+.docs-nav a { display: block; padding: 6px 12px; border-radius: 8px; color: var(--ink-2); font-weight: 500; }
+.docs-nav a:hover { background: var(--soft); color: var(--ink); }
+.docs-nav a[aria-current] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 650; }
+.docs-toc ul { border-left: 1px solid var(--line); }
+.docs-toc a { display: block; padding: 4px 0 4px 14px; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.docs-toc a:hover { color: var(--accent); }
+
+.prose { color: var(--ink-2); }
+.prose h1 { color: var(--ink); font-size: 42px; font-weight: 800; letter-spacing: -0.035em; }
+.prose h1 + p { margin-top: 18px; font-size: 19px; color: var(--muted); text-wrap: pretty; }
+.prose h2 { color: var(--ink); margin-top: 52px; font-size: 27px; font-weight: 750; }
+.prose h3 { color: var(--ink); margin-top: 36px; font-size: 20px; font-weight: 700; letter-spacing: -0.015em; }
+.prose p, .prose ul, .prose ol, .prose pre, .prose table { margin: 16px 0 0; }
+.prose h3 + p { margin-top: 10px; }
+.prose ul, .prose ol { padding-left: 24px; }
+.prose li + li { margin-top: 8px; }
+.prose strong { color: var(--ink); font-weight: 650; }
+.prose a { text-decoration: underline; text-decoration-color: rgba(0, 82, 220, .3); text-underline-offset: 3px; }
+.prose a:hover { text-decoration-color: currentColor; }
+.prose code { font: 500 .86em/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--soft); border-radius: 5px; padding: 2px 6px; }
+.prose pre { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; overflow-x: auto; }
+.prose pre code { background: none; padding: 0; font-size: 14.5px; line-height: 1.6; }
+.prose table { display: table; width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+.prose th { text-align: left; font-size: 14px; font-weight: 650; color: var(--muted); }
+.prose th, .prose td { padding: 11px 20px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose th:last-child, .prose td:last-child { padding-right: 0; }
+.prose td:first-child { color: var(--ink); }
+.prose img { width: 100%; border-radius: 10px; box-shadow: 0 0 0 1px rgba(15, 23, 40, .1), 0 18px 40px -22px rgba(15, 30, 70, .28); }
+.prose p:has(img) { margin-top: 24px; }
+.prose p:has(img) + p:has(> em:only-child) { font-size: 14.5px; color: var(--muted); }
+.prose .pill { vertical-align: 1px; font-style: normal; }
+
 /* Footer */
 .footer { padding: 36px 0; border-top: 1px solid var(--line); background: #fff; }
 .footer-in { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
@@ -323,6 +372,10 @@ p { margin: 0; }
   .rows { gap: 72px; }
   .row, .row-flip { grid-template-columns: minmax(0, 1fr); grid-template-areas: "media" "text"; row-gap: 28px; }
   .row-text { max-width: 640px; }
+}
+@media (max-width: 1240px) {
+  .docs { grid-template-columns: 200px minmax(0, 780px); justify-content: start; }
+  .docs-toc { display: none; }
 }
 @media (max-width: 720px) {
   body { font-size: 16px; }

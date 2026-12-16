@@ -4,11 +4,11 @@
       "id": "graph-map",
       "group": "See your whole program",
       "title": "Every file wears its status",
-      "pitch": "Open the map and see every file's status, Version and owner at a glance, without a single click.",
-      "status": "Demo",
+      "pitch": "Open the Graph and see every file's status, Version and owner at a glance, without a single click.",
+      "status": "Preview",
       "clip": "clips/graph-map.mp4",
       "poster": "clips/graph-map.jpg",
-      "docs": "graph.md#what-was-decided",
+      "docs": "docs/graph.md#see-a-space-as-a-graph",
       "source": "polished beat clips: T1 3.0-10.8 s",
       "cut": {
         "beats": [
@@ -26,10 +26,10 @@
       "group": "See your whole program",
       "title": "The request becomes the work",
       "pitch": "A request waits as a placeholder right where the work belongs, and becomes your notebook when you fill it.",
-      "status": "Demo",
+      "status": "Preview",
       "clip": "clips/request-to-work.mp4",
       "poster": "clips/request-to-work.jpg",
-      "docs": "gallery.md#tomas-the-engineer",
+      "docs": "docs/graph.md#coming",
       "source": "polished beat clips: T1.placeholder 1.0-5.0 s, T3 0.0-5.4 s, T3.math 5.2-7.6 s",
       "cut": {
         "beats": [
@@ -57,10 +57,10 @@
       "group": "See your whole program",
       "title": "Follow any number back to its source",
       "pitch": "Pick a budget figure and trace it, step by step, back to the test that produced it, with every owner named.",
-      "status": "Demo",
+      "status": "Preview",
       "clip": "clips/trace-upstream.mp4",
       "poster": "clips/trace-upstream.jpg",
-      "docs": "graph.md#what-works-now",
+      "docs": "docs/graph.md#trace-a-result",
       "source": "polished beat clips: R2.upstream 1.0-6.5 s at 1.25x, R2.upstream 12.0-17.0 s at 1.5x, R2.owners 8.0-12.0 s at 1.5x, R2.owners 19.0-25.5 s at 1.5x",
       "cut": {
         "beats": [
@@ -98,10 +98,10 @@
       "group": "See your whole program",
       "title": "Step back in time",
       "pitch": "See the whole program exactly as it stood on an earlier date, and compare it with today.",
-      "status": "Demo",
+      "status": "Preview",
       "clip": "clips/as-of.mp4",
       "poster": "clips/as-of.jpg",
-      "docs": "graph.md#status",
+      "docs": "docs/graph.md#coming",
       "source": "polished beat clips: R3 1.0-6.4 s, R3.compare 0.0-4.0 s",
       "cut": {
         "beats": [
@@ -124,10 +124,10 @@
       "group": "See your whole program",
       "title": "Mistakes undo in one click",
       "pitch": "Drop a file in the wrong folder and put it back with one click, with every link intact.",
-      "status": "Demo",
+      "status": "Preview",
       "clip": "clips/reverse.mp4",
       "poster": "clips/reverse.jpg",
-      "docs": "graph.md#what-was-decided",
+      "docs": "docs/graph.md#coming",
       "source": "polished beat clips: O4.move 5.0-11.3 s",
       "cut": {
         "beats": [
@@ -148,7 +148,7 @@
       "status": "Built",
       "clip": "clips/run-all.mp4",
       "poster": "clips/run-all.jpg",
-      "docs": "notebooks.md#running",
+      "docs": "docs/notebooks.md#run-it",
       "source": "polished beat clips: T4 0.3-5.9 s at 1.5x, T4.figure 0.0-9.7 s",
       "cut": {
         "beats": [
@@ -175,7 +175,7 @@
       "status": "Built",
       "clip": "clips/safe-upload.mp4",
       "poster": "clips/safe-upload.jpg",
-      "docs": "documents.md#what-can-be-uploaded",
+      "docs": "docs/documents.md#bring-a-file-in",
       "source": "polished beat clips: T2 0.0-2.6 s, T2 3.4-4.9 s, T2.ask 0.0-1.1 s",
       "cut": {
         "beats": [
@@ -203,10 +203,10 @@
       "group": "Know where every number came from",
       "title": "Use other teams' numbers by name",
       "pitch": "Pull in another team's numbers by name, each one showing who owns it and which Version you used.",
-      "status": "Built",
+      "status": "Preview",
       "clip": "clips/inputs-by-name.mp4",
       "poster": "clips/inputs-by-name.jpg",
-      "docs": "notebooks.md#inputs",
+      "docs": "docs/notebooks.md#inputs",
       "source": "polished beat clips: T3.inputs 0.0-38.4 s at 2.4x (sped up 1.07x to fit 15 s)",
       "cut": {
         "beats": [
@@ -225,10 +225,10 @@
       "group": "Know where every number came from",
       "title": "See a number before you use it",
       "pitch": "Start typing and CRAFT shows each value with its reading, Version and owner before it goes into your code.",
-      "status": "Demo",
+      "status": "Preview",
       "clip": "clips/autocomplete.mp4",
       "poster": "clips/autocomplete.jpg",
-      "docs": "values.md#what-was-decided",
+      "docs": "docs/values.md#coming",
       "source": "polished beat clips: T3.autocomplete 0.5-6.0 s, T3.autocomplete 14.0-17.5 s",
       "cut": {
         "beats": [
@@ -251,10 +251,10 @@
       "group": "Know where every number came from",
       "title": "See what's out of date",
       "pitch": "When a new test result lands, every file that used the old one turns amber, and one click brings it up to date.",
-      "status": "Demo",
+      "status": "Preview",
       "clip": "clips/out-of-date.mp4",
       "poster": "clips/out-of-date.jpg",
-      "docs": "values.md#what-was-decided",
+      "docs": "docs/graph.md#out-of-date",
       "source": "polished beat clips: T6.stale 0.0-7.0 s, T6.update 0.5-5.8 s, T6.update 7.2-9.4 s",
       "cut": {
         "beats": [
@@ -285,7 +285,7 @@
       "status": "Next",
       "clip": "clips/figure-source.mp4",
       "poster": "clips/figure-source.jpg",
-      "docs": "sprout-skills.md#what-was-decided",
+      "docs": "docs/values.md#coming",
       "source": "polished beat clips: T5.insert 1.4-8.3 s, T5.source 1.5-4.5 s, T6.memo 3.2-8.8 s (sped up 1.03x to fit 15 s)",
       "cut": {
         "beats": [
@@ -313,11 +313,11 @@
       "id": "ask-cited",
       "group": "Sprout does the tedious part",
       "title": "Ask in plain words, check every source",
-      "pitch": "Ask Sprout for what you need in plain words. Each claim in its reply carries a numbered source you can open and check.",
-      "status": "Demo",
+      "pitch": "Ask Sprout for what you need in plain words. Its replies carry numbered sources you can open and check.",
+      "status": "Built",
       "clip": "clips/ask-cited.mp4",
       "poster": "clips/ask-cited.jpg",
-      "docs": "sprout.md#citations",
+      "docs": "docs/sprout.md#check-its-sources",
       "source": "polished beat clips: T2.ask 6.0-8.4 s, T2.ask 9.0-9.7 s, T2.reply 0.0-3.0 s",
       "cut": {
         "beats": [
@@ -348,7 +348,7 @@
       "status": "Next",
       "clip": "clips/math-to-code.mp4",
       "poster": "clips/math-to-code.jpg",
-      "docs": "sprout-skills.md#what-was-decided",
+      "docs": "docs/sprout.md#coming",
       "source": "polished beat clips: T3.math 1.0-8.0 s at 1.5x, T3.ask 5.0-10.0 s, T3.preview 0.0-5.5 s, T3.accept 0.0-2.4 s (sped up 1.17x to fit 15 s)",
       "cut": {
         "beats": [
@@ -385,7 +385,7 @@
       "status": "Next",
       "clip": "clips/skills.mp4",
       "poster": "clips/skills.jpg",
-      "docs": "sprout-skills.md#in-the-demo",
+      "docs": "docs/sprout.md#skills",
       "source": "polished beat clips: O4.skill 2.8-6.9 s, O4.questions 0.5-5.0 s, O4.checklist 2.8-5.9 s, O4.human 1.0-4.0 s",
       "cut": {
         "beats": [
@@ -422,7 +422,7 @@
       "status": "Next",
       "clip": "clips/skill-review.mp4",
       "poster": "clips/skill-review.jpg",
-      "docs": "sprout-skills.md#what-was-decided",
+      "docs": "docs/sprout.md#coming",
       "source": "polished beat clips: O4.draft 0.0-2.4 s, O4.review 3.0-12.0 s at 1.3x, O4.post 4.0-5.0 s, O4.post 8.0-14.5 s (sped up 1.12x to fit 15 s)",
       "cut": {
         "beats": [
@@ -460,7 +460,7 @@
       "status": "Built",
       "clip": "clips/check-and-post.mp4",
       "poster": "clips/check-and-post.jpg",
-      "docs": "spaces.md#versions-and-restore",
+      "docs": "docs/versions.md#post-a-version",
       "source": "polished beat clips: T2.units 0.0-5.4 s, T2.post 0.6-6.6 s",
       "cut": {
         "beats": [
@@ -486,7 +486,7 @@
       "status": "Built",
       "clip": "clips/office-in-place.mp4",
       "poster": "clips/office-in-place.jpg",
-      "docs": "documents.md#the-craft-editor",
+      "docs": "docs/documents.md#word-and-excel-files",
       "source": "polished beat clips: T5.word 0.0-4.5 s, O3.margin 1.5-13.5 s at 2x",
       "cut": {
         "beats": [
@@ -510,10 +510,10 @@
       "group": "Work together without losing track",
       "title": "Status comes from the work",
       "pitch": "Drop the approved memo straight into the schedule as a live link, so \"done\" always points to its proof.",
-      "status": "Demo",
+      "status": "Preview",
       "clip": "clips/insert-from-craft.mp4",
       "poster": "clips/insert-from-craft.jpg",
-      "docs": "gallery.md#omar-the-planner",
+      "docs": "docs/values.md#coming",
       "source": "polished beat clips: O2 3.0-8.3 s, O2.status 0.0-6.3 s",
       "cut": {
         "beats": [
@@ -535,11 +535,11 @@
       "id": "notes-mentions",
       "group": "Work together without losing track",
       "title": "Talk on the work, not in email",
-      "pitch": "Leave a note right on the map and mention a colleague, and it lands in their Inbox with the work attached.",
-      "status": "Demo",
+      "pitch": "Leave a note right on the Graph and mention a colleague, and it lands in their Inbox with the work attached.",
+      "status": "Preview",
       "clip": "clips/notes-mentions.mp4",
       "poster": "clips/notes-mentions.jpg",
-      "docs": "graph.md#status",
+      "docs": "docs/graph.md#coming",
       "source": "polished beat clips: T8.note 0.6-9.7 s",
       "cut": {
         "beats": [
@@ -557,10 +557,10 @@
       "group": "Work together without losing track",
       "title": "Comment, don't rewrite",
       "pitch": "Reviewers ask for a change as a comment on the approval, and the author's answer lands in the document as a tracked change.",
-      "status": "Demo",
+      "status": "Preview",
       "clip": "clips/comment-tracked.mp4",
       "poster": "clips/comment-tracked.jpg",
-      "docs": "gallery.md#dana-and-robert-cost-and-approval",
+      "docs": "docs/versions.md#coming",
       "source": "polished beat clips: R4 0.5-6.1 s, R4.tracked 0.5-3.5 s",
       "cut": {
         "beats": [
@@ -583,10 +583,10 @@
       "group": "Work together without losing track",
       "title": "Sign off, then seal the record",
       "pitch": "Approve in one click, then seal the memo and every Version behind it, so the board sees exactly what was signed.",
-      "status": "Demo",
+      "status": "Preview",
       "clip": "clips/sign-off-seal.mp4",
       "poster": "clips/sign-off-seal.jpg",
-      "docs": "gallery.md#dana-and-robert-cost-and-approval",
+      "docs": "docs/versions.md#coming",
       "source": "polished beat clips: R5 0.5-4.0 s, R5.seal 0.6-6.4 s, R5.sealed 1.0-5.0 s",
       "cut": {
         "beats": [
@@ -613,11 +613,11 @@
       "id": "decision-record",
       "group": "Work together without losing track",
       "title": "Every decision, on the record",
-      "pitch": "Open History to see who asked, approved, sealed and changed what, newest first. Recorded actions can't be edited or removed.",
-      "status": "Demo",
+      "pitch": "Open History to see who asked, approved, sealed and changed what, newest first.",
+      "status": "Preview",
       "clip": "clips/decision-record.mp4",
       "poster": "clips/decision-record.jpg",
-      "docs": "decisions.md#demo-v4",
+      "docs": "docs/versions.md#coming",
       "source": "polished beat clips: R5.activity 2.6-3.2 s, R5.activity 3.6-8.4 s",
       "cut": {
         "beats": [
@@ -641,19 +641,22 @@
     "poster": "demo/craft-demo-poster.jpg",
     "title": "See CRAFT at work",
     "length": "15 min",
-    "note": "Screen recording of CRAFT's demo build; items marked Preview are staged and assistant replies are scripted.",
+    "note": "Screen recording of CRAFT's demo build; items marked Preview are staged and Sprout's replies are scripted.",
     "chapters": [
       {
         "t": 0,
-        "label": "Tomas · engineer"
+        "label": "Tomas · engineer",
+        "at": "0:00"
       },
       {
         "t": 392.7,
-        "label": "Omar · planner"
+        "label": "Omar · planner",
+        "at": "6:32"
       },
       {
         "t": 632.3,
-        "label": "Dana and Robert · cost and approval"
+        "label": "Dana and Robert · cost and approval",
+        "at": "10:32"
       }
     ]
   }
