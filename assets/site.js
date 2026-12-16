@@ -1,4 +1,4 @@
-// CRAFT landing page: play feature clips only while they are on screen.
+// The CRAFT site. Docs pages list their own sections. Home page: play feature clips only while they are on screen.
 // Clips are preload="none" with their poster always shown. With reduced
 // motion, nothing autoplays; a play button starts and stops each clip.
 (function () {
@@ -6,6 +6,29 @@
   function onScroll() { if (topbar) topbar.classList.toggle("scrolled", window.scrollY > 8); }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  // "On this page": the docs page's own sections, when there are at least three.
+  var toc = document.querySelector(".docs-toc");
+  var heads = document.querySelectorAll(".prose h2[id]");
+  if (toc && heads.length > 2) {
+    Array.prototype.forEach.call(heads, function (head) {
+      var item = document.createElement("li"), link = document.createElement("a");
+      link.href = "#" + head.id;
+      link.textContent = head.textContent;
+      item.appendChild(link);
+      toc.querySelector("ul").appendChild(item);
+    });
+    toc.hidden = false;
+  }
+
+  // A docs picture opens at its full size.
+  Array.prototype.forEach.call(document.querySelectorAll(".prose img"), function (img) {
+    var link = document.createElement("a");
+    link.href = img.src;
+    link.title = "Open the full-size picture";
+    img.parentNode.insertBefore(link, img);
+    link.appendChild(img);
+  });
 
   Array.prototype.forEach.call(document.querySelectorAll(".film.has-play"), function (box) {
     var v = box.querySelector("video");

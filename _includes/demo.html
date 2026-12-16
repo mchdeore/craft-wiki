@@ -1,0 +1,8 @@
+<div class="film film-demo"><video id="demo-video" controls playsinline preload="none" poster="{{ "/demo/craft-demo-poster.jpg" | relative_url }}" aria-label="CRAFT product demo: See CRAFT at work">
+  <source src="{{ "/demo/craft-demo.mp4" | relative_url }}" type="video/mp4">
+  <a href="{{ "/demo/craft-demo.mp4" | relative_url }}">See CRAFT at work, as a file</a>
+</video></div>
+<ol class="chapters" aria-label="Chapters">
+{% for chapter in site.data.features.demo.chapters %}<li><a class="chap" href="#demo" data-seek="{{ chapter.t }}"><span class="t">{{ chapter.at }}</span>{{ chapter.label }}</a></li>
+{% endfor %}</ol>
+<p class="film-note">{{ site.data.features.demo.note }}</p>

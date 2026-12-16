@@ -1,0 +1,17 @@
+---
+layout: site
+---
+<div class="wrap docs">
+  <nav class="docs-nav" aria-label="Documentation">
+  {% for group in site.data.docs %}
+    <h2>{{ group.group }}</h2>
+    <ul>
+    {% for entry in group.pages %}<li><a href="{{ entry.url | relative_url }}"{% if entry.title == page.title %} aria-current="page"{% endif %}>{{ entry.title }}</a></li>
+    {% endfor %}</ul>
+  {% endfor %}
+  </nav>
+  <article class="prose">
+{{ content }}
+  </article>
+  <nav class="docs-toc" aria-label="On this page" hidden><h2>On this page</h2><ul></ul></nav>
+</div>

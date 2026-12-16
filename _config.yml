@@ -1,6 +1,8 @@
 title: CRAFT
-description: One library where a small group keeps what it knows and works on it together. Every change is a version.
-theme: jekyll-theme-primer
-copyright: "Copyright (c) 2026 Marc Etienne Chedore (mchdeore). All rights reserved."
-license_url: https://github.com/mchdeore/craft-wiki/blob/main/LICENSE
-exclude: [images/*.mmd, tools/, LICENSE]
+description: One library where a small group keeps what it knows and works on it together. Every change is a Version.
+defaults:
+  - scope: { path: docs }
+    values: { layout: docs, section: docs }
+  - scope: { path: moved }
+    values: { layout: moved, sitemap: false }
+exclude: [tools/, README.md, LICENSE]

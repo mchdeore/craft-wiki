@@ -1,75 +1,47 @@
----
-title: Official documentation
----
-# CRAFT official documentation
+# CRAFT public site
 
-CRAFT is a place for a small group to keep what it knows and work on it together: documents, tables, notebooks, files and conversations, each an object in one library. Every change is a version, and the library itself decides who may see what.
+The source of [mchdeore.github.io/craft-wiki](https://mchdeore.github.io/craft-wiki/): the product page, the documentation and the videos. It is for people who use CRAFT. Developer documentation is kept with the code, not here.
 
-The back end lives in `app/` (the store, the server, the worker and the jobs) and the front end in `web/src` (React 19 + Mantine 8, after the port from SolidJS was merged with #887). Every object lives in one library and is read and changed by the same eight calls.
+## Where things are
 
-You use it in a browser. Someone who looks after CRAFT makes your account; there is no sign-up.
-
-## At a glance
-
-| Question | Answer |
+| Path | What it is |
 |---|---|
-| What can I put in it? | Texts, Word, Excel, PowerPoint and PDF files, tables, notebooks, values, conversations and skills. See [user features](user-features.md). |
-| Who sees what I make? | You, until you share it. An admin sees everything. Where CRAFT is set up with hosted models, some of its text is sent to them: see [search](search.md#by-meaning) and [Sprout](sprout.md#what-leaves-craft). See also [sharing](spaces.md#sharing). |
-| Can two people work on one thing? | Yes. Each edits a draft and saves it. Different pieces both land. See [saving](spaces.md#saving). |
-| Can I get an old version back? | Yes, unless the object was removed for good or its early history was joined into one change. Every save is a version. See [versions](spaces.md#versions-and-restore). |
-| Can I link one thing to another? | Yes: a paragraph, a row, a cell or a whole document can be linked to another, or to a part of one, and is marked when that changes. See [links](spaces.md#links-and-tags). |
-| Can it run code? | Yes: Python in notebooks and in table formulas, in a small machine used once, with no network. Other code files (`.py`, `.sql`, `.r`) open read-only. See [notebooks](notebooks.md) and [machines](machines.md). |
-| Is there an assistant? | Sprout. It reads what you may read and proposes changes that you make or decline. See [Sprout](sprout.md). |
+| `index.html` | The home page. Made by `tools/build_site.py` from `_data/features.json`; do not edit it by hand |
+| `docs/` | The documentation, one Markdown page for each subject |
+| `videos.html` | The films |
+| `_data/docs.json` | The documentation's side list |
+| `_layouts/`, `_includes/`, `assets/` | The one header, footer, look and script that every page shares |
+| `images/gallery/`, `clips/`, `demo/` | Pictures and videos |
+| `moved/` | Redirects that keep old addresses working |
+| `tools/check_site.py` | Checks links, anchors, labels, file sizes and private detail |
 
-To see it first, watch [the videos](videos.md), or start at the [CRAFT home page](index.html).
+## Change a page
 
-## The Dec 18 demo
+1. Work in a branch. Edit a page in `docs/`, or add one and list it in `_data/docs.json`.
+2. To change the home page's features, edit `_data/features.json` and run `python3 tools/build_site.py`.
+3. Run `python3 tools/check_site.py`.
+4. Open a pull request. GitHub Pages publishes `main` a few minutes after it merges.
 
-- [App gallery](gallery.md): stills from the demo in story order, each labelled Built, Demo lane or Next.
-- [Values: one address for every number](values.md)
-- [Graph: see, change and track your work](graph.md)
-- [Sprout: skills that do the tedious steps, you approve](sprout-skills.md)
-- [What was decided on Dec 12 and 13](decisions.md#demo-v4), and what is still open.
+## Rules
 
-## Getting started
+- **Check it in the app first.** Write what CRAFT does now, in the words its screens use.
+- **Label what is not there yet.** Built works in CRAFT today. Preview works in the demo build. Next is planned. Change the label when the feature ships, in the features page, the subject's page, the gallery and `_data/features.json`.
+- **One answer in one place.** Link to the page that says it.
+- **Plain, short sentences.** One `#` title for each page, then `##` sections.
+- **Nothing private.** No addresses, accounts, keys, real people, file paths or issue numbers, and no weakness that is not fixed. The repository and its history are public.
+- **Pictures** come from made-up data, 1400 pixels wide, as JPEG, with alt text that says what they show.
+- **Keep old addresses.** When a page moves, add a file to `moved/`.
 
-See [getting started](getting-started.md) for how to sign in, find your way around, and make your first document, table or notebook.
+## Videos
 
-## User features
+Use MP4 (H.264 and AAC) with the index at the front, and a JPEG poster:
 
-See [user features](user-features.md) for what you can do in CRAFT: documents, tables, notebooks, values, search, Sprout, sharing and more.
+```
+ffmpeg -i in.mp4 -c copy -movflags +faststart out.mp4
+```
 
-## Screens
+Keep each file under 100 MB. Replace videos rarely, since the history keeps every copy. `tools/make_clips.py` cuts the home page's clips.
 
-See [screens](screens.md) for a visual tour of every part of the CRAFT screen, in the order a new user meets it.
+## License
 
-## Design principles and glossary
-
-- [Vision](vision.md): the long-term goals for CRAFT's store, objects and performance.
-- [Design principles](design-principles.md): the ideals that guide every UI decision.
-- [Design system](design-system.md): the shared colours, type scale, spacing and components.
-- [Glossary](glossary.md): what every CRAFT term means.
-- [Feature map](feature-map.md): every feature, who may use it, how to reach it, and its status.
-
-## For developers
-
-These pages are for people who run or change CRAFT:
-
-- [Architecture](architecture.md): the parts of CRAFT and how they connect.
-- [Machines](machines.md): where a person's code runs and uploaded files are read.
-- [Running and backing up](running.md)
-- [Development](development.md)
-- [Dependencies](dependencies.md)
-- [Agent bot](agent-bot.md): who builds, reviews and merges CRAFT, and how each is started and stopped.
-- [Roadmap](roadmap.md)
-- [State](state.md): what is done, in progress and blocked.
-- [Decisions](decisions.md): the design choices and owner decisions behind CRAFT.
-- [Editing this site](EDITING.md)
-
-Some pages name files of the code. The code is in a private repository, and the pages make sense without it.
-
-CRAFT is not open source. Its code may not be run or used without its owner's written permission. Copyright (c) 2026 Marc Etienne Chedore (mchdeore); see the [license](https://github.com/mchdeore/craft-wiki/blob/main/LICENSE).
-
-## On GitHub
-
-Every pull request is reviewed by the agent bot: it critiques, labels `agent-approved` or `needs-owner`, and starts automatic fixes. The merge gate merges `agent-approved` pull requests once every check passes. The owner runs `/agent fix`, `/agent ship`, `/agent tix`, `/agent veto`, `/agent ideals`, `/agent triage` and `/agent cancel`. The bot never deploys. The official documentation is rewritten after every fifth merge. See [agent bot](agent-bot.md) for the full command reference.
+CRAFT is not open source. Copyright (c) 2026 Marc Etienne Chedore (mchdeore). All rights reserved. See [LICENSE](LICENSE).

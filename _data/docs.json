@@ -1,0 +1,27 @@
+[
+  {"group": "Start here", "pages": [
+    {"title": "Overview", "url": "/docs/"},
+    {"title": "Getting started", "url": "/docs/getting-started.html"},
+    {"title": "Features", "url": "/docs/features.html"}
+  ]},
+  {"group": "Your files", "pages": [
+    {"title": "Documents", "url": "/docs/documents.html"},
+    {"title": "Tables", "url": "/docs/tables.html"},
+    {"title": "Notebooks", "url": "/docs/notebooks.html"},
+    {"title": "Values", "url": "/docs/values.html"},
+    {"title": "Drafts and Versions", "url": "/docs/versions.html"}
+  ]},
+  {"group": "Find and connect", "pages": [
+    {"title": "Graph and links", "url": "/docs/graph.html"},
+    {"title": "Search", "url": "/docs/search.html"}
+  ]},
+  {"group": "Work together", "pages": [
+    {"title": "Spaces and sharing", "url": "/docs/spaces.html"},
+    {"title": "Accounts and access", "url": "/docs/access.html"},
+    {"title": "Sprout and skills", "url": "/docs/sprout.html"}
+  ]},
+  {"group": "Reference", "pages": [
+    {"title": "Glossary", "url": "/docs/glossary.html"},
+    {"title": "Gallery", "url": "/docs/gallery.html"}
+  ]}
+]
